@@ -2,9 +2,9 @@
 title: 可视化！CPU缓存、内存和固态硬盘读写速度的差异
 date: '2024-10-19'
 tags:
-- 内存
+- memory
 - CPU
-- 机器
+- machine
 slug: visualization-cpu-cache-memory-ssd-speed-differences
 ---
 

@@ -3,14 +3,14 @@ title: 出土于1979年的C代码：如何判断一段文本是不是英文？
 date: '2025-06-05'
 tags:
 - shell
-- 命令
-- 文件
+- command
+- file
 - V7
-- 源代码
-- 代码
-- 函数
+- source-code
+- code
+- function
 - return
-- 类型
+- type
 - HTTP
 - HTTPS
 - nc

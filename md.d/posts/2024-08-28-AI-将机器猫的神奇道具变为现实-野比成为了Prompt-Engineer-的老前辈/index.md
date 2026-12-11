@@ -2,14 +2,14 @@
 title: AI 将机器猫的神奇道具变为现实 野比成为了Prompt Engineer 的老前辈
 date: '2024-08-28'
 tags:
-- 输入
-- 机器
-- 数据
+- input
+- machine
+- data
 - AI
-- 人工智能
-- 构建
-- 开发
-- 工程师
+- artificial-intelligence
+- build
+- development
+- engineer
 slug: ai-machinima-tools-reality-nobita-prompt-engineer
 ---
 

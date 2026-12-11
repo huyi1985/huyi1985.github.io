@@ -2,24 +2,24 @@
 title: PHP 8.2 的新功能——用 SensitiveParameter 避免密码暴露在函数调用栈信息中
 date: '2024-09-04'
 tags:
-- 输出
+- output
 - PHP
 - Go
 - code
-- 函数
-- 参数
+- function
+- parameter
 - main
-- 栈
-- 算法
+- stack
+- algorithm
 - IP
 - tac
 - nc
-- 数据库
+- database
 - SQL
 - MySQL
-- 数据
+- data
 - AI
-- 调试
+- debug
 slug: php-8-2-new-features-sensitiveparameter-avoid-password-expos
 ---
 

@@ -3,10 +3,10 @@ title: 本以为是硅芯片，偷到手的是二氧化硅的沙子
 date: '2026-09-28'
 tags:
 - Go
-- 堆
+- heap
 - vi
 - AI
-- 开发
+- development
 slug: ben-yi-wei-shi-gui-xin-pian-tou-dao-shou-de-shi-er-yan-hua-d
 ---
 

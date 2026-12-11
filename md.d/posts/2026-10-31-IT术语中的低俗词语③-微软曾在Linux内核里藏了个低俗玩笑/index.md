@@ -3,23 +3,23 @@ title: IT术语中的低俗词语③：微软曾在Linux内核里藏了个低俗
 date: '2026-10-31'
 tags:
 - Linux
-- 内核
+- kernel
 - kernel
 - DEC
 - Go
-- 源代码
-- 代码
-- 字符
-- 字符串
+- source-code
+- code
+- character
+- string
 - HTTP
 - HTTPS
 - Web
 - GitHub
-- 社区
-- 微软
+- community
+- microsoft
 - Git
-- 开发
-- 工程师
+- development
+- engineer
 slug: msft-linux-joke
 ---
 

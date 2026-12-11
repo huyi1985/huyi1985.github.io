@@ -2,15 +2,15 @@
 title: 反直觉！-1和1之间所有小数之和是多少？不是0吗？
 date: '2026-03-06'
 tags:
-- 代码
-- 类型
-- 整数
-- 二进制
-- 算法
-- 循环
+- code
+- type
+- integer
+- binary
+- algorithm
+- loop
 - CPU
-- 存储
-- 计算机
+- storage
+- computer
 - Web
 - sed
 - AI

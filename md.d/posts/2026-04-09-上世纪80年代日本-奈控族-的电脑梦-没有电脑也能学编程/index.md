@@ -2,14 +2,14 @@
 title: 上世纪80年代日本“奈控族”的电脑梦，没有电脑也能学编程？
 date: '2026-04-09'
 tags:
-- 文件
-- 输入
-- 代码
+- file
+- input
+- code
 - PC
-- 机器
+- machine
 - Web
-- 开发
-- 软件
+- development
+- software
 slug: 80s-japan-naikongz-computer-dream
 ---
 

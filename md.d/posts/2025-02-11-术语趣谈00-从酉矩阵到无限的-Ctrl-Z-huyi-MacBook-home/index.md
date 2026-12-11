@@ -2,7 +2,7 @@
 title: 术语趣谈00：从酉矩阵到无限的 Ctrl-Z-huyi-MacBook-home
 date: '2025-02-11'
 tags:
-- 计算机
+- computer
 draft: true
 slug: shuyu-qu-tan-00-cong-you-ju-zhen-dao-wuxian-de-ctrl-z-huyi-m
 ---

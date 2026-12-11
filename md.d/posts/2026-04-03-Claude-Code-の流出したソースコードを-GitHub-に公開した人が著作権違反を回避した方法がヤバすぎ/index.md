@@ -8,8 +8,8 @@ tags:
 - BASIC
 - Python
 - Go
-- 源代码
-- 代码
+- source-code
+- code
 - code
 - include
 - main
@@ -20,8 +20,8 @@ tags:
 - HTML
 - API
 - GitHub
-- 开源
-- 社区
+- open-source
+- community
 - cat
 - sed
 - find

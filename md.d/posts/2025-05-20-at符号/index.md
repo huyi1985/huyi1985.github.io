@@ -9,7 +9,7 @@ tags:
 - code
 - include
 - ASCII
-- 互联网
+- internet
 - HTTP
 - HTTPS
 - IP

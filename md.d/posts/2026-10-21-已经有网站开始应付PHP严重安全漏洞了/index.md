@@ -4,11 +4,11 @@ date: '2026-10-21'
 tags:
 - shell
 - PHP
-- 代码
-- 互联网
-- 网络
-- 网站
-- 社区
+- code
+- internet
+- network
+- website
+- community
 - AI
 slug: php-security-vulnerability-response
 ---

@@ -2,8 +2,8 @@
 title: 莱布尼茨教过康熙二进制？
 date: '2025-12-02'
 tags:
-- 二进制
-- 计算机
+- binary
+- computer
 slug: leibniz-taught-kangxi-binary
 ---
 

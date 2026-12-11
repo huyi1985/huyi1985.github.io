@@ -2,29 +2,29 @@
 title: 云风说微信不该用 SQLite，然后技术圈炸了 - OSCHINA - 开源 × AI · 开发者生态社区
 date: '2026-07-07'
 tags:
-- 文件
+- file
 - Go
-- 代码
-- 存储
-- 性能
-- 优化
+- code
+- storage
+- performance
+- optimization
 - HTTP
 - HTTPS
 - URL
-- 开源
-- 社区
+- open-source
+- community
 - grep
-- 数据库
+- database
 - SQL
-- 数据
-- 索引
+- data
+- index
 - AI
-- 大模型
-- 模型
+- large-model
+- model
 - Git
-- 开发
-- 软件
-- 程序员
+- development
+- software
+- programmer
 slug: yunfeng-says-wechat-should-not-use-sqlite-then-tech-circle-e
 ---
 

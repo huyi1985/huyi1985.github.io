@@ -4,13 +4,13 @@ date: '2024-08-16'
 tags:
 - Linux
 - bash
-- 命令
-- 处理器
+- command
+- processor
 - vi
 - Apple
 - Mac
 - macOS
-- 软件
+- software
 slug: tart-virtualization-tool-for-apple-silicon
 ---
 

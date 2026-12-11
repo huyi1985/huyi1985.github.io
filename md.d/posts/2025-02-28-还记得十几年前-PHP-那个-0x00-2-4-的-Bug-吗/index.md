@@ -3,24 +3,24 @@ title: 还记得十几年前 PHP 那个 0x00+2=4 的 Bug 吗
 date: '2025-02-28'
 tags:
 - Linux
-- 文件
-- 标准输入
-- 输入
+- file
+- stdin
+- input
 - man
 - PHP
 - Go
-- 代码
+- code
 - code
 - include
 - main
-- 整数
-- 字符
-- 字符串
-- 二进制
-- 指针
-- 算法
-- 循环
-- 计算机
+- integer
+- character
+- string
+- binary
+- pointer
+- algorithm
+- loop
+- computer
 - PC
 - HTTP
 - HTTPS
@@ -29,13 +29,13 @@ tags:
 - cat
 - sed
 - nc
-- 数据库
+- database
 - Redis
-- 数据
+- data
 - AI
-- 构建
-- 开发
-- 工程师
+- build
+- development
+- engineer
 slug: php-bug-0x00-2-4
 ---
 

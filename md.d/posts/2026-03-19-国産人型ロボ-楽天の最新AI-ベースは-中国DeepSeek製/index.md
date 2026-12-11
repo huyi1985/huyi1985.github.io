@@ -2,7 +2,7 @@
 title: 国産人型ロボ·楽天の最新AI、ベースは“中国DeepSeek製”？
 date: '2026-03-19'
 tags:
-- 性能
+- performance
 - AI
 - LLM
 slug: domestic-humanoid-robot-rakuten-latest-ai-based-on-chinese-d

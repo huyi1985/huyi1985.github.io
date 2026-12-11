@@ -3,8 +3,8 @@ title: 回忆姥姥家四平米麻坛+蒙特卡洛法与泊松分布估算天和
 date: '2025-07-18'
 tags:
 - Python
-- 代码
-- 参数
+- code
+- parameter
 - Web
 slug: huiyi-laolao-jia-sipingmi-matan-mengtekaluofa-yu-bosongfenbu
 ---

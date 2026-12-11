@@ -2,7 +2,7 @@
 title: 一场鼓励员工袒露心声的团建，一位Netflix高管失去了工作
 date: '2026-07-28'
 tags:
-- 文件
+- file
 - vi
 - AI
 slug: team-building-encouraging-employees-to-speak-out-netflix-exe

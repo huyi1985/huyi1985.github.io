@@ -2,8 +2,8 @@
 title: 术语趣谈00：从酉矩阵到无限的 Ctrl-Z
 date: '2025-02-11'
 tags:
-- 计算机
-- 苹果
+- computer
+- apple
 slug: shuyuqutan00-congyoujuzhen-dao-wuxiandectrlz
 ---
 

@@ -5,7 +5,7 @@ tags:
 - API
 - nc
 - AI
-- 软件
+- software
 draft: true
 slug: ai-agent-took-over-gym-class-reservation
 ---

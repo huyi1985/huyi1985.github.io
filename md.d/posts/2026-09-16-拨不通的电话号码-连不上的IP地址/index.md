@@ -2,13 +2,13 @@
 title: 拨不通的电话号码，连不上的IP地址
 date: '2026-09-16'
 tags:
-- 服务器
-- 互联网
-- 网络
+- server
+- internet
+- network
 - TCP
 - IP
 - Web
-- 页面
+- page
 - Windows
 slug: buotong-de-dianhua-hao-ma-lian-bu-shang-de-ip-dizhi
 ---

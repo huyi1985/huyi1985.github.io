@@ -2,19 +2,19 @@
 title: Ref
 date: '2026-03-23'
 tags:
-- 路径
-- 输入
-- 信号
-- 算法
-- 循环
-- 计算机
-- 优化
+- path
+- input
+- signal
+- algorithm
+- loop
+- computer
+- optimization
 - HTTP
 - HTTPS
 - IP
 - AI
-- 模型
-- 构建
+- model
+- build
 draft: true
 slug: ref
 ---

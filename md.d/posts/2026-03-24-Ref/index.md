@@ -4,8 +4,8 @@ date: '2026-03-24'
 tags:
 - man
 - Go
-- 机器
-- 网络
+- machine
+- network
 - IP
 - cat
 - tail
@@ -14,9 +14,9 @@ tags:
 - nc
 - vi
 - AI
-- 人工智能
+- artificial-intelligence
 - LLM
-- 模型
+- model
 - Windows
 draft: true
 slug: ref

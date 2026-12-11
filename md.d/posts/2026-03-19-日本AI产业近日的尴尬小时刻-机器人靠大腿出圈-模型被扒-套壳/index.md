@@ -2,16 +2,16 @@
 title: 日本AI产业近日的尴尬小时刻：机器人靠大腿出圈，模型被扒“套壳”
 date: '2026-03-19'
 tags:
-- 文件
-- 机器
-- 性能
+- file
+- machine
+- performance
 - Web
-- 页面
-- 开源
+- page
+- open-source
 - AI
-- 大模型
-- 模型
-- 开发
+- large-model
+- model
+- development
 slug: japan-ai-industry-recent-awkward-moments-robotics-and-models
 ---
 

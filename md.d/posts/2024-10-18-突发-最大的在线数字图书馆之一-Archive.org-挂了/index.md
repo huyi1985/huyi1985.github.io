@@ -2,10 +2,10 @@
 title: 突发！最大的在线数字图书馆之一 Archive.org 挂了！
 date: '2024-10-18'
 tags:
-- 互联网
+- internet
 - Internet
-- 网站
-- 数据
+- website
+- data
 - Mac
 slug: archive-org-down
 ---

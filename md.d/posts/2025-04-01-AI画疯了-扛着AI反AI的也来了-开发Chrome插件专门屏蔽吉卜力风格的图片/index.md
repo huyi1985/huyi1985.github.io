@@ -2,18 +2,18 @@
 title: AI画疯了，扛着AI反AI的也来了！开发Chrome插件专门屏蔽吉卜力风格的图片
 date: '2025-04-01'
 tags:
-- 指令
-- 输入
-- 输出
+- instruction
+- input
+- output
 - Python
 - Go
-- 函数
-- 参数
+- function
+- parameter
 - include
 - main
-- 服务器
-- 设备
-- 网络
+- server
+- device
+- network
 - HTTP
 - HTTPS
 - URL
@@ -23,12 +23,12 @@ tags:
 - head
 - nc
 - AI
-- 深度学习
-- 神经网络
-- 模型
+- deep-learning
+- neural-network
+- model
 - Git
-- 开发
-- 程序员
+- development
+- programmer
 slug: ai-hua-fen-le-kang-zhe-ai-fan-ai-de-ye-lai-le-kai-fa-chrome-
 ---
 

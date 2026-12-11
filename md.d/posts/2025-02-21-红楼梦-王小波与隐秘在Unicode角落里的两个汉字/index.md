@@ -2,19 +2,19 @@
 title: 《红楼梦》、王小波与隐秘在Unicode角落里的两个汉字
 date: '2025-02-21'
 tags:
-- 输入
+- input
 - DEC
 - C++
 - PHP
 - code
-- 字符
+- character
 - ASCII
-- 计算机
-- 设备
+- computer
+- device
 - HTTP
 - HTTPS
 - IP
-- 浏览器
+- browser
 - HTML
 - GitHub
 - nc
@@ -24,8 +24,8 @@ tags:
 - Mac
 - macOS
 - Git
-- 软件
-- 程序员
+- software
+- programmer
 slug: hongloumeng-wangxiaobo-yinmi-zai-unicode-jiaoji-de-liang-ge-
 ---
 

@@ -5,13 +5,13 @@ tags:
 - PHP
 - IP
 - vi
-- 数据库
+- database
 - SQL
 - MySQL
-- 数据
-- 索引
-- 开发
-- 程序员
+- data
+- index
+- development
+- programmer
 slug: sqlite-father-unknown-covering-index
 ---
 

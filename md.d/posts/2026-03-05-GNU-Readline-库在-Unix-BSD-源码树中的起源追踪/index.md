@@ -5,12 +5,12 @@ tags:
 - Unix
 - Linux
 - BSD
-- 操作系统
-- 内核
+- operating-system
+- kernel
 - terminal
 - bash
-- 文件
-- 路径
+- file
+- path
 - man
 - Go
 - code
@@ -22,7 +22,7 @@ tags:
 - AI
 - LLM
 - Mac
-- 开发
+- development
 draft: true
 slug: gnu-readline-library-origin-tracking-in-unix-bsd-source-tree
 ---

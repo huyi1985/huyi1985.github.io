@@ -2,12 +2,12 @@
 title: pip install mahjong
 date: '2025-07-01'
 tags:
-- 输出
+- output
 - man
 - Python
-- 代码
+- code
 - IP
-- 开源
+- open-source
 - tail
 - sed
 - AI

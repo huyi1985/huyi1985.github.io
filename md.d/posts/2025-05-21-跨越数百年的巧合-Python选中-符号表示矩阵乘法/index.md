@@ -2,19 +2,19 @@
 title: 跨越数百年的巧合：Python选中@符号表示矩阵乘法
 date: '2025-05-21'
 tags:
-- 输入
+- input
 - Python
 - PHP
-- 代码
 - code
-- 函数
-- 类型
-- 算法
-- 网络
+- code
+- function
+- type
+- algorithm
+- network
 - Web
 - nc
-- 神经网络
-- 程序员
+- neural-network
+- programmer
 slug: matrix-multiplication-python-at-symbol
 ---
 

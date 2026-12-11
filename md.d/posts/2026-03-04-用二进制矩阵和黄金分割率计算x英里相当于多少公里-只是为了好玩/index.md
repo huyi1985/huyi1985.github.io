@@ -2,9 +2,9 @@
 title: 用二进制矩阵和黄金分割率计算x英里相当于多少公里——只是为了好玩
 date: '2026-03-04'
 tags:
-- 代码
-- 整数
-- 二进制
+- code
+- integer
+- binary
 - Web
 slug: binary-matrix-golden-ratio-miles-to-kilometers
 ---

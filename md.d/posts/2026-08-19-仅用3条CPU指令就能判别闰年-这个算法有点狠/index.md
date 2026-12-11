@@ -2,14 +2,14 @@
 title: 仅用3条CPU指令就能判别闰年？这个算法有点狠
 date: '2026-08-19'
 tags:
-- 指令
-- 编译器
-- 算法
+- instruction
+- compiler
+- algorithm
 - CPU
-- 性能
-- 优化
-- 编译
-- 程序员
+- performance
+- optimization
+- compilation
+- programmer
 draft: true
 slug: leap-year-check-with-3-cpu-instructions
 ---

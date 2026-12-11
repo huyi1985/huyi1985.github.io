@@ -2,13 +2,13 @@
 title: AI驱动的“超时空收音机”，正在走进养老院
 date: '2026-05-21'
 tags:
-- 路径
-- 设备
+- path
+- device
 - Web
 - AI
-- 人工智能
+- artificial-intelligence
 - Mac
-- 开发
+- development
 slug: ai-driven-super-time-radio-entering-nursing-homes
 ---
 

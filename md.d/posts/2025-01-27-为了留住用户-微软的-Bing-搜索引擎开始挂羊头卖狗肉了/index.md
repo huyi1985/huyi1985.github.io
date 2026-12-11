@@ -2,15 +2,15 @@
 title: 为了留住用户，微软的 Bing 搜索引擎开始挂羊头卖狗肉了
 date: '2025-01-27'
 tags:
-- 输入
+- input
 - Go
-- 浏览器
-- 网站
-- 页面
-- 索引
+- browser
+- website
+- page
+- index
 - Windows
 - Microsoft
-- 微软
+- microsoft
 slug: microsoft-bing-search-strategy
 ---
 

@@ -5,13 +5,13 @@ tags:
 - man
 - DEC
 - Go
-- 字符
+- character
 - Web
-- 开源
+- open-source
 - AI
-- 大模型
-- 模型
-- 开发
+- large-model
+- model
+- development
 slug: decoy-font-ai-deception
 ---
 

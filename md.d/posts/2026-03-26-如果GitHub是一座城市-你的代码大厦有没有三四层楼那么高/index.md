@@ -2,18 +2,18 @@
 title: 如果GitHub是一座城市，你的代码大厦有没有三四层楼那么高？
 date: '2026-03-26'
 tags:
-- 输入
-- 代码
-- 类型
-- 堆
-- 浏览器
+- input
+- code
+- type
+- heap
+- browser
 - Web
-- 页面
+- page
 - GitHub
-- 开源
-- 数据
+- open-source
+- data
 - Git
-- 开发
+- development
 slug: github-city-code-building-height
 ---
 

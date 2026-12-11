@@ -4,7 +4,7 @@ date: '2025-12-27'
 tags:
 - Go
 - return
-- 存储
+- storage
 - HTTP
 - HTTPS
 - API
@@ -14,9 +14,9 @@ tags:
 - vi
 - AI
 - Git
-- 开发
-- 软件
-- 程序员
+- development
+- software
+- programmer
 slug: refusal-as-a-service-magical-api-to-say-no
 ---
 

@@ -3,10 +3,10 @@ title: more命令的来历：一批被掐掉了喇叭的终端
 date: '2026-11-05'
 tags:
 - Unix
-- 终端
-- 命令
-- 文件
-- 输出
+- terminal
+- command
+- file
+- output
 draft: true
 slug: more-command-origin-terminated-terminals
 ---

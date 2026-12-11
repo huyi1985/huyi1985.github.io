@@ -2,20 +2,20 @@
 title: SQLite 之父打造出了一个绝对自由的软件世界
 date: '2024-07-30'
 tags:
-- 源代码
-- 代码
-- 语法
-- 存储
-- 计算机
+- source-code
+- code
+- syntax
+- storage
+- computer
 - IP
-- 开源
-- 数据库
+- open-source
+- database
 - SQL
-- 数据
+- data
 - Git
-- 版本控制
-- 开发
-- 软件
+- version-control
+- development
+- software
 slug: sqlite-father-creates-absolute-free-software-world
 ---
 

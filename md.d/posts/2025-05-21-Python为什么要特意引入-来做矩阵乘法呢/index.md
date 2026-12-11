@@ -2,11 +2,11 @@
 title: Python为什么要特意引入@来做矩阵乘法呢？
 date: '2025-05-21'
 tags:
-- 输入
+- input
 - Python
-- 代码
-- 函数
-- 类型
+- code
+- function
+- type
 slug: python-matrix-multiplication-at-symbol
 ---
 

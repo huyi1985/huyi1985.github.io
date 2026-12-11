@@ -4,18 +4,18 @@ date: '2025-06-24'
 tags:
 - PHP
 - Go
-- 代码
-- 解释器
-- 内存
-- 服务器
-- 性能
-- 优化
+- code
+- interpreter
+- memory
+- server
+- performance
+- optimization
 - HTTP
 - Web
 - API
 - vi
-- 数据
-- 开发
+- data
+- development
 slug: php-new-partner-frankenphp
 ---
 

@@ -4,14 +4,14 @@ date: '2026-09-02'
 tags:
 - Unix
 - Linux
-- 命令
-- 文件
-- 输出
+- command
+- file
+- output
 - V7
-- 源代码
-- 代码
+- source-code
+- code
 - nc
-- 数据
+- data
 slug: hidden-exchange-rate-tables-in-unix-source-code
 ---
 

@@ -2,9 +2,9 @@
 title: 在日本职场保存Excel前要把光标移回A1？
 date: '2026-10-18'
 tags:
-- 文件
-- 数据
-- 软件
+- file
+- data
+- software
 slug: save-excel-cursor-a1-japan
 ---
 

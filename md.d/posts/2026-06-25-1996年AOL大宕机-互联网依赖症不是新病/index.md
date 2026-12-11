@@ -2,13 +2,13 @@
 title: 1996年AOL大宕机：互联网依赖症不是新病
 date: '2026-06-25'
 tags:
-- 互联网
-- 网络
+- internet
+- network
 - HTTP
-- 浏览器
+- browser
 - Web
-- 页面
-- 工程师
+- page
+- engineer
 slug: 1996-aol-outage-internet-dependence-not-new-issue
 ---
 

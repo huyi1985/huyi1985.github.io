@@ -2,25 +2,25 @@
 title: 15年前的尘封往事：一个杀死IE6的阴谋！
 date: '2024-11-01'
 tags:
-- 操作系统
+- operating-system
 - Java
 - JavaScript
-- 代码
-- 互联网
+- code
+- internet
 - Internet
 - HTTP
 - HTTPS
 - IP
-- 浏览器
+- browser
 - Web
-- 网站
-- 页面
+- website
+- page
 - vi
-- 数据
+- data
 - Windows
-- 微软
-- 开发
-- 程序员
+- microsoft
+- development
+- programmer
 slug: 15-years-ago-sealed-past-a-conspiracy-that-killed-ie6
 ---
 

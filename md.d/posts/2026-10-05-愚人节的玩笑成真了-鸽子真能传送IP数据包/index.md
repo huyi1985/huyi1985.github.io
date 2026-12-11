@@ -5,9 +5,9 @@ tags:
 - man
 - IP
 - vi
-- 数据
+- data
 - AI
-- 工程师
+- engineer
 slug: pigeon-transmits-ip-packets
 ---
 

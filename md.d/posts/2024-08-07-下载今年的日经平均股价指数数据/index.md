@@ -3,15 +3,15 @@ title: 下载今年的日经平均股价指数数据
 date: '2024-08-07'
 tags:
 - Python
-- 代码
-- 算法
-- 机器
+- code
+- algorithm
+- machine
 - IP
 - cat
 - nc
-- 数据
-- 机器学习
-- 模型
+- data
+- machine-learning
+- model
 slug: download-nikkei-225-index-data-2023
 ---
 

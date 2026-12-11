@@ -3,29 +3,29 @@ title: 1971年的《UNIX程序员手册》没了！但不是404
 date: '2026-01-19'
 tags:
 - Unix
-- 命令
-- 输出
+- command
+- output
 - man
 - Ken Thompson
-- 肯·汤普森
-- 汤普森
+- ken-thompson
+- thompson
 - Dennis Ritchie
-- 丹尼斯·里奇
-- 里奇
+- dennis-ritchie
+- ritchie
 - V7
 - Go
-- 源代码
-- 代码
-- 计算机
-- 互联网
-- 浏览器
+- source-code
+- code
+- computer
+- internet
+- browser
 - Web
 - URL
-- 页面
-- 索引
+- page
+- index
 - AI
-- 开发
-- 程序员
+- development
+- programmer
 slug: unix-programmer-manual-1971-not-404
 ---
 

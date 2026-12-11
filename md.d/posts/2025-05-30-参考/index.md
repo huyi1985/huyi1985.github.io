@@ -5,8 +5,8 @@ tags:
 - bash
 - code
 - compiler
-- 函数
-- 类型
+- function
+- type
 - HTTP
 - HTTPS
 - IP

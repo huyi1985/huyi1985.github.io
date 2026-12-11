@@ -2,17 +2,17 @@
 title: Ref 明文密码是否会显示在纸上
 date: '2025-12-25'
 tags:
-- 命令
-- 命令行
-- 文件
-- 输入
+- command
+- command-line
+- file
+- input
 - man
-- 代码
-- 参数
-- 字符
-- 字符串
+- code
+- parameter
+- character
+- string
 - IP
-- 模型
+- model
 draft: true
 slug: mingwenmima-shifouhui-xianshi-zai-zhi-shang
 ---

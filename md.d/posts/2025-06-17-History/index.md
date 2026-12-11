@@ -3,16 +3,16 @@ title: History
 date: '2025-06-17'
 tags:
 - Unix
-- 操作系统
-- 进程
+- operating-system
+- process
 - shell
-- 命令
-- 文件
-- 文件系统
+- command
+- file
+- filesystem
 - man
-- 系统调用
+- syscall
 - Bell Labs
-- 贝尔实验室
+- bell-labs
 - Ken Thompson
 - Dennis Ritchie
 - Brian Kernighan
@@ -21,21 +21,21 @@ tags:
 - PDP-7
 - PDP-11
 - DEC
-- 分时系统
+- time-sharing
 - time-sharing
 - Go
-- 汇编语言
-- 代码
+- assembly
 - code
-- 解释器
+- code
 - interpreter
-- 函数
-- 类型
-- 内存
-- 计算机
-- 设备
-- 机器
-- 性能
+- interpreter
+- function
+- type
+- memory
+- computer
+- device
+- machine
+- performance
 - HTTP
 - HTTPS
 - IP
@@ -46,12 +46,12 @@ tags:
 - nc
 - bat
 - vi
-- 索引
+- index
 - AI
 - Mac
 - Git
-- 编译
-- 开发
+- compilation
+- development
 slug: history
 ---
 

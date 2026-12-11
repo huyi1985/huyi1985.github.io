@@ -2,17 +2,17 @@
 title: moricons.dll：一扇通往Windows 3.0时代PC软件世界的窗口
 date: '2025-12-10'
 tags:
-- 文件
+- file
 - man
 - Python
-- 计算机
+- computer
 - PC
 - Web
 - Windows
-- 微软
-- 开发
-- 软件
-- 工程师
+- microsoft
+- development
+- software
+- engineer
 slug: moricons-dll-windows-3-0-pc-software
 ---
 

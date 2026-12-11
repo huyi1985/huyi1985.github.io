@@ -3,10 +3,10 @@ title: Ref code
 date: '2025-12-10'
 tags:
 - shell
-- 文件
+- file
 - Go
-- 类型
-- 递归
+- type
+- recursion
 - HTTP
 - HTTPS
 - IP

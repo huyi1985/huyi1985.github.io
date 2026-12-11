@@ -4,25 +4,25 @@ date: '2026-07-10'
 tags:
 - Unix
 - Linux
-- 输出
-- 编程语言
-- C语言
+- output
+- programming-language
+- c-language
 - PHP
-- 源代码
-- 代码
-- 编译器
+- source-code
+- code
+- compiler
 - return
 - include
 - main
-- 类型
-- 字符
+- type
+- character
 - Web
 - nc
-- 数据
+- data
 - AI
-- 编译
-- 构建
-- 程序员
+- compilation
+- build
+- programmer
 slug: php-programmer-didnt-expect-variable-names-in-c-can-start-wi
 ---
 

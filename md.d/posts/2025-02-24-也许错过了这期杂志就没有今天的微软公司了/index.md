@@ -2,25 +2,25 @@
 title: 也许错过了这期杂志就没有今天的微软公司了
 date: '2025-02-24'
 tags:
-- 命令
-- 输入
+- command
+- input
 - BASIC
-- 编程语言
-- 解释器
-- 堆
+- programming-language
+- interpreter
+- heap
 - CPU
-- 存储
-- 计算机
-- 设备
-- 机器
+- storage
+- computer
+- device
+- machine
 - Web
 - AI
-- 微软
+- microsoft
 - Apple
-- 苹果
-- 开发
-- 软件
-- 程序员
+- apple
+- development
+- software
+- programmer
 slug: maybe-missed-this-issue-of-the-magazine-there-would-be-no-mi
 ---
 

@@ -4,23 +4,23 @@ date: '2025-11-28'
 tags:
 - Unix
 - kernel
-- 文件
-- 输出
+- file
+- output
 - man
 - V7
 - Go
-- 源代码
-- 代码
+- source-code
+- code
 - return
-- 字符
-- 计算机
-- 设备
-- 性能
+- character
+- computer
+- device
+- performance
 - IP
 - Web
 - vi
 - AI
-- 苹果
+- apple
 slug: if-return-dev-null
 ---
 

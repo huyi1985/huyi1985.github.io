@@ -5,24 +5,24 @@ tags:
 - Unix
 - Linux
 - BSD
-- 操作系统
-- 终端
+- operating-system
+- terminal
 - bash
-- 文件
-- 文件系统
-- 路径
-- 贝尔实验室
-- 字符
-- 机器
+- file
+- filesystem
+- path
+- bell-labs
+- character
+- machine
 - Web
 - find
 - nc
 - vi
 - Windows
-- 苹果
+- apple
 - Mac
 - macOS
-- 工程师
+- engineer
 slug: gang-zhi-dao-zai-ping-guo-cao-zuo-xi-tong-li-wen-jian-ming-q
 ---
 

@@ -3,9 +3,9 @@ title: 比尔·盖茨的母亲对该不该用TAB键不感兴趣
 date: '2026-05-10'
 tags:
 - Web
-- 微软
-- 开发
-- 工程师
+- microsoft
+- development
+- engineer
 slug: bill-gates-mother-not-interested-in-using-tab-key
 ---
 

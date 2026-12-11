@@ -5,11 +5,11 @@ tags:
 - Unix
 - Linux
 - BSD
-- 操作系统
-- 内核
+- operating-system
+- kernel
 - shell
-- 命令
-- 系统调用
+- command
+- syscall
 - Ken Thompson
 - Dennis Ritchie
 - Multics
@@ -17,14 +17,14 @@ tags:
 - PDP-11
 - DEC
 - V7
-- 字符
-- 计算机
-- 机器
+- character
+- computer
+- machine
 - Web
 - nc
-- 开发
-- 软件
-- 工程师
+- development
+- software
+- engineer
 slug: cd-command-originally-had-two-other-names
 ---
 

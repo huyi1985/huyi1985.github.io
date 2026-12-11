@@ -6,18 +6,18 @@ tags:
 - Ken Thompson
 - PDP-7
 - V7
-- 汇编语言
-- 代码
-- 二进制
-- 字节
-- 内存
-- 存储
-- 计算机
-- 机器
+- assembly
+- code
+- binary
+- byte
+- memory
+- storage
+- computer
+- machine
 - Web
-- 数据
-- 开发
-- 程序员
+- data
+- development
+- programmer
 slug: unix-catalyst-game-space-travel-code-snippet-appreciation-1-
 ---
 

@@ -2,15 +2,15 @@
 title: Shock! Shock! 88岁计算机科学教父震惊：AI解出了困扰他数周的数学难题
 date: '2026-03-23'
 tags:
-- 路径
-- 循环
-- 计算机
+- path
+- loop
+- computer
 - IP
 - Web
 - vi
 - AI
-- 模型
-- 开发
+- model
+- development
 slug: shock-88-year-old-computer-science-father-ai-solved-math-pro
 ---
 

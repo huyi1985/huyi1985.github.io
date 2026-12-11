@@ -4,19 +4,19 @@ date: '2026-03-05'
 tags:
 - Unix
 - BSD
-- 终端
+- terminal
 - shell
 - bash
-- 命令
-- 命令行
-- 输入
+- command
+- command-line
+- input
 - man
 - Web
-- 页面
+- page
 - nc
 - vi
 - emacs
-- 索引
+- index
 - LLM
 - Mac
 draft: true

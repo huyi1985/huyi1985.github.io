@@ -3,10 +3,10 @@ title: USB专辑：连接CD与在线音乐的旋律线
 date: '2025-12-02'
 tags:
 - Go
-- 存储
-- 网络
+- storage
+- network
 - Web
-- 工程师
+- engineer
 slug: usb-album-connecting-cd-and-online-music-melodies
 ---
 

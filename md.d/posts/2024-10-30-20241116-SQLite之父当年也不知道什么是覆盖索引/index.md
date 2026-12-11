@@ -6,18 +6,18 @@ tags:
 - PHP
 - Go
 - main
-- 存储
-- 互联网
+- storage
+- internet
 - HTTP
 - HTTPS
 - IP
 - nc
 - vi
-- 数据库
+- database
 - SQL
 - MySQL
-- 数据
-- 索引
+- data
+- index
 - AI
 slug: sqlite-father-unknown-covering-index
 ---

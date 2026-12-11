@@ -2,16 +2,16 @@
 title: 福利 转发朋友圈领取SACC2026 北京站大会门票
 date: '2026-05-11'
 tags:
-- 路径
-- 信号
-- 存储
-- 优化
+- path
+- signal
+- storage
+- optimization
 - Web
-- 社区
-- 数据库
-- 数据
+- community
+- database
+- data
 - AI
-- 软件
+- software
 slug: welfare-share-friends-get-sacc2026-beijing-ticket
 ---
 

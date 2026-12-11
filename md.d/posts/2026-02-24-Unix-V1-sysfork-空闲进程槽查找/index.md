@@ -3,17 +3,17 @@ title: Unix V1 sysfork — 空闲进程槽查找
 date: '2026-02-24'
 tags:
 - Unix
-- 进程
-- 系统调用
+- process
+- syscall
 - PDP-11
-- 代码
+- code
 - return
-- 字节
-- 循环
+- byte
+- loop
 - PC
 - sed
 - nc
-- 索引
+- index
 draft: true
 slug: unix-v1-sysfork-free-process-slot-search
 ---

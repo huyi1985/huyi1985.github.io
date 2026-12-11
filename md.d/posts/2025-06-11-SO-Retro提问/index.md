@@ -3,14 +3,14 @@ title: SO Retro提问
 date: '2025-06-11'
 tags:
 - Unix
-- 命令
-- 文件
+- command
+- file
 - man
-- 系统调用
+- syscall
 - system call
 - Go
 - Java
-- 代码
+- code
 - cat
 - sed
 - nc

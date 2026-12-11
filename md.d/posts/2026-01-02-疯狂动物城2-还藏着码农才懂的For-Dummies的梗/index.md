@@ -2,8 +2,8 @@
 title: 《疯狂动物城2》还藏着码农才懂的For Dummies的梗
 date: '2026-01-02'
 tags:
-- 堆
-- 计算机
+- heap
+- computer
 - IP
 - Web
 slug: zootopia-2-for-dummies-code

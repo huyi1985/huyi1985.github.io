@@ -6,8 +6,8 @@ tags:
 - C++
 - Web
 - LLM
-- 软件
-- 程序员
+- software
+- programmer
 slug: cpp-mascot-fat-mouse
 ---
 

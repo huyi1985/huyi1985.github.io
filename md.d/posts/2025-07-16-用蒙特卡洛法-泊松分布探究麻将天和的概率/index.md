@@ -3,11 +3,11 @@ title: 用蒙特卡洛法+泊松分布探究麻将天和的概率
 date: '2025-07-16'
 tags:
 - Python
-- 代码
-- 参数
+- code
+- parameter
 - HTTP
 - HTTPS
-- 模型
+- model
 slug: monte-carlo-poisson-mahjong-tianhe-probability
 ---
 

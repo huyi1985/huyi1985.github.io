@@ -2,9 +2,9 @@
 title: Ref
 date: '2026-03-12'
 tags:
-- 编程语言
-- 类型
-- 计算机
+- programming-language
+- type
+- computer
 - cat
 draft: true
 slug: ref

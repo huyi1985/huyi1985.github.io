@@ -3,10 +3,10 @@ title: 辟谣：Copy Fail的732字节不是图1中的代码
 date: '2026-04-30'
 tags:
 - Linux
-- 内核
+- kernel
 - Python
-- 代码
-- 字节
+- code
+- byte
 - AI
 slug: biyyao-copy-fail-732-byte-not-code-in-figure-1
 ---

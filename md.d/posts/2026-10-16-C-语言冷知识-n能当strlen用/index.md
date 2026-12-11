@@ -2,12 +2,12 @@
 title: C 语言冷知识：%n能当strlen用？
 date: '2026-10-16'
 tags:
-- 输出
-- 代码
-- 函数
-- 字符
-- 字符串
-- 程序员
+- output
+- code
+- function
+- character
+- string
+- programmer
 slug: c-language-cold-knowledge-n-can-be-used-as-strlen
 ---
 

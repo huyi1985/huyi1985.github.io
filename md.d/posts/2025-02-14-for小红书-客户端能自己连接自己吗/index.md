@@ -2,10 +2,10 @@
 title: for小红书 客户端能自己连接自己吗
 date: '2025-02-14'
 tags:
-- 命令
-- 参数
-- 服务器
-- 网络
+- command
+- parameter
+- server
+- network
 - HTTP
 - TCP
 - IP

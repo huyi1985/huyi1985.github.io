@@ -2,20 +2,20 @@
 title: 1982 年：Osborne电脑的战地新闻竞速之旅
 date: '2025-08-27'
 tags:
-- 文件
-- 输入
-- 信号
-- 代码
-- 处理器
-- 计算机
-- 设备
-- 互联网
+- file
+- input
+- signal
+- code
+- processor
+- computer
+- device
+- internet
 - Web
 - vi
-- 数据
+- data
 - AI
-- 开发
-- 软件
+- development
+- software
 slug: 1982-osborne-computer-battlefield-news-race
 ---
 

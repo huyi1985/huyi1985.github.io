@@ -4,20 +4,20 @@ date: '2025-06-11'
 tags:
 - Unix
 - Linux
-- 内核
-- 命令
+- kernel
+- command
 - man
-- 系统调用
+- syscall
 - PDP-7
 - PDP-11
 - V7
-- 源代码
-- 代码
-- 字节
-- 内存
+- source-code
+- code
+- byte
+- memory
 - Mac
 - macOS
-- 程序员
+- programmer
 slug: unix-famous-spelling-error-creat-intentional
 ---
 

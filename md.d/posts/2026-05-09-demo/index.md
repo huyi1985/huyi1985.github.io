@@ -2,7 +2,7 @@
 title: demo
 date: '2026-05-09'
 tags:
-- 字符
+- character
 slug: demo
 ---
 

@@ -2,22 +2,22 @@
 title: 写了5年多Python，才知道源文件不能随便起名
 date: '2025-09-19'
 tags:
-- 终端
-- 文件
-- 路径
-- 输入
+- terminal
+- file
+- path
+- input
 - Python
-- 代码
-- 函数
-- 整数
-- 循环
+- code
+- function
+- integer
+- loop
 - Web
 - tac
 - nc
 - AI
 - Mac
 - macOS
-- 程序员
+- programmer
 slug: python-source-file-naming-rules
 ---
 

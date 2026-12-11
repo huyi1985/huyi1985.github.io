@@ -3,9 +3,9 @@ title: 一行DOS命令“模拟”Linux的touch命令
 date: '2026-10-01'
 tags:
 - Linux
-- 命令
-- 文件
-- 参数
+- command
+- file
+- parameter
 - bat
 - Windows
 slug: yi-hang-dos-ming-ling-simulate-linux-touch-ming-ling

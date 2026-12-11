@@ -3,12 +3,12 @@ title: a silly metric number of lines of code written by AI
 date: '2025-08-23'
 tags:
 - man
-- 代码
+- code
 - code
 - ARM
 - nc
 - AI
-- 开发
+- development
 slug: silly-metric-lines-of-code-ai
 ---
 

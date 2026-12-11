@@ -2,14 +2,14 @@
 title: 机器人吓坏老妇误伤孩童；创业公司招募“欺凌AI专家”
 date: '2026-03-24'
 tags:
-- 指令
-- 输入
-- 机器
+- instruction
+- input
+- machine
 - Web
 - vi
 - AI
-- 人工智能
-- 模型
+- artificial-intelligence
+- model
 slug: robot-scares-elderly-injures-child-startup-recruits-bullying
 ---
 

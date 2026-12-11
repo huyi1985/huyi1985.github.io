@@ -2,12 +2,12 @@
 title: 40 年前的苹果电脑操作系统什么样？能做什么？
 date: '2024-08-31'
 tags:
-- 操作系统
-- 输入
-- 计算机
+- operating-system
+- input
+- computer
 - AI
 - Windows
-- 苹果
+- apple
 - Mac
 - Macintosh
 slug: 40-years-ago-apple-computer-operating-system

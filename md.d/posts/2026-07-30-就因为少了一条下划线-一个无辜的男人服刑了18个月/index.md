@@ -4,12 +4,12 @@ date: '2026-07-30'
 tags:
 - man
 - DEC
-- 字符
+- character
 - HTTP
 - HTTPS
 - sed
-- 数据
-- 软件
+- data
+- software
 slug: due-to-missing-underline-innocent-man-served-18-months
 ---
 

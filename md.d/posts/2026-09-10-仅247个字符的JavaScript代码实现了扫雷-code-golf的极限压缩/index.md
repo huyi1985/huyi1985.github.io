@@ -5,18 +5,18 @@ tags:
 - Go
 - Java
 - JavaScript
-- 代码
 - code
-- 函数
-- 类型
-- 字符
-- 递归
-- 存储
+- code
+- function
+- type
+- character
+- recursion
+- storage
 - IP
-- 浏览器
+- browser
 - Web
 - HTML
-- 数据
+- data
 slug: minesweeper-in-247-chars
 ---
 

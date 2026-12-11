@@ -3,16 +3,16 @@ title: 计算机历史上最自信（最“傲慢”）的文档
 date: '2026-03-11'
 tags:
 - Unix
-- 进程
-- 终端
-- 贝尔实验室
+- process
+- terminal
+- bell-labs
 - Ken Thompson
 - PDP-11
-- 代码
-- 计算机
+- code
+- computer
 - Web
 - vi
-- 软件
+- software
 slug: most-arrogant-document-in-computer-history
 ---
 

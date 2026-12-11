@@ -2,14 +2,14 @@
 title: Java Ring：一枚戒指，一杯专属咖啡
 date: '2026-07-22'
 tags:
-- 终端
-- 信号
+- terminal
+- signal
 - Java
-- 处理器
-- 存储
-- 设备
-- 机器
-- 数据
+- processor
+- storage
+- device
+- machine
+- data
 slug: java-ring-a-ring-a-cup-of-exclusive-coffee
 ---
 
