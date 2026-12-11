@@ -15,7 +15,7 @@ tags:
 - HTML
 - nc
 draft: true
-slug: code
+slug: code-java-js-syntax
 ---
 
 ```javascript

@@ -12,7 +12,7 @@ tags:
 - index
 - development
 - programmer
-slug: sqlite-father-unknown-covering-index
+slug: sqlite-covering-index-explained
 ---
 
 %% 

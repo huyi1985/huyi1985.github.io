@@ -5,7 +5,7 @@ tags:
 - kernel
 - return
 - vi
-slug: code
+slug: code-kernel-cdevsw
 ---
 
 ```c
