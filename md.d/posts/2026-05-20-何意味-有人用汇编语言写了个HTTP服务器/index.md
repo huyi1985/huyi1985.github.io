@@ -33,6 +33,7 @@ tags:
 - AI
 - Apple
 - Git
+slug: what-does-it-mean-someone-wrote-an-http-server-in-assembly-l
 ---
 
 # 何意味？有人用汇编语言写了个HTTP服务器

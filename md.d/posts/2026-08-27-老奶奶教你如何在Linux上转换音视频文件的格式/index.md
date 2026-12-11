@@ -14,6 +14,7 @@ tags:
 - Windows
 - Windows 7
 - 软件
+slug: grandma-teaches-how-to-convert-audio-video-files-format-on-l
 ---
 
 # 老奶奶教你如何在Linux上转换音视频文件的格式

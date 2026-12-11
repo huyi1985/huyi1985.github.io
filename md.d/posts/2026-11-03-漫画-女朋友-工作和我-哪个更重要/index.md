@@ -4,6 +4,7 @@ date: '2026-11-03'
 tags:
 - 整数
 draft: true
+slug: manga-girlfriend-work-or-me
 ---
 
 # 漫画 女朋友：工作和我，哪个更重要？

@@ -7,6 +7,7 @@ tags:
 - 网络
 - 网站
 draft: true
+slug: gao-shi-zao-mai-cui-xiu-php-lou-dong
 ---
 
 # 高市早苗催修PHP漏洞，她的书竟也与PHP有关

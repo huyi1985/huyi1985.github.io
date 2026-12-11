@@ -8,6 +8,7 @@ tags:
 - 代码
 - 字节
 - AI
+slug: biyyao-copy-fail-732-byte-not-code-in-figure-1
 ---
 
 # 辟谣：Copy Fail的732字节不是图1中的代码

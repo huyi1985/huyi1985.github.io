@@ -26,6 +26,7 @@ tags:
 - MySQL
 - Git
 - 编译
+slug: japan-middle-school-students-create-programming-language-sim
 ---
 
 https://zenn.dev/natsuakane/articles/c7ad7c7bb5bf1b

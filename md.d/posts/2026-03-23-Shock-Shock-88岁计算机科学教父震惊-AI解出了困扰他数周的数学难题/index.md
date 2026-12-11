@@ -11,6 +11,7 @@ tags:
 - AI
 - 模型
 - 开发
+slug: shock-88-year-old-computer-science-father-ai-solved-math-pro
 ---
 
 # Shock! Shock! 88岁计算机科学教父震惊：AI解出了困扰他数周的数学难题

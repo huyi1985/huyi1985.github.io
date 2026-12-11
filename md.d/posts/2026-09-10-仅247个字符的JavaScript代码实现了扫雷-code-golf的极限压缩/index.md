@@ -17,6 +17,7 @@ tags:
 - Web
 - HTML
 - 数据
+slug: minesweeper-in-247-chars
 ---
 
 # 仅247个字符的JavaScript代码实现了扫雷：code golf的极限压缩

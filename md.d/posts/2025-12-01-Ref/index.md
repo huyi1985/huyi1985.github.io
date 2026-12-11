@@ -11,6 +11,7 @@ tags:
 - nc
 - AI
 draft: true
+slug: ref
 ---
 
 https://ayumihamasaki.fandom.com/wiki/NEXT_LEVEL_(Album)?utm_source=chatgpt.com NEXT LEVEL (Album)

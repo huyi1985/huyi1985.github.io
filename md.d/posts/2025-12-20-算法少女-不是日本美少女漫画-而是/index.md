@@ -5,6 +5,7 @@ tags:
 - 算法
 - 计算机
 - Web
+slug: suanshoushaonvribenmeishounvmanhuashi
 ---
 
 # 《算法少女》不是日本美少女漫画，而是……

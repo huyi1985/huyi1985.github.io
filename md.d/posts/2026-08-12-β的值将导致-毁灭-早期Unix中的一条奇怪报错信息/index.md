@@ -27,6 +27,7 @@ tags:
 - AI
 - 开发
 - 程序员
+slug: beta-value-leads-to-destruction-strange-error-message-in-ear
 ---
 
 # β的值将导致“毁灭”：早期Unix中的一条奇怪报错信息

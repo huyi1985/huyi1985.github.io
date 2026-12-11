@@ -35,6 +35,7 @@ tags:
 - 模型
 - 开发
 - 程序员
+slug: nosql-database-ancestor-ken-dbms-masterpiece
 ---
 
 # NoSQL 数据库的鼻祖——计算机界的大佬ken的杰作DBM

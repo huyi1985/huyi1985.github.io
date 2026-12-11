@@ -8,6 +8,7 @@ tags:
 - 参数
 - bat
 - Windows
+slug: yi-hang-dos-ming-ling-simulate-linux-touch-ming-ling
 ---
 
 # 一行DOS命令“模拟”Linux的touch命令

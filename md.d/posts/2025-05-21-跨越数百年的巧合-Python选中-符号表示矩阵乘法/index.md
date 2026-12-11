@@ -15,6 +15,7 @@ tags:
 - nc
 - 神经网络
 - 程序员
+slug: matrix-multiplication-python-at-symbol
 ---
 
 # 跨越数百年的巧合：Python选中@符号表示矩阵乘法

@@ -34,6 +34,7 @@ tags:
 - Mac
 - 开发
 - 程序员
+slug: grep-command-really-written-overnight-why-is-it-called-grep
 ---
 
 # grep命令真的是一夜间就写好了？grep为什么叫grep？

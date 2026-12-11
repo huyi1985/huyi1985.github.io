@@ -13,6 +13,7 @@ tags:
 - AI
 - Mac
 draft: true
+slug: ref
 ---
 
 https://www.tomshardware.com/software/linux/linux-lays-down-the-law-on-ai-generated-code-yes-to-copilot-no-to-ai-slop-and-humans-take-the-fall-for-mistakes-after-months-of-fierce-debate-torvalds-and-maintainers-come-to-an-agreement

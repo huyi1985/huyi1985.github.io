@@ -8,6 +8,7 @@ tags:
 - GitHub
 - Git
 - 软件
+slug: someone-registered-a-counterfeit-domain-just-to-say-you-are-
 ---
 
 # 有人注册山寨域名只是为了说一句“你错了”

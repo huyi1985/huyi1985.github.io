@@ -16,6 +16,7 @@ tags:
 - Web
 - GitHub
 - Git
+slug: kuang-an-dian-ti-dan-hao-he-bu-ting-de-ctrlc-shi-tong-zhong-
 ---
 
 # 狂按电梯按钮和不停地Ctrl+C是同一种心理吗？

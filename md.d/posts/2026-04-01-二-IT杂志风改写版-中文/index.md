@@ -21,6 +21,7 @@ tags:
 - Macintosh
 - 开发
 - 工程师
+slug: it-magazine-revision
 ---
 
 # 🧾 二、IT杂志风改写版（中文）

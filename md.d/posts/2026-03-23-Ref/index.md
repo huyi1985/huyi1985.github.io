@@ -16,6 +16,7 @@ tags:
 - 模型
 - 构建
 draft: true
+slug: ref
 ---
 
 https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf

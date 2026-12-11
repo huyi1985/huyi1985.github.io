@@ -16,6 +16,7 @@ tags:
 - Windows
 - Git
 draft: true
+slug: ref-code
 ---
 
 https://gigazine.net/news/20250524-windows-moricons-dll/?utm_source=chatgpt.com

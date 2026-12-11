@@ -22,6 +22,7 @@ tags:
 - 苹果
 - Mac
 - macOS
+slug: client-must-connect-server-can-connect-itself
 ---
 
 # 客户端一定要连服务器吗？能够自己连接自己吗？

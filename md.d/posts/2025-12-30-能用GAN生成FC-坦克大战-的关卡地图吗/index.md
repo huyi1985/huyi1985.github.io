@@ -16,6 +16,7 @@ tags:
 - 神经网络
 - 模型
 - 调试
+slug: gan-generate-fc-tank-battle-level-map
 ---
 
 # 能用GAN生成FC《坦克大战》的关卡地图吗？

@@ -22,6 +22,7 @@ tags:
 - nc
 - 编译
 - 程序员
+slug: xiang-zai-jiu-jin-shan-chi-ge-a-gen-ting-xian-pai-de-xian-pa
 ---
 
 # 想在旧金山吃个阿根廷馅饼，得先pip install？

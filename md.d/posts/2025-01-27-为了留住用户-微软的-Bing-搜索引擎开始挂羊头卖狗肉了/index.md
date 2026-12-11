@@ -11,6 +11,7 @@ tags:
 - Windows
 - Microsoft
 - 微软
+slug: microsoft-bing-search-strategy
 ---
 
 # 为了留住用户，微软的 Bing 搜索引擎开始挂羊头卖狗肉了

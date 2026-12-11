@@ -7,6 +7,7 @@ tags:
 - vi
 - AI
 - 开发
+slug: ben-yi-wei-shi-gui-xin-pian-tou-dao-shou-de-shi-er-yan-hua-d
 ---
 
 # 本以为是硅芯片，偷到手的是二氧化硅的沙子

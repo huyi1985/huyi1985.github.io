@@ -10,6 +10,7 @@ tags:
 - 机器
 - 数据
 - 开发
+slug: the-first-video-game-oxo
 ---
 
 这很可能是世界上第一款电子游戏。

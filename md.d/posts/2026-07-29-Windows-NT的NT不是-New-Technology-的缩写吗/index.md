@@ -12,6 +12,7 @@ tags:
 - 构建
 - 开发
 - 工程师
+slug: windows-nt-nt-not-new-technology-abbreviation
 ---
 
 # Windows NT的NT不是“New Technology”的缩写吗？

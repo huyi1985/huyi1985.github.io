@@ -27,6 +27,7 @@ tags:
 - Mac
 - macOS
 - 软件
+slug: can-operating-systems-detect-virtual-machines
 ---
 
 # 操作系统能知道自己是在虚拟机中运行的吗？

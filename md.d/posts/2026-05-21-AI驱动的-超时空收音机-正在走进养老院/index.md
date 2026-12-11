@@ -9,6 +9,7 @@ tags:
 - 人工智能
 - Mac
 - 开发
+slug: ai-driven-super-time-radio-entering-nursing-homes
 ---
 
 # AI驱动的“超时空收音机”，正在走进养老院

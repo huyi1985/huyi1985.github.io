@@ -12,6 +12,7 @@ tags:
 - 数据
 - AI
 - 软件
+slug: welfare-share-friends-get-sacc2026-beijing-ticket
 ---
 
 # 福利 转发朋友圈领取SACC2026 北京站大会门票

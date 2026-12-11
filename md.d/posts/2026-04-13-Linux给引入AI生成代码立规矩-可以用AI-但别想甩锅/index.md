@@ -15,6 +15,7 @@ tags:
 - 编译
 - 开发
 - 工程师
+slug: linux-ai-code-guidelines
 ---
 
 # Linux给引入AI生成代码立规矩：可以用AI，但别想甩锅

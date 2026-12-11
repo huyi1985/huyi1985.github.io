@@ -8,6 +8,7 @@ tags:
 - Web
 - AI
 - 程序员
+slug: geeks-remember-lyrics-regex
 ---
 
 # 程序员如何记歌词：一行正则表达式装得下的歌词

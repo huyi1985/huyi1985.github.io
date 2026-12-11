@@ -8,6 +8,7 @@ tags:
 - 算法
 - 循环
 draft: true
+slug: faster-algorithm-to-detect-circular-linked-list
 ---
 
 # 除了快慢指针，检测环形链表还有更快的算法

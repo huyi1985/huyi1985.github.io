@@ -14,6 +14,7 @@ tags:
 - 编译
 - 开发
 - 程序员
+slug: fc-game-bomb-man-history-and-72-hour-extreme-programming
 ---
 
 # FC游戏“炸弹人”的前世与72小时极限编程

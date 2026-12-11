@@ -14,6 +14,7 @@ tags:
 - nc
 - 开发
 - 程序员
+slug: bsd-unix-cuspid-functions-go-to-hell-you-sauce-licking-pig-d
 ---
 
 # BSD Unix中粗俗的函数名：去死吧，你这舔肉汁的猪狗！

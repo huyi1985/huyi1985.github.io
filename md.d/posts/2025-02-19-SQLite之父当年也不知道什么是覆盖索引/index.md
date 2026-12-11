@@ -12,6 +12,7 @@ tags:
 - 索引
 - 开发
 - 程序员
+slug: sqlite-father-unknown-covering-index
 ---
 
 %% 

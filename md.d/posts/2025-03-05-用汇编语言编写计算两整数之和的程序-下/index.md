@@ -32,6 +32,7 @@ tags:
 - 调试
 - debug
 - 开发
+slug: assembly-language-sum-of-two-integers-part-2
 ---
 
 # 用汇编语言编写计算两整数之和的程序（下）

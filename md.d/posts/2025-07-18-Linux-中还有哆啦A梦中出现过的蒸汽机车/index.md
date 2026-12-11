@@ -13,6 +13,7 @@ tags:
 - HTML
 - GitHub
 - Git
+slug: linux-zhong-hai-you-duo-la-a-meng-zhong-chu-xian-guo-de-zhen
 ---
 
 # Linux 中还有哆啦A梦中出现过的蒸汽机车

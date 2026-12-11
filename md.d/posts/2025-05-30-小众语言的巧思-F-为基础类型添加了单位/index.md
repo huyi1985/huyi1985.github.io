@@ -12,6 +12,7 @@ tags:
 - 整数
 - 编译
 - 开发
+slug: xiao-zhong-yu-yu-de-qiao-si-f-shu-wei-ji-cheng-lei-tian-jia-
 ---
 
 # 小众语言的巧思：F#为基础类型添加了单位

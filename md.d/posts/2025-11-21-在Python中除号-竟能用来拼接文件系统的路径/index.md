@@ -15,6 +15,7 @@ tags:
 - 字符串
 - vi
 - AI
+slug: python-division-slash-path-concatenation
 ---
 
 # 在Python中除号“/”竟能用来拼接文件系统的路径

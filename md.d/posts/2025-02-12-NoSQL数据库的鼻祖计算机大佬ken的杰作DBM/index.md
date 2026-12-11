@@ -17,6 +17,7 @@ tags:
 - Redis
 - 数据
 - 开发
+slug: nosql-database-ancestor-ken-dbms
 ---
 
 # NoSQL数据库的鼻祖计算机大佬ken的杰作DBM

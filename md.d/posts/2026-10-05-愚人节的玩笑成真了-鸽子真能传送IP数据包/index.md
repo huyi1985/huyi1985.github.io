@@ -8,6 +8,7 @@ tags:
 - 数据
 - AI
 - 工程师
+slug: pigeon-transmits-ip-packets
 ---
 
 # 愚人节的玩笑成真了，鸽子真能传送IP数据包

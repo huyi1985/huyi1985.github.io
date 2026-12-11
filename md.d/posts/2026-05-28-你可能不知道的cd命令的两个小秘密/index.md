@@ -35,6 +35,7 @@ tags:
 - nc
 - AI
 - Git
+slug: two-little-secrets-of-cd-command
 ---
 
 # 你可能不知道的cd命令的两个小秘密

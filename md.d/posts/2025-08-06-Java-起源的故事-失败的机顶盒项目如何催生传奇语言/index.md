@@ -30,6 +30,7 @@ tags:
 - 调试
 - 开发
 - 软件
+slug: java-origin-story-failed-set-top-box-project
 ---
 
 # Java 起源的故事：失败的机顶盒项目如何催生传奇语言

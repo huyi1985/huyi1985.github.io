@@ -16,6 +16,7 @@ tags:
 - 数据库
 - 数据
 - 开发
+slug: php-bug-md5-equality
 ---
 
 # PHP又出Bug了？md5('240610708')竟然等于 md5('QNKCDZO')！

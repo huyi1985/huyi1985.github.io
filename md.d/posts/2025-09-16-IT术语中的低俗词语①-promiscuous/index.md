@@ -17,6 +17,7 @@ tags:
 - Mac
 - 调试
 - 开发
+slug: it-terms-vulgar-words-promiscuous
 ---
 
 # IT术语中的低俗词语①：promiscuous

@@ -9,6 +9,7 @@ tags:
 - code
 - 数据库
 - 数据
+slug: huizi-you-siyang-xiefa-python-daima
 ---
 
 # “回字有四样写法”，我写了一段Python代码

@@ -8,6 +8,7 @@ tags:
 - LLM
 - 软件
 - 程序员
+slug: cpp-mascot-fat-mouse
 ---
 
 # C++的吉祥物，是一只断了腿的肥老鼠？

@@ -5,6 +5,7 @@ tags:
 - 性能
 - AI
 - LLM
+slug: domestic-humanoid-robot-rakuten-latest-ai-based-on-chinese-d
 ---
 
 ## 「国産人型ロボ」が歩く動画を公開→なぜか注目が集まったのは……　開発陣は困惑

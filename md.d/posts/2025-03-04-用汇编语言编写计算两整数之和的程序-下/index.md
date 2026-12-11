@@ -23,6 +23,7 @@ tags:
 - AI
 - 调试
 - 软件
+slug: calculate-sum-of-two-integers-using-assembly-language-part-2
 ---
 
 # 用汇编语言编写计算两整数之和的程序（下）

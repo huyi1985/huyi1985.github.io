@@ -8,6 +8,7 @@ tags:
 - 字符
 - 字符串
 - 程序员
+slug: c-language-cold-knowledge-n-can-be-used-as-strlen
 ---
 
 # C 语言冷知识：%n能当strlen用？

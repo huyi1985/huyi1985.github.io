@@ -10,6 +10,7 @@ tags:
 - Windows
 - Windows 7
 - 软件
+slug: it-terms-fun-talk-new-adapt-old-forward-compatibility-or-bac
 ---
 
 你真的分得清**向前兼容**（forward compatibility）和**向后兼容** (backward compatibility) 吗？

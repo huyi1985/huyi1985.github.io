@@ -5,6 +5,7 @@ tags:
 - Go
 - 代码
 - 整数
+slug: discussion-on-go-languages-timeduration-elegant-or-useless
 ---
 
 # 浅谈Go语言的time.Duration：优雅还是鸡肋？

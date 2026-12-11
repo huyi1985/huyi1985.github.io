@@ -25,6 +25,7 @@ tags:
 - 构建
 - 开发
 - 程序员
+slug: typescript-understanding-japanese-grammar-typed-japanese-pro
 ---
 
 # 会写TypeScript就能理解日语语法——Typed Japanese项目能做到（吗？）

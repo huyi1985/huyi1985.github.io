@@ -12,6 +12,7 @@ tags:
 - 代码
 - nc
 - 数据
+slug: hidden-exchange-rate-tables-in-unix-source-code
 ---
 
 # 藏在Unix源代码里的两张汇率表

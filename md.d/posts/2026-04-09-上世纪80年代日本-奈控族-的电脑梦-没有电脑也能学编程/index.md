@@ -10,6 +10,7 @@ tags:
 - Web
 - 开发
 - 软件
+slug: 80s-japan-naikongz-computer-dream
 ---
 
 # 上世纪80年代日本“奈控族”的电脑梦，没有电脑也能学编程？

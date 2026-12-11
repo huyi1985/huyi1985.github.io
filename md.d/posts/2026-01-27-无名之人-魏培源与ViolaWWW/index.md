@@ -23,6 +23,7 @@ tags:
 - Apple
 - 构建
 - 开发
+slug: wumingzhiren-weipeiyuan-yu-viola-www
 ---
 
 # 无名之人：魏培源与ViolaWWW

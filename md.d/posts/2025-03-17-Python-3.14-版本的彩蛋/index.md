@@ -11,6 +11,7 @@ tags:
 - 社区
 - vi
 - 软件
+slug: python-3-14-easter-egg
 ---
 
 # Python 3.14 版本的彩蛋

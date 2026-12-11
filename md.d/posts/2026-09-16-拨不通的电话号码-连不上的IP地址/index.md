@@ -10,6 +10,7 @@ tags:
 - Web
 - 页面
 - Windows
+slug: buotong-de-dianhua-hao-ma-lian-bu-shang-de-ip-dizhi
 ---
 
 #  拨不通的电话号码，连不上的IP地址

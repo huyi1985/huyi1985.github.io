@@ -8,6 +8,7 @@ tags:
 - 页面
 - 数据库
 - 数据
+slug: t800-why-check-phone-book-in-terminator-1
 ---
 
 # 《终结者1》中T-800为什么要去翻看电话号码本？

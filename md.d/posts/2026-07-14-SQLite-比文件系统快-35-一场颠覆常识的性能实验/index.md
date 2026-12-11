@@ -45,6 +45,7 @@ tags:
 - 开发
 - 软件
 - 工程师
+slug: sqlite-faster-than-filesystem-35-percent
 ---
 
 > 以下 `----` 之间的内容不要修改

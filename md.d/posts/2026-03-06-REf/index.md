@@ -2,6 +2,7 @@
 title: REf
 date: '2026-03-06'
 draft: true
+slug: ref
 ---
 
 卢刚事件（1991 爱荷华大学枪击案）

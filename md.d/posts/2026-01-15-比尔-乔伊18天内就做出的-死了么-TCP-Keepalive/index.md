@@ -22,6 +22,7 @@ tags:
 - 数据
 - 编译
 - 程序员
+slug: bill-joy-dead-in-18-days-tcp-keepalive
 ---
 
 # 比尔·乔伊18天内就做出的“死了么”：TCP Keepalive

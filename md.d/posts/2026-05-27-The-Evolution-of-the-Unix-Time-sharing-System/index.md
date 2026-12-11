@@ -50,6 +50,7 @@ tags:
 - Mac
 - Git
 - debug
+slug: evolution-of-the-unix-time-sharing-system
 ---
 
 # The Evolution of the Unix Time-sharing System*

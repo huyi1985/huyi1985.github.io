@@ -15,6 +15,7 @@ tags:
 - HTML
 - nc
 draft: true
+slug: code
 ---
 
 ```javascript

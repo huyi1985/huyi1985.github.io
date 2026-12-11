@@ -26,6 +26,7 @@ tags:
 - Web
 - 编译
 - 开发
+slug: early-unix-developers-output-bugs
 ---
 
 # 早期Unix开发者一夜间能产出多少成绩和Bug？

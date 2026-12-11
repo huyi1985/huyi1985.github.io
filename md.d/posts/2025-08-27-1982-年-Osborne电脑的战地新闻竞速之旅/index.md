@@ -16,6 +16,7 @@ tags:
 - AI
 - 开发
 - 软件
+slug: 1982-osborne-computer-battlefield-news-race
 ---
 
 # 1982 年：Osborne电脑的战地新闻竞速之旅

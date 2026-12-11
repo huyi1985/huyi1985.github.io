@@ -18,6 +18,7 @@ tags:
 - Mac
 - macOS
 - 程序员
+slug: unix-famous-spelling-error-creat-intentional
 ---
 
 # Unix世界最著名的拼写错误creat之一是有意为之？

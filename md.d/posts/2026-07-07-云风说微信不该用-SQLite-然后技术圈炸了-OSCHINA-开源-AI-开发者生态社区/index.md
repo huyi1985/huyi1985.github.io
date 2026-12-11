@@ -25,6 +25,7 @@ tags:
 - 开发
 - 软件
 - 程序员
+slug: yunfeng-says-wechat-should-not-use-sqlite-then-tech-circle-e
 ---
 
 # 云风说微信不该用 SQLite，然后技术圈炸了 - OSCHINA - 开源 × AI · 开发者生态社区

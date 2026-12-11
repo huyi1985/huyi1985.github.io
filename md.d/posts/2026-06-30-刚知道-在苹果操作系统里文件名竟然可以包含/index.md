@@ -23,6 +23,7 @@ tags:
 - Mac
 - macOS
 - 工程师
+slug: gang-zhi-dao-zai-ping-guo-cao-zuo-xi-tong-li-wen-jian-ming-q
 ---
 
 # 刚知道，在苹果操作系统里文件名竟然可以包含/

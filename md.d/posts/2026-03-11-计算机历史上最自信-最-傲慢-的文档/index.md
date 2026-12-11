@@ -13,6 +13,7 @@ tags:
 - Web
 - vi
 - 软件
+slug: most-arrogant-document-in-computer-history
 ---
 
 # 计算机历史上最自信（最“傲慢”）的文档

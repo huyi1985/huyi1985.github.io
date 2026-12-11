@@ -14,6 +14,7 @@ tags:
 - 数据
 - Git
 - 开发
+slug: github-city-code-building-height
 ---
 
 # 如果GitHub是一座城市，你的代码大厦有没有三四层楼那么高？

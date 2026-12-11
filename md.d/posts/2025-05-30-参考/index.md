@@ -16,6 +16,7 @@ tags:
 - vi
 - Microsoft
 draft: true
+slug: can-reference
 ---
 
 # 参考

@@ -39,6 +39,7 @@ tags:
 - 构建
 - 软件
 - 程序员
+slug: sum-of-two-integers-using-assembly-language-part-1
 ---
 
 # 【文末赠书】用汇编语言编写计算两整数之和的程序（上）

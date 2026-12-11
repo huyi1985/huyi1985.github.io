@@ -23,6 +23,7 @@ tags:
 - 编译
 - 构建
 - 程序员
+slug: php-programmer-didnt-expect-variable-names-in-c-can-start-wi
 ---
 
 # PHP程序员也没想到吧？C语言的变量名，也能用$开头

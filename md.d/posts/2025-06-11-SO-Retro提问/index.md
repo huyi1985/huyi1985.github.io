@@ -15,6 +15,7 @@ tags:
 - sed
 - nc
 - AI
+slug: so-retro-ti-wen
 ---
 
 %% Unix上的touch命令为什么叫touch，与new/create/update有什么联系

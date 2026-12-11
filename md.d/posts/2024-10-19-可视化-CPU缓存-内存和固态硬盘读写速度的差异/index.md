@@ -5,6 +5,7 @@ tags:
 - 内存
 - CPU
 - 机器
+slug: visualization-cpu-cache-memory-ssd-speed-differences
 ---
 
 > 上岸后的浦岛太郎发现人事已非，一问之下，才知道原来他在龙宫待了几天，却是陆地上的好几百年。——日本民间故事《浦岛太郎》

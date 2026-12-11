@@ -29,6 +29,7 @@ tags:
 - macOS
 - 调试
 - 开发
+slug: tenex-legacy-from-command-completion-to-system-load
 ---
 
 # TENEX 的遗产：从命令补全到系统负载

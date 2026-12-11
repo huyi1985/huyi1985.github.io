@@ -24,6 +24,7 @@ tags:
 - AI
 - Windows
 - 苹果
+slug: shuyuquwen-ephemeral-cong-ling-shi-duan-kou-dao-hongyan-bodi
 ---
 
 今天来说一说 **ephemeral** 这个术语。

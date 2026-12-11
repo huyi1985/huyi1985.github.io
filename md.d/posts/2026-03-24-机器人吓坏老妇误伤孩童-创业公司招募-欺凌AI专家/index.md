@@ -10,6 +10,7 @@ tags:
 - AI
 - 人工智能
 - 模型
+slug: robot-scares-elderly-injures-child-startup-recruits-bullying
 ---
 
 # 机器人吓坏老妇误伤孩童；创业公司招募“欺凌AI专家”

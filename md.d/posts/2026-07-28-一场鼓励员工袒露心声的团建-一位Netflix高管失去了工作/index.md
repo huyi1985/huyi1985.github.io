@@ -5,6 +5,7 @@ tags:
 - 文件
 - vi
 - AI
+slug: team-building-encouraging-employees-to-speak-out-netflix-exe
 ---
 
 # 一场鼓励员工袒露心声的团建，一位Netflix高管失去了工作

@@ -16,6 +16,7 @@ tags:
 - sed
 - nc
 - Mac
+slug: backspace-and-delete-key-facts
 ---
 
 https://en.wikipedia.org/wiki/Backspace

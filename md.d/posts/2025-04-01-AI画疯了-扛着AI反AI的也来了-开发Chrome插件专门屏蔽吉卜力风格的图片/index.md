@@ -29,6 +29,7 @@ tags:
 - Git
 - 开发
 - 程序员
+slug: ai-hua-fen-le-kang-zhe-ai-fan-ai-de-ye-lai-le-kai-fa-chrome-
 ---
 
 # AI画疯了，扛着AI反AI的也来了！开发Chrome插件专门屏蔽吉卜力风格的图片

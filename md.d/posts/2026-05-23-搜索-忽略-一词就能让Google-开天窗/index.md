@@ -10,6 +10,7 @@ tags:
 - vi
 - 数据
 - AI
+slug: suo-yin-guo-yi-ci-jie-neng-rang-google-kai-tian-chuang
 ---
 
 # 搜索“忽略”一词就能让Google“开天窗”

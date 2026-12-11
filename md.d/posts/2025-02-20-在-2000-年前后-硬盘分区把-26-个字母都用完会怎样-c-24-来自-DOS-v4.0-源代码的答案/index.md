@@ -25,6 +25,7 @@ tags:
 - Git
 - 软件
 - 工程师
+slug: what-if-all-26-drive-letters-used-dos-v4-0
 ---
 
 # 在 2000 年前后，硬盘分区把 26 个字母都用完会怎样？——c(24)来自 DOS v4.0 源代码的答案

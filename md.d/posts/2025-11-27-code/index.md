@@ -5,6 +5,7 @@ tags:
 - kernel
 - return
 - vi
+slug: code
 ---
 
 ```c

@@ -24,6 +24,7 @@ tags:
 - Mac
 - 开发
 draft: true
+slug: gnu-readline-library-origin-tracking-in-unix-bsd-source-tree
 ---
 
 # GNU Readline 库在 Unix/BSD 源码树中的起源追踪

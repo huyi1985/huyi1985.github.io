@@ -10,6 +10,7 @@ tags:
 - 微软
 - Windows XP
 - Windows 7
+slug: active-desktop-1997-windows-feature
 ---
 
 # Active Desktop：1997年Windows的超前功能，桌面即浏览器

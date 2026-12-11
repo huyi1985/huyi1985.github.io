@@ -11,6 +11,7 @@ tags:
 - tail
 - sed
 - AI
+slug: pip-install-mahjong
 ---
 
 如果你喜欢打麻将🀄️，又刚好学了一点Python编程🐍，那说不定会对“mahjong”这个开源项目感兴趣。

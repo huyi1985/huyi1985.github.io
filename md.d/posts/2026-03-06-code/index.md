@@ -6,6 +6,7 @@ tags:
 - main
 - sed
 - AI
+slug: code
 ---
 
 ```rust

@@ -18,6 +18,7 @@ tags:
 - Mac
 - macOS
 - 程序员
+slug: python-source-file-naming-rules
 ---
 
 # 写了5年多Python，才知道源文件不能随便起名

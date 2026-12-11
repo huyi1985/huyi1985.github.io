@@ -4,6 +4,7 @@ date: '2026-09-22'
 tags:
 - code
 - 字符
+slug: from-unicode-of-playing-cards-j-q-hidden-card
 ---
 
 # 从扑克牌的Unicode来看J、Q间还藏着一张牌

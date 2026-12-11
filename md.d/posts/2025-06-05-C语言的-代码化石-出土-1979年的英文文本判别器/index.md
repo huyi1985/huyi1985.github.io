@@ -29,6 +29,7 @@ tags:
 - nc
 - LLM
 - 模型
+slug: c-language-code-fossil-1979-text-classifier
 ---
 
 # C语言的”代码化石“出土：1979年的英文文本判别器

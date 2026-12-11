@@ -18,6 +18,7 @@ tags:
 - 性能
 - Web
 - 数据
+slug: dartmouth-college-secretly-purchased-computer-under-furnitur
 ---
 
 # 达特茅斯学院曾“打着添置家具的幌子”，偷偷购买了台计算机

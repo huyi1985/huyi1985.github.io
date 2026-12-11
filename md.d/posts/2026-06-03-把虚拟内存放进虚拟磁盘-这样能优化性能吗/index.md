@@ -29,6 +29,7 @@ tags:
 - AI
 - Windows
 - 软件
+slug: can-virtual-memory-on-virtual-disk-optimize-performance
 ---
 
 # 把虚拟内存放进虚拟磁盘，这样能优化性能吗？

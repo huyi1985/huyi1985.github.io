@@ -23,6 +23,7 @@ tags:
 - AI
 - 构建
 - 开发
+slug: 1979-unix-v7-c-code-object-oriented-polymorphism
 ---
 
 # 1979年 UNIX V7中的一行C代码展现出了面向对象多态的精髓

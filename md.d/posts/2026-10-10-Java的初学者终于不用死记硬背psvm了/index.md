@@ -5,6 +5,7 @@ tags:
 - Java
 - main
 - AI
+slug: java-beginners-no-more-memorizing-psvm
 ---
 
 # Java的初学者终于不用死记硬背psvm了

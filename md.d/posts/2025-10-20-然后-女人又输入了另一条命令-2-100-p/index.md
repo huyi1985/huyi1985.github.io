@@ -20,6 +20,7 @@ tags:
 - 栈
 - 存储
 - 编译
+slug: women-inputs-another-command-2-100p
 ---
 
 # 然后，女人又输入了另一条命令“2 100\^p”

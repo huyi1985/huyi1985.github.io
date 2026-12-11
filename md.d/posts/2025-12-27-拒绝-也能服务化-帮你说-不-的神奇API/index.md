@@ -17,6 +17,7 @@ tags:
 - 开发
 - 软件
 - 程序员
+slug: refusal-as-a-service-magical-api-to-say-no
 ---
 
 # “拒绝”也能服务化，帮你说“不”的神奇API

@@ -7,6 +7,7 @@ tags:
 - Ken Thompson
 - 堆
 - IP
+slug: brothers-send-you-something-good-become-bell-labs-focus
 ---
 
 # 兄弟们给你寄个好东西，保证你成为贝尔实验室的焦点

@@ -17,6 +17,7 @@ tags:
 - Windows
 - 微软
 - 程序员
+slug: windows-9x-boot-progress-bar-animation
 ---
 
 # Windows 9x启动画面下方的进度条是如何动起来的

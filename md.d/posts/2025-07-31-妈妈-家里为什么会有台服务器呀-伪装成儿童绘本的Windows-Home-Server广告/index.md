@@ -17,6 +17,7 @@ tags:
 - 微软
 - 开发
 - 软件
+slug: mama-jiali-weishenme-hui-you-tai-fuwuqi-weishe-children-huib
 ---
 
 https://habr.com/ru/companies/ru_mts/articles/928850/

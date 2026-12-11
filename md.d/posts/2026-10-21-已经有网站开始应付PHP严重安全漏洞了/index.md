@@ -10,6 +10,7 @@ tags:
 - 网站
 - 社区
 - AI
+slug: php-security-vulnerability-response
 ---
 
 # 已经有网站开始应付PHP严重安全漏洞了？

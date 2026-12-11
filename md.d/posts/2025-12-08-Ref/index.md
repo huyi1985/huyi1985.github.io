@@ -23,6 +23,7 @@ tags:
 - grep
 - Git
 draft: true
+slug: ref
 ---
 
 下面给你一个简洁清晰的介绍，涵盖：

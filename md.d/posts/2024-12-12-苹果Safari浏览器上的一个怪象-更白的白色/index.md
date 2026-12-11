@@ -16,6 +16,7 @@ tags:
 - Mac
 - macOS
 - Git
+slug: strange-phenomenon-on-apple-safari-whiter-white
 ---
 
 # 苹果Safari浏览器上的一个怪象——更白的白色

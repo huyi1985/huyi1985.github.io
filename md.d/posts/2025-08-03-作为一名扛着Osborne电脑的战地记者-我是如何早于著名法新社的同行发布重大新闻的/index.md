@@ -11,6 +11,7 @@ tags:
 - 数据
 - 开发
 - 软件
+slug: as-a-war-reporter-with-osborne-computer-how-i-reported-major
 ---
 
 我叫David Kline，是一名自由记者。

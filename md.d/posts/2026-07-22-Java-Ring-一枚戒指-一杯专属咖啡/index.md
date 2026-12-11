@@ -10,6 +10,7 @@ tags:
 - 设备
 - 机器
 - 数据
+slug: java-ring-a-ring-a-cup-of-exclusive-coffee
 ---
 
 # Java Ring：一枚戒指，一杯专属咖啡

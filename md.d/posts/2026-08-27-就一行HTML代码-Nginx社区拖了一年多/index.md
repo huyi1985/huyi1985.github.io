@@ -12,6 +12,7 @@ tags:
 - 社区
 - vi
 - 开发
+slug: just-one-line-html-code-nginx-community-dragged-for-more-tha
 ---
 
 #  就一行HTML代码，Nginx社区拖了一年多

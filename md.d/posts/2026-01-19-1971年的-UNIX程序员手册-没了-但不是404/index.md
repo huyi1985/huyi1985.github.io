@@ -26,6 +26,7 @@ tags:
 - AI
 - 开发
 - 程序员
+slug: unix-programmer-manual-1971-not-404
 ---
 
 # 1971年的《UNIX程序员手册》没了！但不是404

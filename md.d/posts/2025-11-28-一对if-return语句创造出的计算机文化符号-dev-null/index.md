@@ -21,6 +21,7 @@ tags:
 - vi
 - AI
 - 苹果
+slug: if-return-dev-null
 ---
 
 # 一对if-return语句创造出的计算机文化符号：dev/null

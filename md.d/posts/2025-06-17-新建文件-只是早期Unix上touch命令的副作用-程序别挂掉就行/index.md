@@ -20,6 +20,7 @@ tags:
 - 字节
 - Web
 - 程序员
+slug: new-file-just-a-side-effect-of-touch-command-on-early-unix
 ---
 
 # ”新建文件”只是早期Unix上touch命令的副作用？程序别挂掉就行

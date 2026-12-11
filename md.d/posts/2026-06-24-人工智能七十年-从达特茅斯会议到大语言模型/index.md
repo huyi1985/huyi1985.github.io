@@ -19,6 +19,7 @@ tags:
 - 模型
 - 开发
 - 工程师
+slug: artificial-intelligence-seventy-years-dartmouth-conference-t
 ---
 
 # 人工智能七十年：从达特茅斯会议到大语言模型

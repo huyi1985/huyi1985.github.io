@@ -23,6 +23,7 @@ tags:
 - 开发
 - 软件
 - 工程师
+slug: girlfriend-worry-led-to-rewriting-510000-lines-of-code-at-mi
 ---
 
 # 女朋友的一句担心，让他在凌晨重写了51万行代码，走到了法律边缘

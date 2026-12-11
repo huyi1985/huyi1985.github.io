@@ -9,6 +9,7 @@ tags:
 - Web
 - 页面
 - 工程师
+slug: 1996-aol-outage-internet-dependence-not-new-issue
 ---
 
 # 1996年AOL大宕机：互联网依赖症不是新病

@@ -19,6 +19,7 @@ tags:
 - AI
 - 开发
 - 软件
+slug: file-transfer-between-computers-in-1982
 ---
 
 # 在1982年相距上千公里的两台计算机之间是如何传输文件的

@@ -11,6 +11,7 @@ tags:
 - IP
 - Web
 - nc
+slug: for-xiaohongshu-ketuwendangzijiziji
 ---
 
 客户端一定要连服务器吗？能够自己连接自己吗？

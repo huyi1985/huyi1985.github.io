@@ -16,6 +16,7 @@ tags:
 - SQL
 - AI
 - Git
+slug: sqlite-integer-to-string-performance-optimization-table-look
 ---
 
 # SQLite整数转字符串的性能优化：查表法的取舍

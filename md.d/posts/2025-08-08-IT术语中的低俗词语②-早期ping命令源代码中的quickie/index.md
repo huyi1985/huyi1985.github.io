@@ -19,6 +19,7 @@ tags:
 - Mac
 - macOS
 - 编译
+slug: it-terms-slang-quickie-in-ping-source-code
 ---
 
 # IT术语中的低俗词语②：早期ping命令源代码中的quickie

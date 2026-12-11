@@ -30,6 +30,7 @@ tags:
 - 开发
 - 软件
 - 程序员
+slug: hidden-command-in-early-unix-glob
 ---
 
 # 早期Unix中的“隐藏”命令——glob

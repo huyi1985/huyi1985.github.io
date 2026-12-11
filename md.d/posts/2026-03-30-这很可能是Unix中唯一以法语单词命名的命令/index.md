@@ -25,6 +25,7 @@ tags:
 - grep
 - awk
 - vi
+slug: this-is-likely-the-only-command-in-unix-named-after-a-french
 ---
 
 # 这很可能是Unix中唯一以法语单词命名的命令

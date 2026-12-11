@@ -15,6 +15,7 @@ tags:
 - 网站
 - AI
 draft: true
+slug: subscribe-button-text-strangeness-shoryuken
 ---
 
 # 订阅按钮上的文字可以有多古怪？Tedium 把“SUBSCRIBE”写成了“SHORYUKEN!”

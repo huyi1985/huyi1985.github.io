@@ -27,6 +27,7 @@ tags:
 - 构建
 - 开发
 - 工程师
+slug: nginx-apache-retirement-frankenphp
 ---
 
 # Nginx和Apache要退休了？PHP有了新搭档：缝合怪FrankenPHP！

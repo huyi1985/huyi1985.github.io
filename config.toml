@@ -17,7 +17,7 @@ contentDir = "md.d"
 # permalinks 去掉 posts/ 前缀并保留完整目录名（含日期前缀），保持 URL 与旧扁平结构一致
 # （:slug 会剥离 YAML 日期前缀，故用 :filename = bundle 目录名）
 [permalinks]
-  posts = "/:filename/"
+  posts = "/:slug/"
 
 [params]
   description = "中文计算机历史资料库与奇闻故事库：Unix、Windows、编程语言、老软件、人物与冷知识"

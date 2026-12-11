@@ -16,6 +16,7 @@ tags:
 - 版本控制
 - 开发
 - 软件
+slug: sqlite-father-creates-absolute-free-software-world
 ---
 
 日本动画片《新世纪福音战士 EVA》电视版的第 26 集有一段对**自由**的描述：

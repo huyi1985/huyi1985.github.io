@@ -6,6 +6,7 @@ tags:
 - 微软
 - 开发
 - 工程师
+slug: bill-gates-mother-not-interested-in-using-tab-key
 ---
 
 # 比尔·盖茨的母亲对该不该用TAB键不感兴趣

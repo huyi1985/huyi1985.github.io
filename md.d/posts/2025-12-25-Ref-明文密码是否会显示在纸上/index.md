@@ -14,6 +14,7 @@ tags:
 - IP
 - 模型
 draft: true
+slug: mingwenmima-shifouhui-xianshi-zai-zhi-shang
 ---
 
 柯林翰 一切都是纸

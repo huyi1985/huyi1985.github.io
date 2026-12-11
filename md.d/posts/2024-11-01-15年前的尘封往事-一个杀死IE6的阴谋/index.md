@@ -21,6 +21,7 @@ tags:
 - 微软
 - 开发
 - 程序员
+slug: 15-years-ago-sealed-past-a-conspiracy-that-killed-ie6
 ---
 
 # 15年前的尘封往事：一个杀死IE6的阴谋！

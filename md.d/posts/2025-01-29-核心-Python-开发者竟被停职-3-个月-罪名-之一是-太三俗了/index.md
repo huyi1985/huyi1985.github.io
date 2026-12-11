@@ -19,6 +19,7 @@ tags:
 - nc
 - 开发
 - 软件
+slug: core-python-developer-suspended-3-months-one-charge-too-vulg
 ---
 
 # 核心 Python 开发者竟被停职 3 个月，“罪名”之一是“太三俗了”

@@ -26,6 +26,7 @@ tags:
 - Git
 - 软件
 - 程序员
+slug: hongloumeng-wangxiaobo-yinmi-zai-unicode-jiaoji-de-liang-ge-
 ---
 
 # 《红楼梦》、王小波与隐秘在Unicode角落里的两个汉字

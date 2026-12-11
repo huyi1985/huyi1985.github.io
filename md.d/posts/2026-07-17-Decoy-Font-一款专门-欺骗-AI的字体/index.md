@@ -12,6 +12,7 @@ tags:
 - 大模型
 - 模型
 - 开发
+slug: decoy-font-ai-deception
 ---
 
 # Decoy Font：一款专门“欺骗”AI的字体

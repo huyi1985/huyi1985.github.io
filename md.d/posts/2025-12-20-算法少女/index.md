@@ -3,6 +3,7 @@ title: 算法少女
 date: '2025-12-20'
 tags:
 - 算法
+slug: suanshagnv
 ---
 
 ## Wiki

@@ -10,6 +10,7 @@ tags:
 - 计算机
 - Web
 - 数据
+slug: foo-yuan-yu-han-yu
 ---
 
 # 计算机术语“foo”来源于汉语？

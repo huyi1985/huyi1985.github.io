@@ -9,6 +9,7 @@ tags:
 - 网络
 - 程序员
 draft: true
+slug: sudo-yixiangyaode-logoweihansandwich
 ---
 
 # sudo一下得到想要的，Logo为何是三明治

@@ -27,6 +27,7 @@ tags:
 - LLM
 - 模型
 - Windows
+slug: dns-server-as-encyclopedia
 ---
 
 # 当DNS服务器变成了“十万个为什么”的百科全书

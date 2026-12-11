@@ -31,6 +31,7 @@ tags:
 - LLM
 - Mac
 - Git
+slug: claude-code-source-code-leak-github-copyright-violation-meth
 ---
 
 **标题**: Claude Code の流出したソースコードを GitHub に公開した人が著作権違反を回避した方法がヤバすぎ

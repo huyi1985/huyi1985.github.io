@@ -12,6 +12,7 @@ tags:
 - 大模型
 - 模型
 - 开发
+slug: japan-ai-industry-recent-awkward-moments-robotics-and-models
 ---
 
 # 日本AI产业近日的尴尬小时刻：机器人靠大腿出圈，模型被扒“套壳”

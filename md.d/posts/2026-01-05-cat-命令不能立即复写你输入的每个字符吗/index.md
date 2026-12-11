@@ -15,6 +15,7 @@ tags:
 - 字符
 - cat
 - 数据
+slug: cat-command-cannot-immediately-overwrite-each-character-you-
 ---
 
 # `cat -`命令不能立即复写你输入的每个字符吗？

@@ -71,6 +71,7 @@ tags:
 - 软件
 - 工程师
 draft: true
+slug: init-evolution-history-from-bugs-none-possible-to-systemd
 ---
 
 # init 完整演进史：从 "BUGS none possible" 到 systemd

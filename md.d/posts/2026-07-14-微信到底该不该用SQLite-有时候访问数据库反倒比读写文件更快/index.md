@@ -17,6 +17,7 @@ tags:
 - SQL
 - 数据
 - 开发
+slug: weixin-dao-di-gai-bu-gai-yong-sqlite-you-shi-hou-fang-wen-sh
 ---
 
 # 微信到底该不该用SQLite？有时候访问数据库反倒比读写文件更快？

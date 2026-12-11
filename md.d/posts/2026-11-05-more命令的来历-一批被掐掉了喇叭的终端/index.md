@@ -8,6 +8,7 @@ tags:
 - 文件
 - 输出
 draft: true
+slug: more-command-origin-terminated-terminals
 ---
 
 # more命令的来历：一批被掐掉了喇叭的终端

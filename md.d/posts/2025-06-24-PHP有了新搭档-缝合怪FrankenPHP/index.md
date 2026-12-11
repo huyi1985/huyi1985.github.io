@@ -16,6 +16,7 @@ tags:
 - vi
 - 数据
 - 开发
+slug: php-new-partner-frankenphp
 ---
 
 # PHP有了新搭档：缝合怪FrankenPHP！

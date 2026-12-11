@@ -11,6 +11,7 @@ tags:
 - Mac
 - macOS
 - 软件
+slug: tart-virtualization-tool-for-apple-silicon
 ---
 
 前一阵，单位好不容易“开恩”，给我把使用了多年的 Intel MacBook 换成了 M3 的 MacBook。

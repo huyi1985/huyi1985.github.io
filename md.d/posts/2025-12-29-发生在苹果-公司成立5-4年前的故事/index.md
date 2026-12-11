@@ -9,6 +9,7 @@ tags:
 - 网络
 - Web
 - 苹果
+slug: story-from-5-plus-4-years-before-apple-inc-founded
 ---
 
 # 发生在苹果公司成立5+4年前的故事

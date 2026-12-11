@@ -20,6 +20,7 @@ tags:
 - LLM
 - Mac
 draft: true
+slug: brian-fox-gnu-user-interaction-tool
 ---
 
 # Brian Fox 与 GNU 用户交互工具

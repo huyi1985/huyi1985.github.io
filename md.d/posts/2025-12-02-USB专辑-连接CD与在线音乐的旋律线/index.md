@@ -7,6 +7,7 @@ tags:
 - 网络
 - Web
 - 工程师
+slug: usb-album-connecting-cd-and-online-music-melodies
 ---
 
 # USB专辑：连接CD与在线音乐的旋律线

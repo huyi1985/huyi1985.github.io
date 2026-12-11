@@ -10,6 +10,7 @@ tags:
 - 整数
 - 编译
 - 开发
+slug: grammar-in-minority-languages-adding-units-to-f-basic-types
 ---
 
 # 小众语言中的语法巧思：F#为基础类型添加单位

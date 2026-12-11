@@ -14,6 +14,7 @@ tags:
 - Web
 - sed
 - AI
+slug: sum-of-decimals-between-minus-one-and-one
 ---
 
 # 反直觉！-1和1之间所有小数之和是多少？不是0吗？

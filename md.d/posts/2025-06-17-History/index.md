@@ -52,6 +52,7 @@ tags:
 - Git
 - 编译
 - 开发
+slug: history
 ---
 
 有人曾问 Ken Thompson：“如果能重来一次，你会怎么重新设计 UNIX？”  

@@ -10,6 +10,7 @@ tags:
 - vi
 - AI
 - 开发
+slug: world-cup-loss-ai-comforts-female-fans-not-for-international
 ---
 
 # 世界杯刚一输球，AI就开始“安慰”起女球迷，结果却不是为了跨国恋

@@ -8,6 +8,7 @@ tags:
 - 互联网
 - 网络
 - Web
+slug: mysterious-persian-numeric-radio-broadcasts-during-iran-war
 ---
 
 # 伊朗战争期间，一个神秘的波斯语数字电台开始广播了

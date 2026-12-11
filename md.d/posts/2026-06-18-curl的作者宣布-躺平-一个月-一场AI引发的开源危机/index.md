@@ -23,6 +23,7 @@ tags:
 - 模型
 - 开发
 - 程序员
+slug: curl-author-announces-lay-flat-for-a-month-an-ai-induced-ope
 ---
 
 # curl的作者宣布“躺平”一个月：一场AI引发的开源危机

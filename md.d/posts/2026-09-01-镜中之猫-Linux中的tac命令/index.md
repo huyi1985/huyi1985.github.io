@@ -25,6 +25,7 @@ tags:
 - batcat
 - Kafka
 - AI
+slug: mirror-cat-tac-command-linux
 ---
 
 # 镜中之猫：Linux中的tac命令

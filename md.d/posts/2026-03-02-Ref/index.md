@@ -6,6 +6,7 @@ tags:
 - HTTPS
 - Web
 draft: true
+slug: ref
 ---
 
 https://habr.com/ru/companies/timeweb/articles/991810/

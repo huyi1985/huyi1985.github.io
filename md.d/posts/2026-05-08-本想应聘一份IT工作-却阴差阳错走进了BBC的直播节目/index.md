@@ -10,6 +10,7 @@ tags:
 - 数据
 - Apple
 - 苹果
+slug: from-it-job-to-bbc-live-show
 ---
 
 # 本想应聘一份IT工作，却阴差阳错走进了BBC的直播节目

@@ -7,6 +7,7 @@ tags:
 - 代码
 - 函数
 - 类型
+slug: python-matrix-multiplication-at-symbol
 ---
 
 # Python为什么要特意引入@来做矩阵乘法呢？

@@ -20,6 +20,7 @@ tags:
 - LLM
 - 软件
 - 程序员
+slug: curl-command-get-mcdonalds-coupon
 ---
 
 # 一条cURL命令就能领取麦当劳的优惠券

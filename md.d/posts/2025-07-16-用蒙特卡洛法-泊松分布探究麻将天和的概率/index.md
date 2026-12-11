@@ -8,6 +8,7 @@ tags:
 - HTTP
 - HTTPS
 - 模型
+slug: monte-carlo-poisson-mahjong-tianhe-probability
 ---
 
 # 用蒙特卡洛法+泊松分布探究麻将天和的概率

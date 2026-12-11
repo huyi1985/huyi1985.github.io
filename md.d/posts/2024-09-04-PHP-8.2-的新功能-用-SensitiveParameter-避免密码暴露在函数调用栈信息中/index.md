@@ -20,6 +20,7 @@ tags:
 - 数据
 - AI
 - 调试
+slug: php-8-2-new-features-sensitiveparameter-avoid-password-expos
 ---
 
 我们知道，若 PHP 的程序异常退出，就会输出函数调用栈信息（stack trace）。信息中列出了每一次函数调用，从产生异常的最内层函数开始，到调用这个函数的函数，再到更外层的函数，逐级向外，一直到虚拟的 `main()` 函数为止。其间每一个函数的名字和参数都会被打印出来，以便于调试和排查问题。

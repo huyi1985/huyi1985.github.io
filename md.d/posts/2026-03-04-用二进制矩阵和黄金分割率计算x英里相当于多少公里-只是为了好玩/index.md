@@ -6,6 +6,7 @@ tags:
 - 整数
 - 二进制
 - Web
+slug: binary-matrix-golden-ratio-miles-to-kilometers
 ---
 
 # 用二进制矩阵和黄金分割率计算x英里相当于多少公里——只是为了好玩

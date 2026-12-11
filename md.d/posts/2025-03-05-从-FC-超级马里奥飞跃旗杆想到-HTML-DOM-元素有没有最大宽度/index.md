@@ -17,6 +17,7 @@ tags:
 - 数据
 - Git
 - 开发
+slug: html-dom-maximum-width
 ---
 
 # 从 FC 超级马里奥飞跃旗杆想到：HTML DOM 元素有没有最大宽度？

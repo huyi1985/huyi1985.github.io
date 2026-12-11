@@ -11,6 +11,7 @@ tags:
 - 编译
 - 开发
 - 程序员
+slug: linus-torvalds-public-criticism
 ---
 
 # Linus Torvalds 公开吐槽

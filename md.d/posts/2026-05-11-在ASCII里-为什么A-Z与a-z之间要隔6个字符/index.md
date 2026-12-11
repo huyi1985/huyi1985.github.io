@@ -9,6 +9,7 @@ tags:
 - x86
 - Web
 - 构建
+slug: why-is-there-a-6-character-gap-between-a-z-and-a-z-in-ascii
 ---
 
 # 在ASCII里，为什么A～Z与a～z之间要隔6个字符？

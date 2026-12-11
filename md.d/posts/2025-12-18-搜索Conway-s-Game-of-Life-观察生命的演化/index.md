@@ -11,6 +11,7 @@ tags:
 - 索引
 - 模型
 - 调试
+slug: conways-game-of-life-observe-evolution
 ---
 
 # 搜索Conway's Game of Life，观察生命的演化

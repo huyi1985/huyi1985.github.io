@@ -14,6 +14,7 @@ tags:
 - HTTP
 - HTTPS
 - nc
+slug: c-code-1979-check-if-text-is-english
 ---
 
 # 出土于1979年的C代码：如何判断一段文本是不是英文？

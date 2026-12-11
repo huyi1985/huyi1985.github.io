@@ -25,6 +25,7 @@ tags:
 - 开发
 - 软件
 - 工程师
+slug: cd-command-originally-had-two-other-names
 ---
 
 # cd命令最初不叫cd，竟有两个曾用名

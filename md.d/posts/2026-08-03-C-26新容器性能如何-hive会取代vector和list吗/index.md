@@ -13,6 +13,7 @@ tags:
 - 数据
 - 编译
 draft: true
+slug: c-26-new-containers-performance-hive-replace-vector-list
 ---
 
 # C++ 26新容器性能如何？hive会取代vector和list吗？

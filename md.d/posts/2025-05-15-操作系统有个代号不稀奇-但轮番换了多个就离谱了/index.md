@@ -19,6 +19,7 @@ tags:
 - 苹果
 - 开发
 - 程序员
+slug: operatingsystemcodenames
 ---
 
 # 操作系统有个代号不稀奇，但轮番换了多个就离谱了

@@ -13,6 +13,7 @@ tags:
 - vi
 - AI
 draft: true
+slug: init-v4-man
 ---
 
 INIT (VII)                    6/15/72                    INIT (VII)

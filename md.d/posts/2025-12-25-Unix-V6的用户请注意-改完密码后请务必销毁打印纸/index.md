@@ -16,6 +16,7 @@ tags:
 - SQL
 - MySQL
 - 程序员
+slug: unix-v6-user-password-change-print-paper-destruction
 ---
 
 # Unix V6的用户请注意：改完密码后请务必销毁打印纸

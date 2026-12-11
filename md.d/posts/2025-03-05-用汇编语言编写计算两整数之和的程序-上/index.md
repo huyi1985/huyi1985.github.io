@@ -41,6 +41,7 @@ tags:
 - 构建
 - 软件
 - 程序员
+slug: assembly-language-program-to-calculate-sum-of-two-integers-p
 ---
 
 # 用汇编语言编写计算两整数之和的程序（上）

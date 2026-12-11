@@ -13,6 +13,7 @@ tags:
 - 开发
 - 软件
 - 工程师
+slug: moricons-dll-windows-3-0-pc-software
 ---
 
 # moricons.dll：一扇通往Windows 3.0时代PC软件世界的窗口

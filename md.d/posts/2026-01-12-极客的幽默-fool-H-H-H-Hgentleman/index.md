@@ -12,6 +12,7 @@ tags:
 - 设备
 - HTML
 - vi
+slug: geeks-humor-fool-gentleman
 ---
 
 # 极客的幽默：fool^H^H^H\^Hgentleman

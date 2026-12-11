@@ -39,6 +39,7 @@ tags:
 - 开发
 - 软件
 - 工程师
+slug: bill-gates-donkey-ibm
 ---
 
 # 比尔·盖茨、驴子🫏与IBM

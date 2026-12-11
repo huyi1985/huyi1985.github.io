@@ -24,6 +24,7 @@ tags:
 - Git
 - 构建
 - 开发
+slug: doom-game-style-captcha
 ---
 
 # DOOM游戏风格的验证码——能杀死3个怪物你就不是自动化程序

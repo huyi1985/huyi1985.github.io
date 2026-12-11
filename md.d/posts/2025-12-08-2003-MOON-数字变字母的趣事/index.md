@@ -8,6 +8,7 @@ tags:
 - 代码
 - Web
 - grep
+slug: 2003-moon-digit-to-letter-fun
 ---
 
 # 2003=MOON：数字变字母的趣事

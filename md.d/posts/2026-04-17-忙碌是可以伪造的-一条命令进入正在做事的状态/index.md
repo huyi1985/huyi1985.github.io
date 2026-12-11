@@ -25,6 +25,7 @@ tags:
 - Git
 - 编译
 - 软件
+slug: busy-is-fake-a-command-to-enter-doing-state
 ---
 
 # 忙碌是可以伪造的，一条命令进入正在做事的状态

@@ -21,6 +21,7 @@ tags:
 - 开发
 - 软件
 - 程序员
+slug: maybe-missed-this-issue-of-the-magazine-there-would-be-no-mi
 ---
 
 # 也许错过了这期杂志就没有今天的微软公司了

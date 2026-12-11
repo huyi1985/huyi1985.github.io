@@ -6,6 +6,7 @@ tags:
 - 设备
 - ARM
 - 互联网
+slug: funding-crisis-onlyfans
 ---
 
 # 研究经费告急，另辟蹊径，靠OnlyFans筹资

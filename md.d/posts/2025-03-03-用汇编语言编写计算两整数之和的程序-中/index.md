@@ -34,6 +34,7 @@ tags:
 - debug
 - 开发
 - 软件
+slug: calculate-sum-of-two-integers-using-assembly
 ---
 
 # 用汇编语言编写计算两整数之和的程序（中）

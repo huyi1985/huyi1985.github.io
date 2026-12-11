@@ -20,6 +20,7 @@ tags:
 - 社区
 - 微软
 - 程序员
+slug: remembering-father-of-basic-art-bas-and-city-pop
 ---
 
 # 悼念BASIC语言之父：ART.BAS与City Pop

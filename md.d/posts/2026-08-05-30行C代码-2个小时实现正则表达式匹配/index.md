@@ -17,6 +17,7 @@ tags:
 - IP
 - grep
 - vi
+slug: 30-lines-c-code-2-hours-regex-matching
 ---
 
 # 30行C代码、2个小时实现正则表达式匹配

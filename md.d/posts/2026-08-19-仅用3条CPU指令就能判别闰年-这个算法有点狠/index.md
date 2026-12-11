@@ -11,6 +11,7 @@ tags:
 - 编译
 - 程序员
 draft: true
+slug: leap-year-check-with-3-cpu-instructions
 ---
 
 # 仅用3条CPU指令就能判别闰年？这个算法有点狠

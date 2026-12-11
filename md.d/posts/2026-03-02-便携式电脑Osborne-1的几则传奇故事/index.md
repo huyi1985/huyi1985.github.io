@@ -15,6 +15,7 @@ tags:
 - Macintosh
 - 软件
 - 工程师
+slug: osborne-1-legends
 ---
 
 # 便携式电脑Osborne 1的几则传奇故事

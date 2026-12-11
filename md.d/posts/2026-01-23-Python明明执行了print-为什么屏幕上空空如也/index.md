@@ -16,6 +16,7 @@ tags:
 - 参数
 - grep
 - 程序员
+slug: python-print-empty-output
 ---
 
 # Python明明执行了print，为什么屏幕上空空如也

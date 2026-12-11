@@ -9,6 +9,7 @@ tags:
 - nc
 - AI
 - 开发
+slug: silly-metric-lines-of-code-ai
 ---
 
 AWS CEO：AI写了多少行代码是个愚蠢的指标

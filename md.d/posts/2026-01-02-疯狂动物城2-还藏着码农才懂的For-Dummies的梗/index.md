@@ -6,6 +6,7 @@ tags:
 - 计算机
 - IP
 - Web
+slug: zootopia-2-for-dummies-code
 ---
 
 # 《疯狂动物城2》还藏着码农才懂的For Dummies的梗

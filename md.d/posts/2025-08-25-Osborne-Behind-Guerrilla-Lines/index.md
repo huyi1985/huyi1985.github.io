@@ -30,6 +30,7 @@ tags:
 - Mac
 - 开发
 - 软件
+slug: osborne-behind-guerrilla-lines
 ---
 
 https://archive.org/details/kilobaudmagazine-1982-07/page/n43/mode/2up?view=theater

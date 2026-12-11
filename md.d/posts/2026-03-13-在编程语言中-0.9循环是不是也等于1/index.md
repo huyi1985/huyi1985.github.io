@@ -22,6 +22,7 @@ tags:
 - Web
 - cat
 - Mac
+slug: is-0-9-repeating-equal-to-1
 ---
 
 # 在编程语言中，0.9循环是不是也等于1？
