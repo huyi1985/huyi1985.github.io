@@ -3,7 +3,7 @@ title: 小众语言的巧思：F#为基础类型添加了单位
 date: '2025-05-30'
 tags:
 - programming-language
-- C++
+- cpp
 - Go
 - code
 - compiler

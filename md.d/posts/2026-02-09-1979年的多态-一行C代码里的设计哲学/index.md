@@ -18,7 +18,7 @@ tags:
 - V7
 - time-sharing
 - c-language
-- C++
+- cpp
 - Go
 - Java
 - code

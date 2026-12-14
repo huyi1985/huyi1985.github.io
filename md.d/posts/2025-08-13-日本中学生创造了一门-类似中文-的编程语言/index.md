@@ -7,7 +7,7 @@ tags:
 - input
 - output
 - programming-language
-- C++
+- cpp
 - Python
 - PHP
 - Go

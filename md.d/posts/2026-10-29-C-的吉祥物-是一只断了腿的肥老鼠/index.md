@@ -3,7 +3,7 @@ title: C++的吉祥物，是一只断了腿的肥老鼠？
 date: '2026-10-29'
 tags:
 - man
-- C++
+- cpp
 - Web
 - LLM
 - software

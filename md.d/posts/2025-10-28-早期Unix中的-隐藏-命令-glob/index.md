@@ -14,7 +14,7 @@ tags:
 - syscall
 - PDP-7
 - PDP-11
-- C++
+- cpp
 - Python
 - Go
 - source-code

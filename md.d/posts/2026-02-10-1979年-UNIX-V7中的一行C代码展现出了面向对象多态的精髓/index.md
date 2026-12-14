@@ -9,7 +9,7 @@ tags:
 - syscall
 - bell-labs
 - V7
-- C++
+- cpp
 - code
 - function
 - parameter

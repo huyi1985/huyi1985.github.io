@@ -4,7 +4,7 @@ date: '2025-02-21'
 tags:
 - input
 - DEC
-- C++
+- cpp
 - PHP
 - code
 - character
