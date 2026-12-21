@@ -1,13 +1,3 @@
----
-title: 发生在苹果公司成立5+4年前的故事
-date: '2025-12-29'
-tags:
-- apple
-- AT&T
-- signal
-slug: story-from-5-plus-4-years-before-apple-inc-founded
----
-
 # 发生在苹果公司成立5+4年前的故事
 
 1971 年，距离著名的苹果公司成立还有五年时间。

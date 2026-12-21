@@ -1,13 +1,3 @@
----
-title: 在日本职场保存Excel前要把光标移回A1？
-date: '2026-10-18'
-tags:
-- file
-- data
-- software
-slug: save-excel-cursor-a1-japan
----
-
 # 在日本职场保存Excel前要把光标移回A1？
 
 据说，在日本职场，保存 Excel 文件前把光标（活动单元格）移回 A1，不只是使用习惯，还是一种职场礼仪。

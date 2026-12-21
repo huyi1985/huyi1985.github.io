@@ -1,13 +1,3 @@
----
-title: 计算机历史上最自信（最“傲慢”）的文档
-date: '2026-03-11'
-tags:
-- Unix
-- bell-labs
-- Ken Thompson
-slug: most-arrogant-document-in-computer-history
----
-
 # 计算机历史上最自信（最“傲慢”）的文档
 
 在 **Unix V3**（1973 年 2 月）的 `init(VII)` 手册页的结尾处，出现了堪称计算机历史上最自信（最“傲慢”）的一段文档说明：

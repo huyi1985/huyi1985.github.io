@@ -1,13 +1,3 @@
----
-title: IT术语中的低俗词语①：promiscuous
-date: '2025-09-16'
-tags:
-- network
-- kernel
-- Linux
-slug: it-terms-vulgar-words-promiscuous
----
-
 # IT术语中的低俗词语①：promiscuous
 
 IT技术圈的术语（黑话）自有其传承。早期黑客文化中，讽刺与反叛几乎是一种身份象征，不正经，才够格。调侃、低俗乃至粗口风格的俚语成为黑客社群的通用术语，其中一些词语还沉淀到了官方文档和源代码中。

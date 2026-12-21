@@ -1,13 +1,3 @@
----
-title: BSD Unix中粗俗的函数名：去死吧，你这舔肉汁的猪狗！
-date: '2026-10-28'
-tags:
-- BSD
-- Unix
-- function
-slug: bsd-unix-cuspid-functions-go-to-hell-you-sauce-licking-pig-d
----
-
 # BSD Unix中粗俗的函数名：去死吧，你这舔肉汁的猪狗！
 
 1987 年前后，加州大学伯克利分校的计算机系统研究组在开发 BSD Unix 时，有程序员起了个相当不客气的函数名：`die_you_gravy_sucking_pig_dog()`，直译过来就是：“去死吧，你这舔肉汁的猪狗！”

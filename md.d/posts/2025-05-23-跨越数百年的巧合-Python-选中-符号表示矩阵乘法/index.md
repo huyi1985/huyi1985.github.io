@@ -1,14 +1,3 @@
----
-title: 跨越数百年的巧合：Python 选中 @ 符号表示矩阵乘法
-date: '2025-05-23'
-tags:
-- Python
-- function
-- type
-draft: true
-slug: cross-century-coincidence-python-selects-at-symbol-for-matri
----
-
 # 跨越数百年的巧合：Python 选中 @ 符号表示矩阵乘法
 
 Python 从 3.5 开始，引入了 @ 符号表示矩阵乘法，这是通过 PEP 465 号提案正式确立的。

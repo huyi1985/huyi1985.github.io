@@ -1,14 +1,3 @@
----
-title: Brian Fox 与 GNU 用户交互工具
-date: '2026-03-05'
-tags:
-- bash
-- shell
-- terminal
-draft: true
-slug: brian-fox-gnu-user-interaction-tool
----
-
 # Brian Fox 与 GNU 用户交互工具
 
 ## Brian Fox 的三大贡献

@@ -1,13 +1,3 @@
----
-title: 便携式电脑Osborne 1的几则传奇故事
-date: '2026-03-02'
-tags:
-- computer
-- BASIC
-- microsoft
-slug: osborne-1-legends
----
-
 # 便携式电脑Osborne 1的几则传奇故事
 
 亚当·奥斯本（Adam Osborne）创造的 **Osborne 1**（奥斯本 1 号）可谓是历史上**第一台真正的便携式电脑**，引领了 1980 年代初的微型计算机潮流。

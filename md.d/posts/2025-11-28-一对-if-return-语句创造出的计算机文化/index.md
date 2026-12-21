@@ -1,12 +1,3 @@
----
-title: 一对 if-return 语句创造出的计算机文化
-date: '2025-11-28'
-tags:
-- kernel
-- return
-- vi
----
-
 ```c
 // usr/sys/conf/c.c
 struct    cdevsw    cdevsw[] =

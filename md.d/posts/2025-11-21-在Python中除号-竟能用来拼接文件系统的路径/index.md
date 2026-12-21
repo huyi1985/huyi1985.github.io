@@ -1,13 +1,3 @@
----
-title: 在Python中除号“/”竟能用来拼接文件系统的路径
-date: '2025-11-21'
-tags:
-- Python
-- path
-- filesystem
-slug: python-division-slash-path-concatenation
----
-
 # 在Python中除号“/”竟能用来拼接文件系统的路径
 
 看看这段 AI 写出的 Python 代码，会不会觉得 AI 又错了?

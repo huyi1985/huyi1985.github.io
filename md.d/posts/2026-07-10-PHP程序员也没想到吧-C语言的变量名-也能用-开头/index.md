@@ -1,13 +1,3 @@
----
-title: PHP程序员也没想到吧？C语言的变量名，也能用$开头
-date: '2026-07-10'
-tags:
-- PHP
-- c-language
-- programming-language
-slug: php-programmer-didnt-expect-variable-names-in-c-can-start-wi
----
-
 # PHP程序员也没想到吧？C语言的变量名，也能用$开头
 
 在 PHP 程序员眼里，`$` 似乎是这门语言独有的标记，因为变量名必须以 `$` 开头。

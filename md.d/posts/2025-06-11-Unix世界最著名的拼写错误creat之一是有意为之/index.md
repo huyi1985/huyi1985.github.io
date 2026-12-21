@@ -1,13 +1,3 @@
----
-title: Unix世界最著名的拼写错误creat之一是有意为之？
-date: '2025-06-11'
-tags:
-- Unix
-- syscall
-- man
-slug: unix-famous-spelling-error-creat-intentional
----
-
 # Unix世界最著名的拼写错误creat之一是有意为之？
 
 在 Unix 世界中，著名的拼写错误之一，大概就是那个结尾少一个字母 “e” 的系统调用 —— `creat()`。

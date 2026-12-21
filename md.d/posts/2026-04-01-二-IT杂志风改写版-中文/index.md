@@ -1,13 +1,3 @@
----
-title: 🧾 二、IT杂志风改写版（中文）
-date: '2026-04-01'
-tags:
-- AI
-- artificial-intelligence
-- model
-slug: it-magazine-revision
----
-
 # 🧾 二、IT杂志风改写版（中文）
 
 # “AI太完美了，所以我几乎不用”——沃兹尼亚克对AI态度冷淡

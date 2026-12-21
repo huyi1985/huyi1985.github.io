@@ -1,13 +1,3 @@
----
-title: 云风说微信不该用 SQLite，然后技术圈炸了 - OSCHINA - 开源 × AI · 开发者生态社区
-date: '2026-07-07'
-tags:
-- database
-- SQL
-- community
-slug: yunfeng-says-wechat-should-not-use-sqlite-then-tech-circle-e
----
-
 # 云风说微信不该用 SQLite，然后技术圈炸了 - OSCHINA - 开源 × AI · 开发者生态社区
 
 一位开发者提问微信聊天记录存储方式引发中文技术圈争论，云风认为**纯文本**追加优于SQLite，但vczh指出工程实现问题，vczh认为SQLite本身没问题，反对声音还包括用户体验和工程可靠性质疑。技术选型争议分为SQLite与纯文本，深层反映两代人对工程问题定义差异。

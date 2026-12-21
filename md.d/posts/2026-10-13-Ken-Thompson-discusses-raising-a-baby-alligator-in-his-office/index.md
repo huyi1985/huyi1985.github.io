@@ -1,14 +1,3 @@
----
-title: Ken Thompson discusses raising a baby alligator in his office
-date: '2026-10-13'
-tags:
-- Bell Labs
-- Ken Thompson
-- Go
-draft: true
-slug: ken-thompson-baby-alligator-office
----
-
 # Ken Thompson discusses raising a baby alligator in his office
 
 https://www.youtube.com/watch?v=LK-MydN4kHM

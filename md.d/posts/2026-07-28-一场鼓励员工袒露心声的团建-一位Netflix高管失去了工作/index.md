@@ -1,13 +1,3 @@
----
-title: 一场鼓励员工袒露心声的团建，一位Netflix高管失去了工作
-date: '2026-07-28'
-tags:
-- file
-- vi
-- AI
-slug: team-building-encouraging-employees-to-speak-out-netflix-exe
----
-
 # 一场鼓励员工袒露心声的团建，一位Netflix高管失去了工作
 
 2026 年 1 月，Netflix 的视觉特效子公司 Eyeline Studios 举办了一场团建活动。其中一个名为“脆弱与信任”的环节，鼓励员工分享自己的私人经历，以建立团队信任。

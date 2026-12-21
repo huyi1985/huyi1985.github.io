@@ -1,13 +1,3 @@
----
-title: 藏在Unix源代码里的两张汇率表
-date: '2026-09-02'
-tags:
-- Unix
-- V7
-- source-code
-slug: hidden-exchange-rate-tables-in-unix-source-code
----
-
 # 藏在Unix源代码里的两张汇率表
 
 这两张汇率表，一张来自 1975 年 5 月发布的 Unix V6，汇率冻结在 1974 年 9 月 6 日；另一张来自 1979 年 1 月发布的 Unix V7，汇率冻结在 1978 年 11 月 10 日。

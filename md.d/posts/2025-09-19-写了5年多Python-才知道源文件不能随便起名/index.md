@@ -1,13 +1,3 @@
----
-title: 写了5年多Python，才知道源文件不能随便起名
-date: '2025-09-19'
-tags:
-- Python
-- file
-- path
-slug: python-source-file-naming-rules
----
-
 # 写了5年多Python，才知道源文件不能随便起名
 
 又到了决定午饭吃什么的时候了，单位周边的餐馆早就吃腻了，但也不能不吃。于是我打算写个小程序，让 Python 随机帮我选出午饭菜单。

@@ -1,13 +1,3 @@
----
-title: SQLite之父当年也不知道什么是覆盖索引
-date: '2025-02-19'
-tags:
-- database
-- SQL
-- index
-slug: sqlite-covering-index-explained
----
-
 %% 
 今天，对于大多数程序员、特别是 CRUD boys 来说，“什么是覆盖索引（covering index）？”似乎是一道烂大街的八股面试题了，恐怕连应届生都能倒背如流。（实际中用不用得上再单说，看我一个`SELECT * ...`，就失效了吧）
 

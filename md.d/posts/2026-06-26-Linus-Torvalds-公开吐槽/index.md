@@ -1,13 +1,3 @@
----
-title: Linus Torvalds 公开吐槽
-date: '2026-06-26'
-tags:
-- open-source
-- AI
-- compiler
-slug: linus-torvalds-public-criticism
----
-
 # Linus Torvalds 公开吐槽
 
 Linus Torvalds最近在开源峰会上公开吐槽：每次听到有人吹嘘“现在99%的代码都是AI写的”，就忍不住生气。为什么？因为按这个逻辑，这些人的代码100%都是“编译器”生成的，可他们怎么从来不这么说？

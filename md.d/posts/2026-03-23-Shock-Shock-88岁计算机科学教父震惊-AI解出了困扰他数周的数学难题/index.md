@@ -1,13 +1,3 @@
----
-title: Shock! Shock! 88岁计算机科学教父震惊：AI解出了困扰他数周的数学难题
-date: '2026-03-23'
-tags:
-- AI
-- model
-- computer
-slug: shock-88-year-old-computer-science-father-ai-solved-math-pro
----
-
 # Shock! Shock! 88岁计算机科学教父震惊：AI解出了困扰他数周的数学难题
 
 2026 年 2 月 28 日，88 岁的 Donald Knuth（高德納）——这位被誉为“计算机科学教父”的传奇人物，发表了一篇名为《Claude's Cycles》的论文。开篇第一句话就是：

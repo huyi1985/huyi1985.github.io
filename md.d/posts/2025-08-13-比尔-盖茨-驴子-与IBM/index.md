@@ -1,13 +1,3 @@
----
-title: 比尔·盖茨、驴子🫏与IBM
-date: '2025-08-13'
-tags:
-- BASIC
-- microsoft
-- PC
-slug: bill-gates-donkey-ibm
----
-
 # 比尔·盖茨、驴子🫏与IBM
 
 1970 年代，正值美国计算机行业蓬勃发展之际，各家公司的个人计算机先后问世。前有MITS（微仪系统家用电子公司）的 Altair 8800 计算机，后有 Tandy Corporation 的 TRS-80 和苹果公司的Apple II 等微机，可谓群雄争霸，各领风骚。

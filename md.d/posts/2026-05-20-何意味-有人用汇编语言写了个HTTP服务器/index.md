@@ -1,13 +1,3 @@
----
-title: 何意味？有人用汇编语言写了个HTTP服务器
-date: '2026-05-20'
-tags:
-- assembly
-- HTTP
-- server
-slug: what-does-it-mean-someone-wrote-an-http-server-in-assembly-l
----
-
 # 何意味？有人用汇编语言写了个HTTP服务器
 
 先问两个问题：

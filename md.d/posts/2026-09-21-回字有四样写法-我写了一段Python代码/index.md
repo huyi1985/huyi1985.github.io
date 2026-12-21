@@ -1,13 +1,3 @@
----
-title: “回字有四样写法”，我写了一段Python代码
-date: '2026-09-18'
-tags:
-- Python
-- code
-- database
-slug: huizi-you-siyang-xiefa-python-daima
----
-
 # “回字有四样写法”，我写了一段Python代码
 
 “孔乙己显出极高兴的样子，将两个指头的长指甲敲着柜台，点头说，“对呀对呀！……回字有四样写法，你知道么？……”

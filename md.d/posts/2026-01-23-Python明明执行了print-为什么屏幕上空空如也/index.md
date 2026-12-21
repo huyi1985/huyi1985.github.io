@@ -1,13 +1,3 @@
----
-title: Python明明执行了print，为什么屏幕上空空如也
-date: '2026-01-23'
-tags:
-- Python
-- stdout
-- terminal
-slug: python-print-empty-output
----
-
 # Python明明执行了print，为什么屏幕上空空如也
 
 先来看这样一段 Python 代码，猜猜运行结果

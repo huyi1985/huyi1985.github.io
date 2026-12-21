@@ -1,13 +1,3 @@
----
-title: 跨越数百年的巧合：Python选中@符号表示矩阵乘法
-date: '2025-05-21'
-tags:
-- Python
-- algorithm
-- function
-slug: matrix-multiplication-python-at-symbol
----
-
 # 跨越数百年的巧合：Python选中@符号表示矩阵乘法
 
 Python 从 3.5 开始，引入了 @ 符号来表示矩阵乘法，这是通过 PEP 465 号提案正式确立的。提案本身很实用，但没有任何“考古”元素，并没有参考 @ 在历史上的其他用法。

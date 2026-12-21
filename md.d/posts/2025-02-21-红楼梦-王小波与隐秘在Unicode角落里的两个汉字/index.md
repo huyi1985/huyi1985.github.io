@@ -1,13 +1,3 @@
----
-title: 《红楼梦》、王小波与隐秘在Unicode角落里的两个汉字
-date: '2025-02-21'
-tags:
-- character
-- ASCII
-- HTML
-slug: hongloumeng-wangxiaobo-yinmi-zai-unicode-jiaoji-de-liang-ge-
----
-
 # 《红楼梦》、王小波与隐秘在Unicode角落里的两个汉字
 
 我要说的这两个汉字可不常见啊（但常有人说）。

@@ -1,13 +1,3 @@
----
-title: 搜索Conway's Game of Life，观察生命的演化
-date: '2025-12-18'
-tags:
-- browser
-- Web
-- model
-slug: conways-game-of-life-observe-evolution
----
-
 # 搜索Conway's Game of Life，观察生命的演化
 
 我小时候，喜欢看雨后的纱窗。

@@ -1,13 +1,3 @@
----
-title: 这很可能是Unix中唯一以法语单词命名的命令
-date: '2026-03-30'
-tags:
-- Unix
-- command
-- bell-labs
-slug: this-is-likely-the-only-command-in-unix-named-after-a-french
----
-
 # 这很可能是Unix中唯一以法语单词命名的命令
 
 在 Unix 的世界里，我们早已习惯了那种简洁、甚至略显隐晦的、以英语缩写命名的命令——`ls`、`cp`、`mv`、`rm`。然而，在这个由英语主导的技术王国中，却悄然存在着一位优雅的“法语访客”：`apropos`。

@@ -1,13 +1,3 @@
----
-title: 1个emoji符号竟然不算1个字符？！
-date: '2025-11-06'
-tags:
-- character
-- string
-- JavaScript
-slug: 1-emoji-bu-suanshu-1-ge-zi-fu
----
-
 # 1个emoji符号竟然不算1个字符？！
 
 为了修复一个 bug，我在浏览器的控制台里敲下了几行 JavaScript 代码，运行结果非常出乎意料：

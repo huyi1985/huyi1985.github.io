@@ -1,13 +1,3 @@
----
-title: 早期Unix开发者一夜间能产出多少成绩和Bug？
-date: '2025-12-22'
-tags:
-- Unix
-- V7
-- source-code
-slug: early-unix-developers-output-bugs
----
-
 # 早期Unix开发者一夜间能产出多少成绩和Bug？
 
 **Stephen Johnson**（史蒂芬·约翰逊）是 Bell 实验室 UNIX 阵营的早期核心开发者之一，与 Ken Thompson、Dennis Ritchie、Brian Kernighan 和 Doug McIlroy 是同事。

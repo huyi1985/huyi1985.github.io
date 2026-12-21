@@ -1,14 +1,3 @@
----
-title: 高市早苗催修PHP漏洞，她的书竟也与PHP有关
-date: '2026-10-22'
-tags:
-- PHP
-- programming-language
-- website
-draft: true
-slug: gao-shi-zao-mai-cui-xiu-php-lou-dong
----
-
 # 高市早苗催修PHP漏洞，她的书竟也与PHP有关
 
 2026 年 10 月 20 日，PHP 被曝存在两处严重漏洞，不少网站因此暂停服务。10 月 21 日晚间，日本首相高市早苗在推特发文，呼吁企业尽快修复漏洞。

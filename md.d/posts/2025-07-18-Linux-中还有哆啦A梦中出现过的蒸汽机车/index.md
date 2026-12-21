@@ -1,13 +1,3 @@
----
-title: Linux 中还有哆啦A梦中出现过的蒸汽机车
-date: '2025-07-18'
-tags:
-- Linux
-- command
-- terminal
-slug: linux-zhong-hai-you-duo-la-a-meng-zhong-chu-xian-guo-de-zhen
----
-
 # Linux 中还有哆啦A梦中出现过的蒸汽机车
 
 还记得哆啦A梦中那些出现过蒸汽机车（**SL**，Steam Locomotive）的故事吗？

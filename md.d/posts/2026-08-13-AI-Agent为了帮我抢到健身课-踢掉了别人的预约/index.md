@@ -1,14 +1,3 @@
----
-title: AI Agent为了帮我抢到健身课，踢掉了别人的预约
-date: '2026-08-13'
-tags:
-- AI
-- API
-- software
-draft: true
-slug: ai-agent-took-over-gym-class-reservation
----
-
 # AI Agent为了帮我抢到健身课，踢掉了别人的预约
 
 Andrew 就职于澳大利亚一家 AI 企业，在他眼里，每周预约健身课是件繁琐的差事。为了偷懒，他将任务交给了当下热门的 AI Agent 工具——OpenClaw。

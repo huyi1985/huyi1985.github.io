@@ -1,13 +1,3 @@
----
-title: Java Ring：一枚戒指，一杯专属咖啡
-date: '2026-07-22'
-tags:
-- Java
-- device
-- data
-slug: java-ring-a-ring-a-cup-of-exclusive-coffee
----
-
 # Java Ring：一枚戒指，一杯专属咖啡
 
 1998 年，旧金山的 JavaOne 大会现场，每位参会者领到的伴手礼不是 T 恤，也不是马克杯，而是一枚金属戒指——Java Ring。彼时正值 Java 声势最盛的年代，Sun Microsystems 将这枚戒指视作一次大胆的宣言：未来，人人手上都会戴着一台微型电脑。

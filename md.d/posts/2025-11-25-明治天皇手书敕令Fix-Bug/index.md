@@ -1,13 +1,3 @@
----
-title: 明治天皇手书敕令Fix Bug
-date: '2025-11-25'
-tags:
-- Git
-- operating-system
-- Web
-slug: meiji-emperor-handwritten-edict-fix-bug
----
-
 # 明治天皇手书敕令Fix Bug
 
 明治五年（1872 年）冬，当时的日本政府正忙着推进一件影响全国的大事：废弃沿用了千年的阴阳历，从 **1873 年 1 月 1 日**起，全面改用西洋的太阳历，也就是格里高利历。

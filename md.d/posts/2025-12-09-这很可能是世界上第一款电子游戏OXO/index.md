@@ -1,13 +1,3 @@
----
-title: 这很可能是世界上第一款电子游戏OXO
-date: '2025-12-09'
-tags:
-- computer
-- input
-- memory
-slug: the-first-video-game-oxo
----
-
 这很可能是世界上第一款电子游戏。
 
 1946年，ENIAC问世，开启了电子计算时代。三年后，剑桥大学建成了EDSAC计算机。

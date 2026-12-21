@@ -1,13 +1,3 @@
----
-title: _OXO_ (video game)
-date: '2025-12-09'
-tags:
-- DEC
-- Web
-- PC
-slug: oxo-video-game
----
-
 ![](img1.webp)
 Alexander Douglas writes OXO for EDSAC
 Graphics & Games

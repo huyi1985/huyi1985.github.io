@@ -1,13 +1,3 @@
----
-title: 就因为少了一条下划线，一个无辜的男人服刑了18个月
-date: '2026-07-30'
-tags:
-- character
-- man
-- data
-slug: due-to-missing-underline-innocent-man-served-18-months
----
-
 # 就因为少了一条下划线，一个无辜的男人服刑了18个月
 
 Brandon Klayme 在加拿大的新斯科舍省的监狱里蹲满了 18 个月。把他送进去的，不是铁证，而是一个字符，一条漏掉的下划线。

@@ -1,13 +1,3 @@
----
-title: Osborne —— Behind Guerrilla Lines
-date: '2025-08-25'
-tags:
-- computer
-- terminal
-- processor
-slug: osborne-behind-guerrilla-lines
----
-
 https://archive.org/details/kilobaudmagazine-1982-07/page/n43/mode/2up?view=theater
 pp.44
 # Osborne —— Behind Guerrilla Lines

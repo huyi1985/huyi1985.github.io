@@ -1,14 +1,3 @@
----
-title: init 完整演进史：从 "BUGS none possible" 到 systemd
-date: '2026-02-09'
-tags:
-- Unix
-- Linux
-- process
-draft: true
-slug: init-evolution-history-from-bugs-none-possible-to-systemd
----
-
 # init 完整演进史：从 "BUGS none possible" 到 systemd
 
 **跨越 51 年的系统初始化进化史 (1973-2024)**

@@ -1,13 +1,3 @@
----
-title: Claude Code の流出したソースコードを GitHub に公開した人が著作権違反を回避した方法がヤバすぎ
-date: '2026-04-03'
-tags:
-- source-code
-- GitHub
-- open-source
-slug: claude-code-source-code-leak-github-copyright-violation-meth
----
-
 **标题**: Claude Code の流出したソースコードを GitHub に公開した人が著作権違反を回避した方法がヤバすぎ
 
 **来源**: Qiita - 人気の投稿

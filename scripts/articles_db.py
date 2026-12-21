@@ -54,10 +54,12 @@ CREATE TABLE IF NOT EXISTS articles (
     bundle             TEXT NOT NULL UNIQUE,       -- md.d/posts 目录名
     date               TEXT,
     zh_url             TEXT NOT NULL,              -- /<slug-or-bundle>/（仅路径，不含域名）
+    slug               TEXT,                       -- frontmatter slug（无则 URL 用 percent-encode bundle）
     zh_html            TEXT NOT NULL,              -- md.d/posts/<bundle>/index.md
     tags               TEXT,                       -- JSON 数组
     locked             INTEGER NOT NULL DEFAULT 0, -- 1=冻结 URL/标签/渲染
-    offline            INTEGER NOT NULL DEFAULT 0, -- 1=已下线：构建注入 draft，站点不展示
+    offline            INTEGER NOT NULL DEFAULT 0, -- 1=已下线：文件删除，DB 留档
+    draft              INTEGER NOT NULL DEFAULT 0, -- 1=草稿：inject 写 draft:true，Hugo 不发布
     en_title           TEXT,
     en_slug            TEXT,
     en_url             TEXT,                       -- /en/<en_slug>/（仅路径，不含域名）
@@ -83,7 +85,7 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_ins AFTER INSERT ON articles BEGIN
     INSERT INTO articles_history(title, version, event, snapshot, changed_at)
     VALUES (NEW.title, 1, 'INSERT',
             json_object('title',NEW.title,'bundle',NEW.bundle,'date',NEW.date,'zh_url',NEW.zh_url,
-                        'zh_html',NEW.zh_html,'tags',NEW.tags,'locked',NEW.locked,'offline',NEW.offline,'en_title',NEW.en_title,
+                        'zh_html',NEW.zh_html,'tags',NEW.tags,'slug',NEW.slug,'locked',NEW.locked,'offline',NEW.offline,'draft',NEW.draft,'en_title',NEW.en_title,
                         'en_slug',NEW.en_slug,'en_url',NEW.en_url,'en_html',NEW.en_html,
                         'en_needs_translate',NEW.en_needs_translate,'updated_at',NEW.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
@@ -96,7 +98,7 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_upd AFTER UPDATE ON articles BEGIN
             (SELECT COALESCE(MAX(version),0)+1 FROM articles_history WHERE title=OLD.title),
             'UPDATE',
             json_object('title',OLD.title,'bundle',OLD.bundle,'date',OLD.date,'zh_url',OLD.zh_url,
-                        'zh_html',OLD.zh_html,'tags',OLD.tags,'locked',OLD.locked,'offline',OLD.offline,'en_title',OLD.en_title,
+                        'zh_html',OLD.zh_html,'tags',OLD.tags,'slug',OLD.slug,'locked',OLD.locked,'offline',OLD.offline,'draft',OLD.draft,'en_title',OLD.en_title,
                         'en_slug',OLD.en_slug,'en_url',OLD.en_url,'en_html',OLD.en_html,
                         'en_needs_translate',OLD.en_needs_translate,'updated_at',OLD.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
@@ -108,7 +110,8 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_del AFTER DELETE ON articles BEGIN
             (SELECT COALESCE(MAX(version),0)+1 FROM articles_history WHERE title=OLD.title),
             'DELETE',
             json_object('title',OLD.title,'bundle',OLD.bundle,'date',OLD.date,'zh_url',OLD.zh_url,
-                        'zh_html',OLD.zh_html,'tags',OLD.tags,'locked',OLD.locked,'en_title',OLD.en_title,
+                        'zh_html',OLD.zh_html,'tags',OLD.tags,'slug',OLD.slug,'locked',OLD.locked,'offline',OLD.offline,
+                        'draft',OLD.draft,'en_title',OLD.en_title,
                         'en_slug',OLD.en_slug,'en_url',OLD.en_url,'en_html',OLD.en_html,
                         'en_needs_translate',OLD.en_needs_translate,'updated_at',OLD.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
@@ -141,6 +144,32 @@ def migrate(conn: sqlite3.Connection) -> None:
     if "offline" not in cols:
         conn.execute("ALTER TABLE articles ADD COLUMN offline INTEGER NOT NULL DEFAULT 0")
         conn.commit()
+    if "draft" not in cols:
+        conn.execute("ALTER TABLE articles ADD COLUMN draft INTEGER NOT NULL DEFAULT 0")
+        conn.commit()
+    if "slug" not in cols:
+        conn.execute("ALTER TABLE articles ADD COLUMN slug TEXT")
+        # 从现有 bundle frontmatter 回填 slug
+        for r in conn.execute("SELECT bundle FROM articles"):
+            idx = POSTS_DIR / r["bundle"] / "index.md"
+            if idx.is_file():
+                fm = parse_fm(idx.read_text(encoding="utf-8", errors="replace"))
+                sl = str(fm.get("slug") or "").strip()
+                if sl:
+                    conn.execute("UPDATE articles SET slug=? WHERE bundle=?", (sl, r["bundle"]))
+        conn.commit()
+    # 旧触发器快照缺列（offline/draft）→ 重建（IF NOT EXISTS 不更新已存在的触发器）
+    trig_sql = "".join(r["sql"] or "" for r in conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type='trigger' AND name LIKE 'trg_articles_%'"))
+    need_rebuild = ("'draft',NEW.draft" not in trig_sql or trig_sql.count("'draft',OLD.draft") < 2
+                    or "'offline',OLD.offline" not in trig_sql or "'slug',NEW.slug" not in trig_sql)
+    if need_rebuild:
+        for name in ("trg_articles_ins", "trg_articles_upd", "trg_articles_del"):
+            conn.execute(f"DROP TRIGGER IF EXISTS {name}")
+        for stmt in re.findall(r'CREATE TRIGGER[^"]+?END;', SCHEMA):
+            conn.execute(stmt)
+        conn.commit()
+        print("[migrate] 历史触发器已重建（快照含 offline/draft）")
     root = base_url().rstrip("/")
     if root:
         migrated = 0
@@ -204,7 +233,24 @@ def cmd_sync(conn, args):
             print(f"  [SKIP] {bundle}：无 title")
             continue
         if fm.get("draft") is True:
-            # 库里标了 offline 的草稿：正常下线态，保留记录不删
+            # 草稿（含下线前的重复旧版/素材）：登记/保持 draft=1，URL/tags 照常同步
+            row_d = existing.get(bundle)
+            slug_d = str(fm.get("slug") or "").strip() or None
+            if row_d is None:
+                if title_owner.get(title) and title_owner[title] != bundle:
+                    print(f"  [SKIP-DRAFT] {bundle}：标题与在库文章重复（{title!r}），不登记，bundle 保留自带 frontmatter")
+                    skipped_draft += 1
+                    continue
+                cur.execute(
+                    "INSERT INTO articles (title,bundle,date,zh_url,zh_html,tags,slug,locked,draft,offline,en_needs_translate,updated_at)"
+                    " VALUES (?,?,?,?,?,?,?,0,1,0,1,?)",
+                    (title, bundle, date, url, rel_html, tags_json, slug_d, now_iso()),
+                )
+                title_owner[title] = bundle
+                inserted += 1
+            elif not row_d["draft"]:
+                cur.execute("UPDATE articles SET draft=1, updated_at=? WHERE bundle=?", (now_iso(), bundle))
+                updated += 1
             skipped_draft += 1
             continue
         tags = fm.get("tags") or []
@@ -220,9 +266,9 @@ def cmd_sync(conn, args):
                 conflicts += 1
                 continue
             cur.execute(
-                "INSERT INTO articles (title,bundle,date,zh_url,zh_html,tags,locked,en_needs_translate,updated_at)"
-                " VALUES (?,?,?,?,?,?,0,1,?)",
-                (title, bundle, date, url, rel_html, tags_json, now_iso()),
+                "INSERT INTO articles (title,bundle,date,zh_url,zh_html,tags,slug,locked,en_needs_translate,updated_at)"
+                " VALUES (?,?,?,?,?,?,?,0,1,?)",
+                (title, bundle, date, url, rel_html, tags_json, str(fm.get("slug") or "").strip() or None, now_iso()),
             )
             title_owner[title] = bundle
             inserted += 1
@@ -232,12 +278,14 @@ def cmd_sync(conn, args):
                 cur.execute("UPDATE articles SET date=?, updated_at=? WHERE bundle=?", (date, now_iso(), bundle))
             frozen += 1
         else:
+            slug_now = str(fm.get("slug") or "").strip() or None
             unchanged = (row["title"] == title and row["date"] == date and row["zh_url"] == url
-                         and row["zh_html"] == rel_html and row["tags"] == tags_json)
+                         and row["zh_html"] == rel_html and row["tags"] == tags_json
+                         and (row["slug"] if "slug" in row.keys() else None) == slug_now)
             if not unchanged:
                 cur.execute(
-                    "UPDATE articles SET title=?, date=?, zh_url=?, zh_html=?, tags=?, updated_at=? WHERE bundle=?",
-                    (title, date, url, rel_html, tags_json, now_iso(), bundle),
+                    "UPDATE articles SET title=?, date=?, zh_url=?, zh_html=?, tags=?, slug=?, updated_at=? WHERE bundle=?",
+                    (title, date, url, rel_html, tags_json, slug_now, now_iso(), bundle),
                 )
                 updated += 1
             title_owner[title] = bundle
@@ -300,7 +348,7 @@ def cmd_unlock(conn, args):
 
 def cmd_needs_translate(conn, args):
     rows = conn.execute(
-        "SELECT * FROM articles WHERE en_needs_translate=1 AND offline=0 ORDER BY date DESC"
+        "SELECT * FROM articles WHERE en_needs_translate=1 AND offline=0 AND draft=0 ORDER BY date DESC"
     ).fetchall()
     out = []
     for r in rows:
@@ -482,10 +530,10 @@ def cmd_rollback(conn, args):
     s = json.loads(h["snapshot"])
     # 快照里的 title 可能与查询参数不同（改名发生在其后）；主键用快照值
     target = s["title"]
-    cols = ["bundle", "date", "zh_url", "zh_html", "tags", "locked", "offline", "en_title",
+    cols = ["bundle", "date", "zh_url", "zh_html", "tags", "slug", "locked", "offline", "draft", "en_title",
             "en_slug", "en_url", "en_html", "en_needs_translate"]
     # 迁移前旧快照可能缺列（offline 等）→ 给 NOT NULL 列兜底默认值
-    defaults = {"locked": 0, "offline": 0, "en_needs_translate": 1}
+    defaults = {"locked": 0, "offline": 0, "draft": 0, "en_needs_translate": 1}
     vals = [s.get(c) if s.get(c) is not None else defaults.get(c) for c in cols]
     exists = conn.execute("SELECT 1 FROM articles WHERE title=?", (target,)).fetchone()
     if exists:
@@ -508,7 +556,7 @@ def cmd_stats(conn, args):
     total = conn.execute("SELECT COUNT(*) c FROM articles").fetchone()["c"]
     locked = conn.execute("SELECT COUNT(*) c FROM articles WHERE locked=1").fetchone()["c"]
     translated = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_url IS NOT NULL").fetchone()["c"]
-    need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1 AND offline=0").fetchone()["c"]
+    need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1 AND offline=0 AND draft=0").fetchone()["c"]
     off = conn.execute("SELECT COUNT(*) c FROM articles WHERE offline=1").fetchone()["c"]
     print(json.dumps({"total": total, "locked": locked, "offline": off, "translated": translated,
                       "needs_translate": need}, ensure_ascii=False))

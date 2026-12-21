@@ -1,13 +1,3 @@
----
-title: 人工智能七十年：从达特茅斯会议到大语言模型
-date: '2026-06-24'
-tags:
-- AI
-- dartmouth
-- large-model
-slug: artificial-intelligence-seventy-years-dartmouth-conference-t
----
-
 # 人工智能七十年：从达特茅斯会议到大语言模型
 
 **1956 年夏，十位学者聚集在达特茅斯学院，试图用一个暑假“解决”机器智能问题。七十年后，这个命题仍未终结，但已从一纸学术设想，演变为重塑全球产业格局的底层力量。**

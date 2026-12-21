@@ -1,13 +1,3 @@
----
-title: Active Desktop：1997年Windows的超前功能，桌面即浏览器
-date: '2026-08-29'
-tags:
-- Windows
-- browser
-- Web
-slug: active-desktop-1997-windows-feature
----
-
 # Active Desktop：1997年Windows的超前功能，桌面即浏览器
 
 1997 年，随着 IE 4.0 的发布，微软带来了一项超前的功能：Active Desktop（活动桌面）。微软当时提出了一个大胆的问题：桌面为什么只能放图标和壁纸、网页为什么不能直接嵌入桌面？

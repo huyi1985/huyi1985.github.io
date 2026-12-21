@@ -1,13 +1,3 @@
----
-title: 研究经费告急，另辟蹊径，靠OnlyFans筹资
-date: '2026-08-01'
-tags:
-- internet
-- device
-- Go
-slug: funding-crisis-onlyfans
----
-
 # 研究经费告急，另辟蹊径，靠OnlyFans筹资
 
 最近，因联邦科研经费削减，美国一项持续了 60 多年的黄腹旱獭（Marmot）研究项目陷入了资金困境。

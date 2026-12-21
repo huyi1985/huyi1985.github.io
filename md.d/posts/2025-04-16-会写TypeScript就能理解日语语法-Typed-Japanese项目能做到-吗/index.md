@@ -1,13 +1,3 @@
----
-title: 会写TypeScript就能理解日语语法——Typed Japanese项目能做到（吗？）
-date: '2025-04-16'
-tags:
-- type
-- syntax
-- open-source
-slug: typescript-understanding-japanese-grammar-typed-japanese-pro
----
-
 # 会写TypeScript就能理解日语语法——Typed Japanese项目能做到（吗？）
 
 近日，Yifeng Wang 和 Satoshi Terasaki 发布了名为 **Typed Japanese** 的开源项目。该项目旨在**借助 TypeScript 的类型系统帮助程序员学习日语**。会写 TypeScript 就能理解日语语法——**自然语言的语法规则完全可以映射到 TypeScript 的类型系统**之中。

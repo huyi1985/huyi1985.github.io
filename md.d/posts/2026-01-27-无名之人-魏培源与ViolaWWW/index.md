@@ -1,13 +1,3 @@
----
-title: 无名之人：魏培源与ViolaWWW
-date: '2026-01-27'
-tags:
-- browser
-- Web
-- internet
-slug: wumingzhiren-weipeiyuan-yu-viola-www
----
-
 # 无名之人：魏培源与ViolaWWW
 
 > 彼は歴史の舞台に一度だけ、ほんの一瞬登場します。

@@ -1,13 +1,3 @@
----
-title: NoSQL数据库的鼻祖计算机大佬ken的杰作DBM
-date: '2025-02-12'
-tags:
-- Ken Thompson
-- Unix
-- database
-slug: nosql-database-ancestor-ken-dbms
----
-
 # NoSQL数据库的鼻祖计算机大佬ken的杰作DBM
 
 Ken Thompson （肯·汤普逊）可是计算机科学领域的一位传奇人物，黑客文化圈通常称他为 ken。

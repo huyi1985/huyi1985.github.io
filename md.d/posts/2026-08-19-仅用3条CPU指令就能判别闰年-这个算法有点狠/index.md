@@ -1,14 +1,3 @@
----
-title: 仅用3条CPU指令就能判别闰年？这个算法有点狠
-date: '2026-08-19'
-tags:
-- CPU
-- instruction
-- algorithm
-draft: true
-slug: leap-year-check-with-3-cpu-instructions
----
-
 # 仅用3条CPU指令就能判别闰年？这个算法有点狠
 
 判断闰年，通常绕不开%4、%100 和%400 几个条件分支。常规优化方法是用整除 25 和 16 替代整除 100 和 400，而编译器还会进一步将取模运算优化为乘法与位移运算。

@@ -1,13 +1,3 @@
----
-title: 有人注册山寨域名只是为了说一句“你错了”
-date: '2025-01-03'
-tags:
-- GitHub
-- HTTP
-- HTTPS
-slug: someone-registered-a-counterfeit-domain-just-to-say-you-are-
----
-
 # 有人注册山寨域名只是为了说一句“你错了”
 
 山寨域名背后通常都隐藏着某种恶意目的。或是为了进行钓鱼攻击，欺骗用户输入密码、信用卡信息等敏感内容，或是为了诱导用户下载恶意软件，要么就是通过展示广告或误导性内容来牟利。

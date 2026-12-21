@@ -1,13 +1,3 @@
----
-title: JSON 竟是被那种交友网站带火的
-date: '2025-07-18'
-tags:
-- Internet
-- website
-- data
-slug: json-jiao-you-wang-zhan
----
-
 # JSON 竟是被那种交友网站带火的
 
 今天，JSON 是最为广泛使用的数据格式之一，既可用于系统间的数据传输，又可用于数据的存储，甚至可以作为配置文件的格式。

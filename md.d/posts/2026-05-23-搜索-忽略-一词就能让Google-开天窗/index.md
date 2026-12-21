@@ -1,13 +1,3 @@
----
-title: 搜索“忽略”一词就能让Google“开天窗”
-date: '2026-05-23'
-tags:
-- Web
-- page
-- input
-slug: suo-yin-guo-yi-ci-jie-neng-rang-google-kai-tian-chuang
----
-
 # 搜索“忽略”一词就能让Google“开天窗”
 
 5 月 19 日，Google I/O 2026 大会宣布对 Google 搜索进行重大更新。

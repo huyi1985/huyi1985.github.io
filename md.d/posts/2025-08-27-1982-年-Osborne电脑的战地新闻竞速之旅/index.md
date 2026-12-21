@@ -1,13 +1,3 @@
----
-title: 1982 年：Osborne电脑的战地新闻竞速之旅
-date: '2025-08-27'
-tags:
-- computer
-- internet
-- processor
-slug: 1982-osborne-computer-battlefield-news-race
----
-
 # 1982 年：Osborne电脑的战地新闻竞速之旅
 
 1982 年，阿富汗，库纳尔省。

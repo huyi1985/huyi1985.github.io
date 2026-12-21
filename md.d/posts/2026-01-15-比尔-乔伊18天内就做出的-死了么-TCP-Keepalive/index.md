@@ -1,13 +1,3 @@
----
-title: 比尔·乔伊18天内就做出的“死了么”：TCP Keepalive
-date: '2026-01-15'
-tags:
-- TCP
-- BSD
-- network
-slug: bill-joy-dead-in-18-days-tcp-keepalive
----
-
 # 比尔·乔伊18天内就做出的“死了么”：TCP Keepalive
 
 **比尔·乔伊**（Bill Joy）何许人也？

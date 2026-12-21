@@ -1,13 +1,3 @@
----
-title: PHP有了新搭档：缝合怪FrankenPHP！
-date: '2025-06-24'
-tags:
-- PHP
-- server
-- performance
-slug: php-new-partner-frankenphp
----
-
 # PHP有了新搭档：缝合怪FrankenPHP！
 
 FrankenPHP 由 Symfony 项目核心开发者之一 Kévin Dunglas 打造，是一个基于 Go 开发的高性能应用服务器，通过与下一代 Web 服务器 Caddy 的紧密集成，在提升运行效率的同时，也简化了部署、运维流程。

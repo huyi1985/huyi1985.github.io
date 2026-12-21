@@ -1,13 +1,3 @@
----
-title: 然后，女人又输入了另一条命令“2 100\^p”
-date: '2025-10-20'
-tags:
-- Unix
-- shell
-- terminal
-slug: women-inputs-another-command-2-100p
----
-
 # 然后，女人又输入了另一条命令“2 100\^p”
 
 女人在黑底绿字的终端里敲下一条命令：`talkcalc`。

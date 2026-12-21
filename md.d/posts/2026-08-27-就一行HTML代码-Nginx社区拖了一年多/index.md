@@ -1,13 +1,3 @@
----
-title: 就一行HTML代码，Nginx社区拖了一年多
-date: '2026-08-27'
-tags:
-- HTML
-- open-source
-- community
-slug: just-one-line-html-code-nginx-community-dragged-for-more-tha
----
-
 #  就一行HTML代码，Nginx社区拖了一年多
 
 日常工作里，因为一个微不足道的需求跟对方扯皮半天，这种事大概谁都遇到过。但你可能没想到，开源社区也一样。

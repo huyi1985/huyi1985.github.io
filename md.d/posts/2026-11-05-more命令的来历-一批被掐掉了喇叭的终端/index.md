@@ -1,14 +1,3 @@
----
-title: more命令的来历：一批被掐掉了喇叭的终端
-date: '2026-11-05'
-tags:
-- Unix
-- command
-- terminal
-draft: true
-slug: more-command-origin-terminated-terminals
----
-
 # more命令的来历：一批被掐掉了喇叭的终端
 
 more 命令常用于分屏查看较长的文件或命令输出，避免内容一股脑地刷满屏幕。

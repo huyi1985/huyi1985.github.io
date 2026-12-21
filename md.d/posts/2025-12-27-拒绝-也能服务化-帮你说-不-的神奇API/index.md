@@ -1,13 +1,3 @@
----
-title: “拒绝”也能服务化，帮你说“不”的神奇API
-date: '2025-12-27'
-tags:
-- API
-- HTTP
-- AI
-slug: refusal-as-a-service-magical-api-to-say-no
----
-
 # “拒绝”也能服务化，帮你说“不”的神奇API
 
 在程序员的世界里，几乎所有东西都可以被“**服务化**”，或者至少正在朝那个方向发展。

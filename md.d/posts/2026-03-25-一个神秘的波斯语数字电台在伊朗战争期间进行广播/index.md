@@ -1,13 +1,3 @@
----
-title: 一个神秘的波斯语数字电台在伊朗战争期间进行广播。
-date: '2026-03-25'
-tags:
-- signal
-- code
-- device
-slug: mysterious-persian-numeric-radio-broadcast-iran-war
----
-
 # 一个神秘的波斯语数字电台在伊朗战争期间进行广播。
 
 鲁奇·库马尔8-10 分钟 2026 年 3 月 23 日

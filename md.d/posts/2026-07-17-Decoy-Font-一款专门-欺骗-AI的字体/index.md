@@ -1,13 +1,3 @@
----
-title: Decoy Font：一款专门“欺骗”AI的字体
-date: '2026-07-17'
-tags:
-- AI
-- character
-- open-source
-slug: decoy-font-ai-deception
----
-
 # Decoy Font：一款专门“欺骗”AI的字体
 
 如今，AI 越来越擅长“读图”，图片里的文字几乎难逃 OCR 和视觉大模型的“慧眼”。如何确保人类能够正常阅读，同时又阻止 AI 识别，甚至误导 AI，让其**识别出预先设计好的“诱饵信息”**，正成为一个新的研究方向。

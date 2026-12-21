@@ -1,13 +1,3 @@
----
-title: SQLite整数转字符串的性能优化：查表法的取舍
-date: '2026-09-11'
-tags:
-- integer
-- string
-- performance
-slug: sqlite-integer-to-string-performance-optimization-table-look
----
-
 # SQLite整数转字符串的性能优化：查表法的取舍
 
 整数转字符串，最直白的写法是反复对 10 取余再除以 10、从低位往高位一位位抠出数字来。SQLite 通过牺牲 200 多字节的存储空间实现了一次处理两位。

@@ -1,13 +1,3 @@
----
-title: 忙碌是可以伪造的，一条命令进入正在做事的状态
-date: '2026-04-17'
-tags:
-- command
-- terminal
-- output
-slug: busy-is-fake-a-command-to-enter-doing-state
----
-
 # 忙碌是可以伪造的，一条命令进入正在做事的状态
 
 在办公室里，有时候其实并没有那么忙，但必须**装**得很忙。

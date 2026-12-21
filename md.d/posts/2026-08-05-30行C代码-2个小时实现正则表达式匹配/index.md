@@ -1,13 +1,3 @@
----
-title: 30行C代码、2个小时实现正则表达式匹配
-date: '2026-08-05'
-tags:
-- Brian Kernighan
-- grep
-- recursion
-slug: 30-lines-c-code-2-hours-regex-matching
----
-
 # 30行C代码、2个小时实现正则表达式匹配
 
 1998 年，贝尔实验室的**布莱恩·柯林汉**（Brian Kernighan）与**罗伯·派克**（Rob Pike）正在合著《The Practice of Programming》。他们希望用一段简洁而优雅的代码，向读者展示 grep 的核心思想——正则表达式匹配器。

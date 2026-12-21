@@ -1,14 +1,3 @@
----
-title: include <unistd.h>
-date: '2026-07-07'
-tags:
-- include
-- system call
-- Linux
-draft: true
-slug: include-unistd-h
----
-
 35% Faster Than The Filesystem
 
 https://www.sqlite.org/fasterthanfs.html

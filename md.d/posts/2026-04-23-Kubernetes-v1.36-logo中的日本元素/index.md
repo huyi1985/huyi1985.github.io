@@ -1,12 +1,3 @@
----
-title: Kubernetes v1.36 logo中的日本元素
-date: '2026-04-23'
-tags:
-- Go
-- Web
-slug: kubernetes-v1-36-logo-japan-elements
----
-
 # Kubernetes v1.36 logo中的日本元素
 
 这是 Kubernetes v1.36 的 logo。

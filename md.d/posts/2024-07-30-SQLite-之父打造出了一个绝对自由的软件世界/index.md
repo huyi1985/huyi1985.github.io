@@ -1,12 +1,3 @@
----
-title: SQLite 之父打造出了一个绝对自由的软件世界
-date: '2024-07-30'
-tags:
-- database
-- SQL
-- open-source
-slug: sqlite-father-creates-absolute-free-software-world
----
 日本动画片《新世纪福音战士 EVA》电视版的第 26 集有一段对**自由**的描述：
 
 > 什么都不存在，没有任何约束的世界就是绝对自由的世界。然而绝对的自由是不是会让人感到不安和迷茫呢？难道唯有施加不自由，才能换取心安吗？

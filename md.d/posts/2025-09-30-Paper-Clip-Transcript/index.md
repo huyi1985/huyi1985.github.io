@@ -1,13 +1,3 @@
----
-title: Paper Clip/Transcript
-date: '2025-09-30'
-tags:
-- AI
-- code
-- HTTP
-slug: paper-clip-transcript
----
-
 # Paper Clip/Transcript
 
 < [Paper Clip](https://x-files.fandom.com/wiki/Paper_Clip "Paper Clip")

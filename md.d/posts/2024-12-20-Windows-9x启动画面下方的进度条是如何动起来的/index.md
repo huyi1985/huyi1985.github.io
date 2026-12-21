@@ -1,13 +1,3 @@
----
-title: Windows 9x启动画面下方的进度条是如何动起来的
-date: '2024-12-20'
-tags:
-- Windows
-- microsoft
-- loop
-slug: windows-9x-boot-progress-bar-animation
----
-
 # Windows 9x启动画面下方的进度条是如何动起来的
 
 也不知道还有多少人记得 Windows 95 或 Windows 98 的启动画面。

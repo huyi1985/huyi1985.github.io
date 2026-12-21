@@ -1,13 +1,3 @@
----
-title: 想在旧金山吃个阿根廷馅饼，得先pip install？
-date: '2026-11-08'
-tags:
-- Python
-- command-line
-- terminal
-slug: xiang-zai-jiu-jin-shan-chi-ge-a-gen-ting-xian-pai-de-xian-pa
----
-
 # 想在旧金山吃个阿根廷馅饼，得先pip install？
 
 旧金山 Salesforce 大厦脚下，有一家卖阿根廷馅饼的小店，名叫 CHALOS。

@@ -1,13 +1,3 @@
----
-title: 《疯狂动物城2》还藏着码农才懂的For Dummies的梗
-date: '2026-01-02'
-tags:
-- computer
-- IP
-- Web
-slug: zootopia-2-for-dummies-code
----
-
 # 《疯狂动物城2》还藏着码农才懂的For Dummies的梗
 
 在电影《疯狂动物城 2》中，**朱迪**和**尼克**因为办砸了走私集团的案件，被牛局长送去参加一个类似“拍档关系建设班”的课程。课后，朱迪递给尼克一本书《Partnership for Dummy》。

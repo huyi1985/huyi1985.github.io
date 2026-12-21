@@ -1,13 +1,3 @@
----
-title: AI画疯了，扛着AI反AI的也来了！开发Chrome插件专门屏蔽吉卜力风格的图片
-date: '2025-04-01'
-tags:
-- AI
-- deep-learning
-- development
-slug: ai-hua-fen-le-kang-zhe-ai-fan-ai-de-ye-lai-le-kai-fa-chrome-
----
-
 # AI画疯了，扛着AI反AI的也来了！开发Chrome插件专门屏蔽吉卜力风格的图片
 
 近日，ChatGPT 解锁了全新的 AI 图片生成功能，现在只需一句话，就能把照片变成“吉卜力风格”。没过几个小时，网络就已经被各种吉卜力风格的图片和梗图攻占。

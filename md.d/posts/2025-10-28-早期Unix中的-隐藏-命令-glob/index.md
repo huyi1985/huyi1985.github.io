@@ -1,13 +1,3 @@
----
-title: 早期Unix中的“隐藏”命令——glob
-date: '2025-10-28'
-tags:
-- Unix
-- command
-- shell
-slug: hidden-command-in-early-unix-glob
----
-
 # 早期Unix中的“隐藏”命令——glob
 
 在类 Unix 系统中，大多数命令（可执行文件）都存放在 `/bin`、`/sbin`、`/usr/bin` 和 `/usr/sbin` 等目录中。而 `/etc` 目录则主要用于存放系统和应用程序的配置文件。

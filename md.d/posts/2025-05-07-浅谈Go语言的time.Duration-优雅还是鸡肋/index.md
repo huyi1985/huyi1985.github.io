@@ -1,13 +1,3 @@
----
-title: 浅谈Go语言的time.Duration：优雅还是鸡肋？
-date: '2025-05-07'
-tags:
-- Go
-- code
-- integer
-slug: discussion-on-go-languages-timeduration-elegant-or-useless
----
-
 # 浅谈Go语言的time.Duration：优雅还是鸡肋？
 
 在日常的代码中，我们经常要和**时间间隔**（duration）打交道。比如设置超时时间或过期时间、接口调用失败后等几秒再重试、测量某段代码跑了多久，等等。总之——不是在设置等待多久，就是在计算花费了多长时间。

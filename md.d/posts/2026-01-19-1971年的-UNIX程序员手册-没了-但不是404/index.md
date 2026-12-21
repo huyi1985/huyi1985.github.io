@@ -1,13 +1,3 @@
----
-title: 1971年的《UNIX程序员手册》没了！但不是404
-date: '2026-01-19'
-tags:
-- Unix
-- man
-- URL
-slug: unix-programmer-manual-1971-not-404
----
-
 # 1971年的《UNIX程序员手册》没了！但不是404
 
 在这两天的计算机“考古”工作中，我“挖”到了 `mail` 命令维基页面上的一个 URL，指向了 Unix 之父 Ken Thompson（肯·汤普森） 和 Dennis Ritchie（丹尼斯·里奇）在 1971 年 11 月合著的 PDF 版《UNIX 程序员手册》（_UNIX Programmer's Manual_）。

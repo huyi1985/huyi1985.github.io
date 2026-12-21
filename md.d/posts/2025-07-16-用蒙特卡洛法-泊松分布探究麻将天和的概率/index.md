@@ -1,13 +1,3 @@
----
-title: 用蒙特卡洛法+泊松分布探究麻将天和的概率
-date: '2025-07-16'
-tags:
-- Python
-- parameter
-- model
-slug: monte-carlo-poisson-mahjong-tianhe-probability
----
-
 # 用蒙特卡洛法+泊松分布探究麻将天和的概率
 
 今天我们来聊一聊，怎么用一点编程+概率知识，估算出麻将“天和”和（胡）牌的可能性大小。

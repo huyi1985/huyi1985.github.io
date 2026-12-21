@@ -1,13 +1,3 @@
----
-title: 用二进制矩阵和黄金分割率计算x英里相当于多少公里——只是为了好玩
-date: '2026-03-04'
-tags:
-- code
-- integer
-- binary
-slug: binary-matrix-golden-ratio-miles-to-kilometers
----
-
 # 用二进制矩阵和黄金分割率计算x英里相当于多少公里——只是为了好玩
 
 只要知道了 1 英里等于 1.609344 公里，那么只需简单的乘法计算，就能轻松将英里数转换为公里数。

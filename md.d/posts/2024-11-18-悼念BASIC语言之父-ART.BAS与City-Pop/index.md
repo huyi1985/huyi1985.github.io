@@ -1,13 +1,3 @@
----
-title: 悼念BASIC语言之父：ART.BAS与City Pop
-date: '2024-11-18'
-tags:
-- BASIC
-- John Kemeny
-- Thomas Kurtz
-slug: remembering-father-of-basic-art-bas-and-city-pop
----
-
 # 悼念BASIC语言之父：ART.BAS与City Pop
 
 **2024 年 11 月 12 日，BASIC 语言的发明者之一 Thomas E. Kurtz 教授与世长辞，享年 96 岁**。

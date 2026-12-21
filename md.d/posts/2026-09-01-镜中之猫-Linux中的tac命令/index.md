@@ -1,13 +1,3 @@
----
-title: 镜中之猫：Linux中的tac命令
-date: '2026-08-31'
-tags:
-- tac
-- cat
-- command
-slug: mirror-cat-tac-command-linux
----
-
 # 镜中之猫：Linux中的tac命令
 
 Linux 世界里有一只不太常见的“猫”，叫 tac。执行 tac file.txt，文件最后一行会出现在最前面，倒数第二行紧随其后，整个文件就这样从尾到头颠倒输出（图2）。

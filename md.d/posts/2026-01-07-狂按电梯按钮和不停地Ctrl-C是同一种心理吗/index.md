@@ -1,13 +1,3 @@
----
-title: 狂按电梯按钮和不停地Ctrl+C是同一种心理吗？
-date: '2026-01-07'
-tags:
-- signal
-- input
-- command
-slug: kuang-an-dian-ti-dan-hao-he-bu-ting-de-ctrlc-shi-tong-zhong-
----
-
 # 狂按电梯按钮和不停地Ctrl+C是同一种心理吗？
 
 你也有过这样的体验吧。早高峰等电梯，电梯怎么也不下来，于是开始**不停地**去按“向下⬇️”按钮，希望电梯能快点下来。

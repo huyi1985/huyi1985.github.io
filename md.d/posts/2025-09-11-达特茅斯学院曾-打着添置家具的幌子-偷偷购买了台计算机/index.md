@@ -1,13 +1,3 @@
----
-title: 达特茅斯学院曾“打着添置家具的幌子”，偷偷购买了台计算机
-date: '2025-09-11'
-tags:
-- Dartmouth
-- DTSS
-- time-sharing
-slug: dartmouth-college-secretly-purchased-computer-under-furnitur
----
-
 # 达特茅斯学院曾“打着添置家具的幌子”，偷偷购买了台计算机
 
 今天的达特茅斯学院，已然是计算机史上不可忽视的一座地标。**BASIC 语言**和**时间共享系统**（**DTSS**，Dartmouth Time-Sharing System）的诞生，使这里成为普及计算机教育的先驱。如今，该校是美国顶尖的文理学院之一，拥有齐备的高性能计算资源和先进的研究设施。

@@ -1,14 +1,3 @@
----
-title: PHP 3是这样诞生的：2.0耽误作业得高分了
-date: '2026-08-22'
-tags:
-- PHP
-- Web
-- website
-draft: true
-slug: php-3-shi-zheng-sheng-de-2-0-dan-wu-zuo-ye-de-gao-fen-le
----
-
 # PHP 3是这样诞生的：2.0耽误作业得高分了
 
 1997 年，以色列理工学院的两名学生 Andi Gutmans 和 Zeev Suraski，正在折腾期末作业：给电子商务网站加入购物车功能，以便获得额外的加分。他们选中了当时还很年轻的 PHP 2.0。教授却不太看好，觉得 PHP 还太年轻，没经过多少实战检验。对于购物车这种业务逻辑复杂的项目，风险不小。

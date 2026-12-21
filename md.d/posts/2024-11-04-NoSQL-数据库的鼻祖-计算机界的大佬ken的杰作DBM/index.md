@@ -1,13 +1,3 @@
----
-title: NoSQL 数据库的鼻祖——计算机界的大佬ken的杰作DBM
-date: '2024-11-04'
-tags:
-- Ken Thompson
-- Unix
-- database
-slug: nosql-database-ancestor-ken-dbms-masterpiece
----
-
 # NoSQL 数据库的鼻祖——计算机界的大佬ken的杰作DBM
 
 进入互联网和大数据时代后，数据的快速增长和多样化使得传统关系型数据库（MySQL、SQL Server 等）面临诸多挑战。在这一背景下，诞生了 Redis、MemCache 等键值存储型 NoSQL 数据库。

@@ -1,13 +1,3 @@
----
-title: 也许错过了这期杂志就没有今天的微软公司了
-date: '2025-02-24'
-tags:
-- BASIC
-- microsoft
-- interpreter
-slug: maybe-missed-this-issue-of-the-magazine-there-would-be-no-mi
----
-
 # 也许错过了这期杂志就没有今天的微软公司了
 
 1974 年 12 月，冒着剑桥市清晨刺骨的寒风，保罗·艾伦兴奋地捧着一本《Popular Electronics》（大众电子）杂志，像跑步冠军一样飞奔到哈佛大学去找好友比尔·盖茨。谁能想到，这本 1975 年 1 月刊的杂志，竟然促成了微软公司的诞生。

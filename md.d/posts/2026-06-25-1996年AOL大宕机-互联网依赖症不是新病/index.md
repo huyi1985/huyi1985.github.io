@@ -1,13 +1,3 @@
----
-title: 1996年AOL大宕机：互联网依赖症不是新病
-date: '2026-06-25'
-tags:
-- internet
-- Web
-- browser
-slug: 1996-aol-outage-internet-dependence-not-new-issue
----
-
 # 1996年AOL大宕机：互联网依赖症不是新病
 
 1996 年，全球网民还不足 1 亿。这是 Web 的萌芽，是拨号连接、静态页面、信息单向流动的时期。距离博客、社交网络、在线视频的诞生，还有整整一个时代的距离。

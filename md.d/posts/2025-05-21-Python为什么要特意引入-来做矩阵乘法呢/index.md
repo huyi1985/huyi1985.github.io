@@ -1,13 +1,3 @@
----
-title: Python为什么要特意引入@来做矩阵乘法呢？
-date: '2025-05-21'
-tags:
-- Python
-- function
-- code
-slug: python-matrix-multiplication-at-symbol
----
-
 # Python为什么要特意引入@来做矩阵乘法呢？
 
 Python 从 3.5 开始，引入了 @ 符号来表示矩阵乘法，这是通过 PEP 465 号提案正式确立的。

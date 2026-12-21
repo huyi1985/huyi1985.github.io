@@ -1,14 +1,3 @@
----
-title: sudo一下得到想要的，Logo为何是三明治
-date: '2026-08-17'
-tags:
-- Linux
-- command
-- programmer
-draft: true
-slug: sudo-yixiangyaode-logoweihansandwich
----
-
 # sudo一下得到想要的，Logo为何是三明治
 
 “要说什么才能得到你想要的东西？”——“sudo”。

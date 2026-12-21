@@ -1,13 +1,3 @@
----
-title: 还记得十几年前 PHP 那个 0x00+2=4 的 Bug 吗
-date: '2025-02-28'
-tags:
-- PHP
-- binary
-- string
-slug: php-bug-0x00-2-4
----
-
 # 还记得十几年前 PHP 那个 0x00+2=4 的 Bug 吗
 
 十几年前，在还能因“PHP 是最好的语言”而争论起来、还能在上海举办 PHPCon 的那个时代，记得看到过 `0x00+2=4` 这么一个有关十六进制加法的 Bug（https://bugs.php.net/bug.php?id=61095）。

@@ -1,13 +1,3 @@
----
-title: C语言的”代码化石“出土：1979年的英文文本判别器
-date: '2025-06-05'
-tags:
-- c-language
-- source-code
-- Unix
-slug: c-language-code-fossil-1979-text-classifier
----
-
 # C语言的”代码化石“出土：1979年的英文文本判别器
 
 ![](img1.png)

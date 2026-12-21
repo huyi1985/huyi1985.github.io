@@ -1,13 +1,3 @@
----
-title: 程序员如何记歌词：一行正则表达式装得下的歌词
-date: '2026-08-28'
-tags:
-- syntax
-- programmer
-- loop
-slug: geeks-remember-lyrics-regex
----
-
 # 程序员如何记歌词：一行正则表达式装得下的歌词
 
 日本大创（DAISO，类似国内的 MINISO·名创优品）的店内背景音乐叫《HAPPY PRICE PARADISE -あるお店の物語-》，2020 年开始循环播放至今。

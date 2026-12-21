@@ -1,13 +1,3 @@
----
-title: Unix的催化剂·游戏《太空旅行》代码片段赏析：1.0要写作“1;0200000;0”
-date: '2025-06-30'
-tags:
-- PDP-7
-- assembly
-- Unix
-slug: unix-catalyst-game-space-travel-code-snippet-appreciation-1-
----
-
 # Unix的催化剂·游戏《太空旅行》代码片段赏析：1.0要写作“1;0200000;0”
 
 1968 年，Ken Thompson 投入大量心血的项目被管理层终止，部门开始重组，开发环境一夜之间从“高速公路”变成了“泥泞小道”。想申请一台新机器继续研发，被领导一口拒绝。可 Ken 并没有因此停下手里的活，还时刻惦记着那个亲手编写出来的**宇宙飞行模拟游戏：太空旅行（_Space Travel_）**。

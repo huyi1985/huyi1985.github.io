@@ -1,13 +1,3 @@
----
-title: 在 2000 年前后，硬盘分区把 26 个字母都用完会怎样？——c(24)来自 DOS v4.0 源代码的答案
-date: '2025-02-20'
-tags:
-- storage
-- source-code
-- microsoft
-slug: what-if-all-26-drive-letters-used-dos-v4-0
----
-
 # 在 2000 年前后，硬盘分区把 26 个字母都用完会怎样？——c(24)来自 DOS v4.0 源代码的答案
 
 2000 年前后，主流的 Windows 95/98 并未提供图形化的硬盘分区工具，人们不得不先使用一个叫作**fdisk**的命令来创建分区，再格式化 C 盘，然后才能开始安装 Windows。

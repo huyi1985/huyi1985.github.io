@@ -1,12 +1,3 @@
----
-title: 20240912 李老师的广告
-date: '2024-09-10'
-tags:
-- Go
-- development
-slug: li-laoshi-de-guanggao
----
-
 ## Go线上问题拍案惊奇——底层破解之道
 分享嘉宾：李乐《Go底层原理与工程化实践》作者
 时间：09-12 19:30

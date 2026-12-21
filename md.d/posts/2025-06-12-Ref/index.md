@@ -1,14 +1,3 @@
----
-title: Ref
-date: '2025-06-12'
-tags:
-- Unix
-- PDP-11
-- DEC
-draft: true
-slug: ref
----
-
 #Unix #creat #ken
 ## create vs creat
 

@@ -1,13 +1,3 @@
----
-title: 刚知道，在苹果操作系统里文件名竟然可以包含/
-date: '2026-06-30'
-tags:
-- macOS
-- apple
-- filesystem
-slug: gang-zhi-dao-zai-ping-guo-cao-zuo-xi-tong-li-wen-jian-ming-q
----
-
 # 刚知道，在苹果操作系统里文件名竟然可以包含/
 
 常年使用 Windows 的经验教会我一件事：**文件名里不能包含**`/`。这条直觉也被带进了 Linux，也带进了苹果操作系统。

@@ -1,13 +1,3 @@
----
-title: IT术语趣谈：“新适配旧”是“向前”兼容还是“向后”兼容？
-date: '2025-12-04'
-tags:
-- software
-- Windows
-- Windows 7
-slug: it-terms-fun-talk-new-adapt-old-forward-compatibility-or-bac
----
-
 你真的分得清**向前兼容**（forward compatibility）和**向后兼容** (backward compatibility) 吗？
 
 看看下面这两个问题和大家的投票结果，你觉得自己还分得清吗？

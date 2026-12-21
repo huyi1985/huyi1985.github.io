@@ -1,13 +1,3 @@
----
-title: '`cat -`命令不能立即复写你输入的每个字符吗？'
-date: '2026-01-05'
-tags:
-- cat
-- stdin
-- terminal
-slug: cat-command-cannot-immediately-overwrite-each-character-you-
----
-
 # `cat -`命令不能立即复写你输入的每个字符吗？
 
 如果在终端里输入

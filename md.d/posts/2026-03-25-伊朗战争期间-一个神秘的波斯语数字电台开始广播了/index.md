@@ -1,13 +1,3 @@
----
-title: 伊朗战争期间，一个神秘的波斯语数字电台开始广播了
-date: '2026-03-25'
-tags:
-- signal
-- code
-- device
-slug: mysterious-persian-numeric-radio-broadcasts-during-iran-war
----
-
 # 伊朗战争期间，一个神秘的波斯语数字电台开始广播了
 
 “Tavajoh! Tavajoh!”——波斯语的“注意！”——一个男人的声音在广播中响起。紧接着，他缓慢而有节奏地念出了一串串毫无规律的数字。

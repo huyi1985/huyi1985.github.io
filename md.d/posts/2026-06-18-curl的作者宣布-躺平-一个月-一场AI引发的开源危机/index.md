@@ -1,13 +1,3 @@
----
-title: curl的作者宣布“躺平”一个月：一场AI引发的开源危机
-date: '2026-06-18'
-tags:
-- curl
-- open-source
-- AI
-slug: curl-author-announces-lay-flat-for-a-month-an-ai-induced-ope
----
-
 # curl的作者宣布“躺平”一个月：一场AI引发的开源危机
 
 **2026 年 7 月，curl 的维护团队宣布暂停接受安全漏洞报告。不是因为这个支撑着全球数百亿台网络设备的工具已经足够安全，而是因为那些为它燃灯守夜的人，真的撑不住了。**

@@ -1,13 +1,3 @@
----
-title: 把虚拟内存放进虚拟磁盘，这样能优化性能吗？
-date: '2026-06-03'
-tags:
-- memory
-- performance
-- optimization
-slug: can-virtual-memory-on-virtual-disk-optimize-performance
----
-
 # 把虚拟内存放进虚拟磁盘，这样能优化性能吗？
 
 有一种很有意思的现象：计算机由看得见、摸得着的硬件构成，其上运行着软件，而软件又可以不断构造出许许多多“不存在的硬件”。然后这些**虚拟出来的设备**之上又可以运行软件，一层套一层。

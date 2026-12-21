@@ -1,13 +1,3 @@
----
-title: 本想应聘一份IT工作，却阴差阳错走进了BBC的直播节目
-date: '2026-05-08'
-tags:
-- internet
-- Web
-- Apple
-slug: from-it-job-to-bbc-live-show
----
-
 # 本想应聘一份IT工作，却阴差阳错走进了BBC的直播节目
 
 来自刚果共和国的 Guy Goma 原本只是前来**应聘一份 IT 工作**，却意外走进了 BBC 的直播演播室。

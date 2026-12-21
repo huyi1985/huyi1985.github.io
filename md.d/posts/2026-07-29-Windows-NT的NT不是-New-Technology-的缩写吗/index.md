@@ -1,13 +1,3 @@
----
-title: Windows NT的NT不是“New Technology”的缩写吗？
-date: '2026-07-29'
-tags:
-- Windows
-- microsoft
-- processor
-slug: windows-nt-nt-not-new-technology-abbreviation
----
-
 # Windows NT的NT不是“New Technology”的缩写吗？
 
 Windows NT 中的 NT，长期以来都被认为是 New Technology（新技术） 的缩写，但事实并非如此。

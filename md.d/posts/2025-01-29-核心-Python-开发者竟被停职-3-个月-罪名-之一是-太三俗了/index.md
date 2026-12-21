@@ -1,13 +1,3 @@
----
-title: 核心 Python 开发者竟被停职 3 个月，“罪名”之一是“太三俗了”
-date: '2025-01-29'
-tags:
-- Python
-- community
-- development
-slug: core-python-developer-suspended-3-months-one-charge-too-vulg
----
-
 # 核心 Python 开发者竟被停职 3 个月，“罪名”之一是“太三俗了”
 
 2024 年 8 月， Python 软件基金会出大事了。Tim Peters，一位为 Python 贡献了 20 余年聪明才智的核心开发者竟被判罚停职 3 个月。

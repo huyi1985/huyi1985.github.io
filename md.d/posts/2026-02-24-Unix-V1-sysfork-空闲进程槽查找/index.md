@@ -1,14 +1,3 @@
----
-title: Unix V1 sysfork — 空闲进程槽查找
-date: '2026-02-24'
-tags:
-- Unix
-- syscall
-- process
-draft: true
-slug: unix-v1-sysfork-free-process-slot-search
----
-
 # Unix V1 sysfork — 空闲进程槽查找
 
 ## 原始代码（PDP-11 汇编中 `/` 表示注释）

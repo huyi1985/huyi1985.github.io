@@ -1,14 +1,3 @@
----
-title: 除了快慢指针，检测环形链表还有更快的算法
-date: '2026-08-16'
-tags:
-- algorithm
-- pointer
-- loop
-draft: true
-slug: faster-algorithm-to-detect-circular-linked-list
----
-
 # 除了快慢指针，检测环形链表还有更快的算法
 
 Brent 算法是 Richard P. Brent 于 1980 年提出的一种环检测算法。

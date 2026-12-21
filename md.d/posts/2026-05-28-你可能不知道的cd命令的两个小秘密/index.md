@@ -1,13 +1,3 @@
----
-title: 你可能不知道的cd命令的两个小秘密
-date: '2026-05-28'
-tags:
-- Unix
-- command
-- path
-slug: two-little-secrets-of-cd-command
----
-
 # 你可能不知道的cd命令的两个小秘密
 
 

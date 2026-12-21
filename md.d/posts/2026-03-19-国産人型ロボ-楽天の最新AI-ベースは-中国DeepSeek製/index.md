@@ -1,13 +1,3 @@
----
-title: 国産人型ロボ·楽天の最新AI、ベースは“中国DeepSeek製”？
-date: '2026-03-19'
-tags:
-- performance
-- AI
-- LLM
-slug: domestic-humanoid-robot-rakuten-latest-ai-based-on-chinese-d
----
-
 ## 「国産人型ロボ」が歩く動画を公開→なぜか注目が集まったのは……　開発陣は困惑
 
 　「開発陣は困惑してます…」――ロボットを開発するスタートアップHighlandersの増岡宏哉CEOは3月17日、同社の人型ロボットの試作機が歩く動画への反響を受け、自身のXアカウントでこのように投稿した。何があったのか。

@@ -1,13 +1,3 @@
----
-title: IT术语中的低俗词语②：早期ping命令源代码中的quickie
-date: '2025-08-08'
-tags:
-- command
-- source-code
-- network
-slug: it-terms-slang-quickie-in-ping-source-code
----
-
 # IT术语中的低俗词语②：早期ping命令源代码中的quickie
 
 IT 术语（黑话）自有其传承。早期黑客文化中，讽刺与反叛几乎是一种身份象征，不正经，才够格。调侃、低俗乃至粗口风格的俚语成为黑客社群的通用术语，其中一些词语还沉淀到了官方文档和源代码中。

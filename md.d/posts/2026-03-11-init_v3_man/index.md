@@ -1,14 +1,3 @@
----
-title: init_v3_man
-date: '2026-03-11'
-tags:
-- Unix
-- man
-- shell
-draft: true
-slug: init-v3-man
----
-
 INIT (VII)                    6/15/72                    INIT (VII)
 
 

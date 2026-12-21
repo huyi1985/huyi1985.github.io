@@ -1,13 +1,3 @@
----
-title: 40 年前的苹果电脑操作系统什么样？能做什么？
-date: '2024-08-31'
-tags:
-- operating-system
-- apple
-- Macintosh
-slug: 40-years-ago-apple-computer-operating-system
----
-
 今年是 2024 年，40 年前，也就是 1984 年，苹果公司发布了第一台 Macintosh 电脑。该系统采用了全新的用户界面，彻底颠覆了人们与计算机的交互方式——再也不用面对漆黑的屏幕输入一行行“咒语”了。
 
 桌面上的图标与窗口、鼠标的双击与拖拽，夸张点说，我们今天对操作系统的认知，都是源于 40 年前 Macintosh 电脑诞生的那一刻。

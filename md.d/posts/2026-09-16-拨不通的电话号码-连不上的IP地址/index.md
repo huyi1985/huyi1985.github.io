@@ -1,13 +1,3 @@
----
-title: 拨不通的电话号码，连不上的IP地址
-date: '2026-09-16'
-tags:
-- IP
-- network
-- internet
-slug: buotong-de-dianhua-hao-ma-lian-bu-shang-de-ip-dizhi
----
-
 #  拨不通的电话号码，连不上的IP地址
 
 最近在看悬疑剧《尘封十三载》。有一幕是警方登录了受害人的 QQ，用 Windows 自带的“资源监视器”翻出了一条这个 QQ 号几天前建立的 TCP 连接（没错，是几天前），然后顺着 `192.168.0.197` 这个“**远程**“IP 地址，锁定了嫌疑人当时的行踪，在一家网吧。

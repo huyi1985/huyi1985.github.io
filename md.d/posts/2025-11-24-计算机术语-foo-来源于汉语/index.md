@@ -1,13 +1,3 @@
----
-title: 计算机术语“foo”来源于汉语？
-date: '2025-11-24'
-tags:
-- programming-language
-- function
-- code
-slug: foo-yuan-yu-han-yu
----
-
 # 计算机术语“foo”来源于汉语？
 
 就像古时候在私塾读过几天《百家姓》的小学生，只要你学过一阵编程，就应该见过 **foo** 和 **bar** 这两个“常见姓氏”。无论是哪种编程语言的教程，示例代码中总能看到这两个词的身影：

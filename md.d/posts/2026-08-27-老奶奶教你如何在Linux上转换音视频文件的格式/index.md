@@ -1,13 +1,3 @@
----
-title: 老奶奶教你如何在Linux上转换音视频文件的格式
-date: '2026-08-27'
-tags:
-- Linux
-- command-line
-- file
-slug: grandma-teaches-how-to-convert-audio-video-files-format-on-l
----
-
 # 老奶奶教你如何在Linux上转换音视频文件的格式
 
 视频中的老奶奶名叫 Andrea Borman，1963 年出生于英国。上学的时候，学校里没有电脑，此后也没有从事过任何与电脑相关的工作。她是在伦敦一家购物中心的网吧里开始学电脑的。按她自己的说法，从第一次接触电脑，到学会收发电子邮件，花了整整一年的时间。

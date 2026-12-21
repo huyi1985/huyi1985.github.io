@@ -1,13 +1,3 @@
----
-title: Please send all complaints to /dev/null
-date: '2025-11-28'
-tags:
-- Unix
-- kernel
-- shell
-slug: please-send-all-complaints-to-dev-null
----
-
 Game
 
 https://en.wikipedia.org/wiki/Vampire:_The_Masquerade_%E2%80%93_Redemption

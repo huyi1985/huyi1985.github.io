@@ -1,13 +1,3 @@
----
-title: 在ASCII里，为什么A～Z与a～z之间要隔6个字符？
-date: '2026-05-11'
-tags:
-- ASCII
-- character
-- binary
-slug: why-is-there-a-6-character-gap-between-a-z-and-a-z-in-ascii
----
-
 # 在ASCII里，为什么A～Z与a～z之间要隔6个字符？
 
 你有没有好奇过，在 ASCII 里，为什么大写字母区域和小写字母区域**不是紧挨着的**？

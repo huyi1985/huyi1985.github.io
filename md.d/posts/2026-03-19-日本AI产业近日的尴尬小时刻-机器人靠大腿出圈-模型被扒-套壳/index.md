@@ -1,13 +1,3 @@
----
-title: 日本AI产业近日的尴尬小时刻：机器人靠大腿出圈，模型被扒“套壳”
-date: '2026-03-19'
-tags:
-- AI
-- large-model
-- open-source
-slug: japan-ai-industry-recent-awkward-moments-robotics-and-models
----
-
 # 日本AI产业近日的尴尬小时刻：机器人靠大腿出圈，模型被扒“套壳”
 
 这两天，日本 AI 圈接连发生了两件有点尴尬、甚至略带讽刺意味的事。一个是机器人，一个是大模型，合在一起看，还挺能说明一些问题的。

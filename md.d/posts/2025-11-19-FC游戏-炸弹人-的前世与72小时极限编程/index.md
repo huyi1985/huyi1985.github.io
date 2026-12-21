@@ -1,13 +1,3 @@
----
-title: FC游戏“炸弹人”的前世与72小时极限编程
-date: '2025-11-19'
-tags:
-- BASIC
-- programmer
-- development
-slug: fc-game-bomb-man-history-and-72-hour-extreme-programming
----
-
 # FC游戏“炸弹人”的前世与72小时极限编程
 
 在电子游戏刚起步的那些年，有**一段有趣的小插曲**：“炸弹人”（Bomberman）最初并不是那个头上长着天线、蓝白相间的机器人，而是一个戴着草帽、身穿背带裤的人类形象。这款游戏第一次在欧洲市场亮相时，甚至不叫《Bomberman》，而是一个古怪的名字《Eric and the Floaters》。

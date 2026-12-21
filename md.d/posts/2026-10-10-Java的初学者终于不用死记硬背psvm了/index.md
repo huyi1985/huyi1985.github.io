@@ -1,13 +1,3 @@
----
-title: Java的初学者终于不用死记硬背psvm了
-date: '2026-10-10'
-tags:
-- Java
-- main
-- AI
-slug: java-beginners-no-more-memorizing-psvm
----
-
 # Java的初学者终于不用死记硬背psvm了
 
 学过 Java 的朋友，应该都记得刚入门时，死记硬背过的那句经典“咒语”吧：

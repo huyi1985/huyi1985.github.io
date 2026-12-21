@@ -1,13 +1,3 @@
----
-title: IT术语中的低俗词语③：微软曾在Linux内核里藏了个低俗玩笑
-date: '2026-10-31'
-tags:
-- Linux
-- kernel
-- microsoft
-slug: msft-linux-joke
----
-
 # IT术语中的低俗词语③：微软曾在Linux内核里藏了个低俗玩笑
 
 看看下面这行代码，你能读出什么？

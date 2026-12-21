@@ -1,13 +1,3 @@
----
-title: at符号
-date: '2025-05-20'
-tags:
-- ASCII
-- internet
-- code
-slug: at-symbol
----
-
 从宗教，到大航海贸易，互联网时代，社交媒体时代，到AI时代
 
 https://blazetype.eu/blog/history-of-a-sign

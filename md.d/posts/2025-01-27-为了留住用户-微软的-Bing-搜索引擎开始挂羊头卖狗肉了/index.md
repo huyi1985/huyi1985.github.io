@@ -1,13 +1,3 @@
----
-title: 为了留住用户，微软的 Bing 搜索引擎开始挂羊头卖狗肉了
-date: '2025-01-27'
-tags:
-- Microsoft
-- index
-- browser
-slug: microsoft-bing-search-strategy
----
-
 # 为了留住用户，微软的 Bing 搜索引擎开始挂羊头卖狗肉了
 
 Microsoft Edge 是 Windows 上的默认浏览器，而 Bing 又是 Edge 上的默认搜索引擎。当想要去谷歌搜索时，对于懒着修改这些默认设置的用户，为了少输入“.com”这么几个字母，他们可能会先在 Bing.com 中搜索“google”，然后通过点击首条搜索结果进入 Google.com 继续搜索。

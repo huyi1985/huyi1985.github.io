@@ -1,13 +1,3 @@
----
-title: 操作系统有个代号不稀奇，但轮番换了多个就离谱了
-date: '2025-05-15'
-tags:
-- operating-system
-- Windows XP
-- Windows
-slug: operatingsystemcodenames
----
-
 # 操作系统有个代号不稀奇，但轮番换了多个就离谱了
 
 操作系统厂商通常会为旗下的操作系统赋予有别于正式名称的**代号**。比如，微软曾用 Chicago、Memphis、Whistler 分别作为 Windows 95、Windows 98、Windows XP 的代号；苹果则一开始是大猫系列的代号，Cheetah、Panther、Tiger……，后来改走国家地理风，什么 Yosemite、Mojave、Big Sur……。这些代号往往只是开发团队用来区分版本或内部沟通的，外人、特别是非程序员的最终用户一般不太关心它们。

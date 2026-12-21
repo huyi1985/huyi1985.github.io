@@ -1,13 +1,3 @@
----
-title: 小众语言中的语法巧思：F#为基础类型添加单位
-date: '2025-05-29'
-tags:
-- programming-language
-- syntax
-- type
-slug: grammar-in-minority-languages-adding-units-to-f-basic-types
----
-
 # 小众语言中的语法巧思：F#为基础类型添加单位
 
 在 F# 中，单位类型（Units of Measure）是一种用于在类型层面标注物理单位的语言特性，能够显著提升代码的安全性和可读性。

@@ -1,13 +1,3 @@
----
-title: Nginx和Apache要退休了？PHP有了新搭档：缝合怪FrankenPHP！
-date: '2025-06-24'
-tags:
-- PHP
-- server
-- performance
-slug: nginx-apache-retirement-frankenphp
----
-
 # Nginx和Apache要退休了？PHP有了新搭档：缝合怪FrankenPHP！
 
 在开发 PHP 应用时，你是否也曾为环境搭建而头疼？先安装 Nginx 或 Apache，再配置 PHP-FPM 或 mod_php，把 Web 服务器与 PHP 解释器（SAPI）连接起来，这样才能让 PHP 应用顺利运行。虽然这些步骤并不复杂，但过程繁琐，配置细节多，常常让人感到烦躁，偶尔还会踩到坑里。

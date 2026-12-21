@@ -1,12 +1,3 @@
----
-title: PHP 又一个Bug：写成 httpS://就绕过加密了
-date: '2026-11-20'
-tags:
-- PHP
-- HTTPS
-- URL
----
-
 # PHP 又一个Bug：写成 httpS://就绕过加密了
 
 这次出问题的是 PHP 的常用内置函数 `file_get_contents()`。

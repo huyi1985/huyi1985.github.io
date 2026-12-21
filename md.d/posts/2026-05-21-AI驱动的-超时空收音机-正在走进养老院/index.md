@@ -1,13 +1,3 @@
----
-title: AI驱动的“超时空收音机”，正在走进养老院
-date: '2026-05-21'
-tags:
-- AI
-- artificial-intelligence
-- device
-slug: ai-driven-super-time-radio-entering-nursing-homes
----
-
 # AI驱动的“超时空收音机”，正在走进养老院
 
 指示刻度线缓缓停在 1958 年。木质外壳包裹的收音机随即响起，昭和时代的新闻与旧日流行歌曲交织流出。

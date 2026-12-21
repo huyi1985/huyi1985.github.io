@@ -1,13 +1,3 @@
----
-title: 如果GitHub是一座城市，你的代码大厦有没有三四层楼那么高？
-date: '2026-03-26'
-tags:
-- GitHub
-- Git
-- code
-slug: github-city-code-building-height
----
-
 # 如果GitHub是一座城市，你的代码大厦有没有三四层楼那么高？
 
 如果把 GitHub 比作一个不断扩张的大都市，而你在其中或是坐拥一座高耸的摩天楼，或是守着一栋安静的小屋……

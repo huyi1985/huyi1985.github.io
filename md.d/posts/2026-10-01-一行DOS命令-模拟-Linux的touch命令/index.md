@@ -1,13 +1,3 @@
----
-title: 一行DOS命令“模拟”Linux的touch命令
-date: '2026-10-01'
-tags:
-- bat
-- Windows
-- command
-slug: yi-hang-dos-ming-ling-simulate-linux-touch-ming-ling
----
-
 # 一行DOS命令“模拟”Linux的touch命令
 
 在 Windows 上，把这行 DOS 命令写进一个批处理文件 touch.bat，就得到一个伪 touch 命令：

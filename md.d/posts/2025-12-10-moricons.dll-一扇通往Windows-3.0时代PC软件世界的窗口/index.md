@@ -1,13 +1,3 @@
----
-title: moricons.dll：一扇通往Windows 3.0时代PC软件世界的窗口
-date: '2025-12-10'
-tags:
-- Windows
-- microsoft
-- file
-slug: moricons-dll-windows-3-0-pc-software
----
-
 # moricons.dll：一扇通往Windows 3.0时代PC软件世界的窗口
 
 在 Windows 的系统目录中，有一个名为 **moricons.dll** 的文件。自 **Windows 3.0** 诞生之时，它便在 Windows 中扎下根，并一路保存至今。即便在最新的 Windows 11 的 System32 文件夹中，依然能看到它的身影。

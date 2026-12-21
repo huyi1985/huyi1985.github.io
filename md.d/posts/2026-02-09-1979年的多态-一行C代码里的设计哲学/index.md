@@ -1,14 +1,3 @@
----
-title: 1979年的多态：一行C代码里的设计哲学
-date: '2026-02-09'
-tags:
-- Unix
-- V7
-- c-language
-draft: true
-slug: polymorphism-in-1979-design-philosophy-in-a-line-of-c-code
----
-
 # 1979年的多态：一行C代码里的设计哲学
 
 ## 引子

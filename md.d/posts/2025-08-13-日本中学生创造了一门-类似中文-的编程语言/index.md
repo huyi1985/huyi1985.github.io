@@ -1,13 +1,3 @@
----
-title: 日本中学生创造了一门“类似中文”的编程语言
-date: '2025-08-13'
-tags:
-- programming-language
-- compilation
-- source-code
-slug: japan-middle-school-students-create-programming-language-sim
----
-
 https://zenn.dev/natsuakane/articles/c7ad7c7bb5bf1b
 
 # 日本中学生创造了一门“类似中文”的编程语言

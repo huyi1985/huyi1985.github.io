@@ -1,13 +1,3 @@
----
-title: Linux给引入AI生成代码立规矩：可以用AI，但别想甩锅
-date: '2026-04-13'
-tags:
-- Linux
-- kernel
-- AI
-slug: linux-ai-code-guidelines
----
-
 # Linux给引入AI生成代码立规矩：可以用AI，但别想甩锅
 
 经过数月的激烈争论之后，Linus Torvalds 率 Linux 内核维护者终于就 **AI 生成代码的引入方式**达成一致，并正式确定了相关规则。

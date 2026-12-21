@@ -1,13 +1,3 @@
----
-title: 反直觉！-1和1之间所有小数之和是多少？不是0吗？
-date: '2026-03-06'
-tags:
-- type
-- binary
-- algorithm
-slug: sum-of-decimals-between-minus-one-and-one
----
-
 # 反直觉！-1和1之间所有小数之和是多少？不是0吗？
 
 昨天看到一个帖子，说到了一个数学上答案反直觉的问题。

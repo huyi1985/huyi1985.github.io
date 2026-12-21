@@ -1,13 +1,3 @@
----
-title: 仅247个字符的JavaScript代码实现了扫雷：code golf的极限压缩
-date: '2026-09-09'
-tags:
-- JavaScript
-- character
-- recursion
-slug: minesweeper-in-247-chars
----
-
 # 仅247个字符的JavaScript代码实现了扫雷：code golf的极限压缩
 
 你相信吗？一个能（凑合）玩的扫雷游戏——8×8 方阵、随机地雷布局、左键开格、右键插旗、无雷区域自动展开——总共只需要 **247 个字符** 的 JavaScript 代码。

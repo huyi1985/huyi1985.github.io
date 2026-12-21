@@ -1,13 +1,3 @@
----
-title: 作为一名扛着Osborne电脑的战地记者，我是如何早于著名法新社的同行发布重大新闻的
-date: '2025-08-03'
-tags:
-- computer
-- processor
-- machine
-slug: as-a-war-reporter-with-osborne-computer-how-i-reported-major
----
-
 我叫David Kline，是一名自由记者。
 
 1981 年末，受哥伦比亚广播公司电视台、洛杉矶时报和芝加哥太阳时报的委托，我又一次踏上了前往阿富汗报道的旅程，这是三年内第四次前往阿富汗了。在接到委托的那一刻，一个想法开始脑海中浮现：我能否将Osborne电脑带到战区，用这台机器撰写新闻并将稿件发回报社呢？

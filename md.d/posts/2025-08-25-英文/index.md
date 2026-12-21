@@ -1,13 +1,3 @@
----
-title: 英文
-date: '2025-08-25'
-tags:
-- ASCII
-- code
-- terminal
-slug: yingwen
----
-
 This freelance journalist reported on the Afghan rebels' resistance to the Soviet-backed regime in their country and filed his stories back to the U.S. using an Osborne computer.
 
 **By David Kline**

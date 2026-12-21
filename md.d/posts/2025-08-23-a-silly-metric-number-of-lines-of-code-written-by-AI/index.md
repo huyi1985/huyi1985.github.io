@@ -1,13 +1,3 @@
----
-title: a silly metric number of lines of code written by AI
-date: '2025-08-23'
-tags:
-- AI
-- code
-- development
-slug: silly-metric-lines-of-code-ai
----
-
 AWS CEO：AI写了多少行代码是个愚蠢的指标
 
 在近日的一次访谈中，AWS的首席执行官Matt Garman被问及，“目前AWS的代码里，大概有多少是由AI编写的？”。

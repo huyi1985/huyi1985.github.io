@@ -1,14 +1,3 @@
----
-title: C++ 26新容器性能如何？hive会取代vector和list吗？
-date: '2026-08-03'
-tags:
-- cpp
-- performance
-- memory
-draft: true
-slug: c-26-new-containers-performance-hive-replace-vector-list
----
-
 # C++ 26新容器性能如何？hive会取代vector和list吗？
 
 C++ 26 将加入一个新的标准容器 hive，以兼顾 vector 高效访问的优点和 list 灵活修改的能力，在遍历性能、内存效率和操作成本之间寻找更好的平衡。

@@ -1,14 +1,3 @@
----
-title: code
-date: '2025-11-27'
-tags:
-- kernel
-- return
-- vi
-slug: code-kernel-cdevsw
-draft: true
----
-
 ```c
 // usr/sys/conf/c.c
 struct    cdevsw    cdevsw[] =

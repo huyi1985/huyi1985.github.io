@@ -1,13 +1,3 @@
----
-title: USB专辑：连接CD与在线音乐的旋律线
-date: '2025-12-02'
-tags:
-- storage
-- network
-- Web
-slug: usb-album-connecting-cd-and-online-music-melodies
----
-
 # USB专辑：连接CD与在线音乐的旋律线
 
 曾几何时，中学生们一个个头戴耳机，听着 **CD 随身听**里的歌曲，骑着山地车穿梭在街道上，这几乎成了那个时代的标志之一。那时候，CD 刚刚进入生活，虽然价格略高，但凭借清晰的音质，很快成为新一代音乐爱好者的热门选择。

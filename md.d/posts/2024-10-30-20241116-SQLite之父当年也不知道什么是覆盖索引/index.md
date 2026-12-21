@@ -1,13 +1,3 @@
----
-title: 20241116 SQLite之父当年也不知道什么是覆盖索引
-date: '2024-10-30'
-tags:
-- database
-- SQL
-- index
-slug: sqlite-father-unknown-covering-index
----
-
 在今天这个卷得离谱的 IT/互联网职场环境中，“什么是覆盖索引（covering index）？”似乎是一道烂大街的八股面试题，恐怕连应届生都能倒背如流。（实际中用不用得上再单说，我一个`SELECT *`……）
 
 但在当年，著名数据库 SQLite 的作者 **D. Richard Hipp** 一开始竟然也不知道这个概念。只不过，Richard Hipp 不同凡人之处就在于，在从 MySQL 的同（yuan）行（jia）那里了解了这个概念的几个小时后，就在会议结束乘飞机回家的途中为 SQLite 增加了覆盖索引的功能。

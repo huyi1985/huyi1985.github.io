@@ -1,13 +1,3 @@
----
-title: 机器人吓坏老妇误伤孩童；创业公司招募“欺凌AI专家”
-date: '2026-03-24'
-tags:
-- machine
-- AI
-- artificial-intelligence
-slug: robot-scares-elderly-injures-child-startup-recruits-bullying
----
-
 # 机器人吓坏老妇误伤孩童；创业公司招募“欺凌AI专家”
 
 医院走廊里，一位病患家属因亲人病重而忧心忡忡。一台导诊机器人缓缓靠近，用标准的合成语音问道：“您要不要听个笑话？”

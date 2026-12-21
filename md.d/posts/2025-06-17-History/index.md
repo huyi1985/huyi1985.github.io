@@ -1,13 +1,3 @@
----
-title: History
-date: '2025-06-17'
-tags:
-- Unix
-- Bell Labs
-- Multics
-slug: history
----
-
 有人曾问 Ken Thompson：“如果能重来一次，你会怎么重新设计 UNIX？”  
 他笑着说：“我会把 `creat` 拼成带 e 的 `create`。”
 

@@ -1,13 +1,3 @@
----
-title: Backspace 键和 Delete 键的一些冷知识
-date: '2026-01-12'
-tags:
-- ASCII
-- terminal
-- character
-slug: backspace-and-delete-key-facts
----
-
 https://en.wikipedia.org/wiki/Backspace
 https://zh.wikipedia.org/wiki/%E9%80%80%E6%A0%BC%E9%8D%B5
 https://ja.wikipedia.org/wiki/%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%82%AD%E3%83%BC

@@ -1,13 +1,3 @@
----
-title: SQLite 比文件系统快 35%：一场颠覆常识的性能实验
-date: '2026-07-14'
-tags:
-- database
-- SQL
-- performance
-slug: sqlite-faster-than-filesystem-35-percent
----
-
 > 以下 `----` 之间的内容不要修改
 
 ----

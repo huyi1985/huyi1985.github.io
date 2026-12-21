@@ -1,13 +1,3 @@
----
-title: 福利 转发朋友圈领取SACC2026 北京站大会门票
-date: '2026-05-11'
-tags:
-- community
-- software
-- AI
-slug: welfare-share-friends-get-sacc2026-beijing-ticket
----
-
 # 福利 转发朋友圈领取SACC2026 北京站大会门票
 
 ![](img1.webp)

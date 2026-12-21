@@ -1,13 +1,3 @@
----
-title: 能用GAN生成FC《坦克大战》的关卡地图吗？
-date: '2025-12-30'
-tags:
-- machine-learning
-- neural-network
-- model
-slug: gan-generate-fc-tank-battle-level-map
----
-
 # 能用GAN生成FC《坦克大战》的关卡地图吗？
 
 本文记录了这两天一次挺有意思的技术验证（POC）——**能否使用 GAN（生成对抗网络），绘制出以假乱真的 FC 《坦克大战》的关卡地图**？

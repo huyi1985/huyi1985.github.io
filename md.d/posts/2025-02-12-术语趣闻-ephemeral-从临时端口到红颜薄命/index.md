@@ -1,13 +1,3 @@
----
-title: 术语趣闻 ephemeral 从临时端口到红颜薄命
-date: '2025-02-12'
-tags:
-- network
-- TCP
-- IP
-slug: shuyuquwen-ephemeral-cong-ling-shi-duan-kou-dao-hongyan-bodi
----
-
 今天来说一说 **ephemeral** 这个术语。
 
 在计算机中，说到“临时”，可能最先想到的词是 **temporary**。Windows 中的临时文件夹 `Temp` 和 Linux 中的 `tmp` 目录应该就是来源于这个词吧。

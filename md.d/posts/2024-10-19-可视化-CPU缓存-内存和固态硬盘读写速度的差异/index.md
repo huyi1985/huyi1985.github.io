@@ -1,13 +1,3 @@
----
-title: 可视化！CPU缓存、内存和固态硬盘读写速度的差异
-date: '2024-10-19'
-tags:
-- memory
-- CPU
-- machine
-slug: visualization-cpu-cache-memory-ssd-speed-differences
----
-
 > 上岸后的浦岛太郎发现人事已非，一问之下，才知道原来他在龙宫待了几天，却是陆地上的好几百年。——日本民间故事《浦岛太郎》
 
 CPU缓存、内存和固态硬盘在读写速度上的差异，就如同动画中小球运动速度的快慢

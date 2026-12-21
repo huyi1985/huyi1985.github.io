@@ -1,13 +1,3 @@
----
-title: 订阅按钮上的文字可以有多古怪？Tedium 把“SUBSCRIBE”写成了“SHORYUKEN!”
-date: '2025-05-16'
-tags:
-- website
-- internet
-- browser
-slug: subscribe-button-text-strangeness-shoryuken
----
-
 # 订阅按钮上的文字可以有多古怪？Tedium 把“SUBSCRIBE”写成了“SHORYUKEN!”
 
 在浏览器的地址栏中输入 tedium.co，映入眼帘的便是一个极具辨识度的首页：醒目到晃眼的红白配色，大字号的文本，巨大的文本框……

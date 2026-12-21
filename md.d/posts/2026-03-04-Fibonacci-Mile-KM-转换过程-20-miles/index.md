@@ -1,9 +1,3 @@
----
-title: Fibonacci Mile → KM 转换过程（20 miles）
-date: '2026-03-04'
-slug: fibonacci-mile-km-zhuanhuan-guocheng-20-miles
----
-
 # Fibonacci Mile → KM 转换过程（20 miles）
 
 ## 核心原理

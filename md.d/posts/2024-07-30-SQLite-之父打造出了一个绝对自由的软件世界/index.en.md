@@ -1,13 +1,3 @@
----
-title: The Father of SQLite Built a World of Truly Free Software
-date: '2024-07-30'
-tags:
-- database
-- SQL
-- open-source
-slug: sqlite-father-creates-absolute-free-software-world
----
-
 Episode 26 of the Japanese anime series *Neon Genesis Evangelion* has this to say about **freedom**:
 
 > A world where nothing exists, where there are no constraints, is a world of absolute freedom. But wouldn’t absolute freedom leave you feeling uneasy and lost? Is giving up some of that freedom the only way to find peace of mind?

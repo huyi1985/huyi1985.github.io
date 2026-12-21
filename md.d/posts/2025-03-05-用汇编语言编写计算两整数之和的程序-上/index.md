@@ -1,13 +1,3 @@
----
-title: 用汇编语言编写计算两整数之和的程序（上）
-date: '2025-03-05'
-tags:
-- assembly
-- x86
-- integer
-slug: assembly-language-program-to-calculate-sum-of-two-integers-p
----
-
 # 用汇编语言编写计算两整数之和的程序（上）
 
 先来看一道leetcode题，[2235. 两整数相加（add-two-integers）](https://leetcode.cn/problems/add-two-integers/)。恐怕无论使用哪一种主流编程语言，甚至是从未接触过的新语言，解决这道题都不费吹灰之力吧。反倒是考虑题目中的陷阱远比学习新语言中“求两整数之和”的语法更花费时间。而且这样的语法根本不用学习吧，除了`num1 + num2`还能有其他写法吗？

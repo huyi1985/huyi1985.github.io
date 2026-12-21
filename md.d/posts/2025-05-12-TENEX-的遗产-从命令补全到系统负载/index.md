@@ -1,13 +1,3 @@
----
-title: TENEX 的遗产：从命令补全到系统负载
-date: '2025-05-12'
-tags:
-- operating-system
-- terminal
-- command-line
-slug: tenex-legacy-from-command-completion-to-system-load
----
-
 # TENEX 的遗产：从命令补全到系统负载
 
 在我们每天使用的现代操作系统中，有些功能似乎理所当然，比如命令行自动补全、系统平均负载（load average）指标，甚至诸如虚拟内存等基础设施。但它们的许多核心概念和实现灵感，竟然可以追溯到 1970 年代的一个操作系统：**TENEX**。

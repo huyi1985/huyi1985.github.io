@@ -1,13 +1,3 @@
----
-title: 已经有网站开始应付PHP严重安全漏洞了？
-date: '2026-10-21'
-tags:
-- PHP
-- shell
-- website
-slug: php-security-vulnerability-response
----
-
 # 已经有网站开始应付PHP严重安全漏洞了？
 
 2026 年 10 月 20 日，知名漫画网站 XKCD 的注释百科 Explain XKCD 宣布暂时下线，以应付 PHP 同一天披露的严重安全风险（图 1）。下线前（2026 年 10 月 19 日）的首页如图 2 所示。

@@ -1,13 +1,3 @@
----
-title: 苹果Safari浏览器上的一个怪象——更白的白色
-date: '2024-12-12'
-tags:
-- browser
-- apple
-- macOS
-slug: strange-phenomenon-on-apple-safari-whiter-white
----
-
 # 苹果Safari浏览器上的一个怪象——更白的白色
 
 请打开 [https://fff.kidi.ng](https://fff.kidi.ng/) 这个网页看一看，你感觉是文本“White.”的颜色更白，还是其背景色更白呢？

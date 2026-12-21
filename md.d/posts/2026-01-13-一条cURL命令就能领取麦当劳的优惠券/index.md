@@ -1,13 +1,3 @@
----
-title: 一条cURL命令就能领取麦当劳的优惠券
-date: '2026-01-13'
-tags:
-- curl
-- API
-- HTTP
-slug: curl-command-get-mcdonalds-coupon
----
-
 # 一条cURL命令就能领取麦当劳的优惠券
 
 只需执行这条 `cURL` 命令就可以领取麦当劳🍟的优惠券！

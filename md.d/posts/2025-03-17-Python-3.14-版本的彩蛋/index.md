@@ -1,13 +1,3 @@
----
-title: Python 3.14 版本的彩蛋
-date: '2025-03-17'
-tags:
-- Python
-- community
-- code
-slug: python-3-14-easter-egg
----
-
 # Python 3.14 版本的彩蛋
 
 使用 3.14 版本的 Python **创建一个虚拟环境**，会看到在虚拟环境的 `bin` 目录中，不仅有 `python3`、`python3.14` 等常规文件，竟然还存在一个特殊的文件 `𝜋thon`。

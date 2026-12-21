@@ -1,13 +1,3 @@
----
-title: The Evolution of the Unix Time-sharing System*
-date: '2026-05-27'
-tags:
-- Unix
-- time-sharing
-- Bell Labs
-slug: evolution-of-the-unix-time-sharing-system
----
-
 # The Evolution of the Unix Time-sharing System*
 
 _Dennis M. Ritchie  

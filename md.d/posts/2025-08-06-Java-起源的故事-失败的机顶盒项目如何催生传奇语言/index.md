@@ -1,13 +1,3 @@
----
-title: Java 起源的故事：失败的机顶盒项目如何催生传奇语言
-date: '2025-08-06'
-tags:
-- Java
-- programming-language
-- interpreter
-slug: java-origin-story-failed-set-top-box-project
----
-
 # Java 起源的故事：失败的机顶盒项目如何催生传奇语言
 
 今天，**Java** 作为主流的编程语言之一，广泛应用于各个领域和行业。30 多岁的 Java 说不定比许多开发者的岁数还大。

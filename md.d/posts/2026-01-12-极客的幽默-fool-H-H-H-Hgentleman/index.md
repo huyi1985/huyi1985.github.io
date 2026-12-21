@@ -1,13 +1,3 @@
----
-title: 极客的幽默：fool^H^H^H\^Hgentleman
-date: '2026-01-12'
-tags:
-- ASCII
-- terminal
-- character
-slug: geeks-humor-fool-gentleman
----
-
 # 极客的幽默：fool^H^H^H\^Hgentleman
 
 > Be nice to this **fool^H^H^H^Hgentleman**; he's visiting from corporate HQ.  

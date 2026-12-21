@@ -1,13 +1,3 @@
----
-title: 兄弟们给你寄个好东西，保证你成为贝尔实验室的焦点
-date: '2026-10-13'
-tags:
-- Ken Thompson
-- bell-labs
-- Unix
-slug: brothers-send-you-something-good-become-bell-labs-focus
----
-
 # 兄弟们给你寄个好东西，保证你成为贝尔实验室的焦点
 
 你能想象 **Unix 之父 Ken Thompson 曾在贝尔实验室的办公室里养过一条鳄鱼**吗？这条小鳄鱼，还成了他融入这家传奇实验室的“社交利器”。

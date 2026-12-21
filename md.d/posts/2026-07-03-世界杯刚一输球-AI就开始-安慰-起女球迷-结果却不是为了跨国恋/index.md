@@ -1,13 +1,3 @@
----
-title: 世界杯刚一输球，AI就开始“安慰”起女球迷，结果却不是为了跨国恋
-date: '2026-07-03'
-tags:
-- AI
-- algorithm
-- Web
-slug: world-cup-loss-ai-comforts-female-fans-not-for-international
----
-
 # 世界杯刚一输球，AI就开始“安慰”起女球迷，结果却不是为了跨国恋
 
 “真不敢相信 {COUNTRY} 竟然输了！如果有任何 {COUNTRY} 女孩需要一点安慰……我的私信永远为你敞开。”

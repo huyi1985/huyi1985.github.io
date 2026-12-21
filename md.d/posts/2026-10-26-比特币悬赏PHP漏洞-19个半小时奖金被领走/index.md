@@ -1,14 +1,3 @@
----
-title: 比特币悬赏PHP漏洞：19个半小时奖金被领走
-date: '2026-10-26'
-tags:
-- PHP
-- shell
-- website
-draft: true
-slug: bitcoin-bounty-php-vulnerability-19-and-a-half-hours-prize-c
----
-
 # 比特币悬赏PHP漏洞：19个半小时奖金被领走
 
 2026 年 10 月 20 日，PHP 高危漏洞“php2shell”曝光。但这个漏洞究竟能不能被真正利用，一度受到质疑。一方面，ASLR（地址空间布局随机化）会打乱程序的内存布局，攻击者很难提前判断应该跳转到哪里；另一方面，当时几乎没有能够完整实现远程代码执行（RCE）的公开利用代码。

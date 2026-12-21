@@ -1,13 +1,3 @@
----
-title: 在1982年相距上千公里的两台计算机之间是如何传输文件的
-date: '2025-07-21'
-tags:
-- file
-- network
-- internet
-slug: file-transfer-between-computers-in-1982
----
-
 # 在1982年相距上千公里的两台计算机之间是如何传输文件的
 
 https://zh.wikipedia.org/wiki/%E9%98%BF%E5%B8%83%E5%93%88%E6%A1%91%C2%B7%E5%B7%B4%E5%B0%BC%E8%90%A8%E5%BE%B7%E5%B0%94 阿布哈桑·巴尼萨德尔

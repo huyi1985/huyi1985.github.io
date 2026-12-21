@@ -1,11 +1,3 @@
----
-title: demo
-date: '2026-05-09'
-tags:
-- character
-slug: demo
----
-
 ## 小写转大写
 
 对32按位取反，生成掩码（mask）

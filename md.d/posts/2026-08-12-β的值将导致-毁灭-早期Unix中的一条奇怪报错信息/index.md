@@ -1,13 +1,3 @@
----
-title: β的值将导致“毁灭”：早期Unix中的一条奇怪报错信息
-date: '2026-08-12'
-tags:
-- Unix
-- source-code
-- bell-labs
-slug: beta-value-leads-to-destruction-strange-error-message-in-ear
----
-
 # β的值将导致“毁灭”：早期Unix中的一条奇怪报错信息
 
 在早期的 Unix 里，有不少今天看来莫名其妙的注释和文字。Unix V5 的 `mv` 命令（用于文件移动或重命名）就隐藏着这样一条不明所以的报错信息：

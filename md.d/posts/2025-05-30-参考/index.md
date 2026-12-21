@@ -1,14 +1,3 @@
----
-title: 参考
-date: '2025-05-30'
-tags:
-- bash
-- cat
-- sed
-draft: true
-slug: can-reference
----
-
 # 参考
 
 https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/units-of-measure

@@ -1,13 +1,3 @@
----
-title: 女朋友的一句担心，让他在凌晨重写了51万行代码，走到了法律边缘
-date: '2026-04-03'
-tags:
-- source-code
-- GitHub
-- AI
-slug: girlfriend-worry-led-to-rewriting-510000-lines-of-code-at-mi
----
-
 # 女朋友的一句担心，让他在凌晨重写了51万行代码，走到了法律边缘
 
 2026 年 3 月 31 日，完整的 Claude Code 源代码意外泄露，导致超过 51 万行代码在几小时内被迅速传播。整个开发者社区陷入疯狂。

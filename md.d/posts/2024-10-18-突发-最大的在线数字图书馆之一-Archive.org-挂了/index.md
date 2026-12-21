@@ -1,13 +1,3 @@
----
-title: 突发！最大的在线数字图书馆之一 Archive.org 挂了！
-date: '2024-10-18'
-tags:
-- internet
-- website
-- data
-slug: archive-org-down
----
-
 20241018
 ![[Pasted image 20241018144012.png]]
 

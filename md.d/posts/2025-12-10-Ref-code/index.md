@@ -1,14 +1,3 @@
----
-title: Ref code
-date: '2025-12-10'
-tags:
-- Windows
-- shell
-- file
-draft: true
-slug: ref-code
----
-
 https://gigazine.net/news/20250524-windows-moricons-dll/?utm_source=chatgpt.com
 https://gigazine.net/news/20250524-windows-moricons-dll/?utm_source=chatgpt.com
 

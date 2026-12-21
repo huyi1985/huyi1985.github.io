@@ -1,13 +1,3 @@
----
-title: pip install mahjong
-date: '2025-07-01'
-tags:
-- Python
-- open-source
-- code
-slug: pip-install-mahjong
----
-
 如果你喜欢打麻将🀄️，又刚好学了一点Python编程🐍，那说不定会对“mahjong”这个开源项目感兴趣。
 
 只需几行代码就可以判断出是不是“上听”了或者能不能“和牌”，甚至还能算出番数。

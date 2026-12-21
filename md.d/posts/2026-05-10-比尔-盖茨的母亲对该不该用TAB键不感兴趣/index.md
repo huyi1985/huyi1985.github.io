@@ -1,13 +1,3 @@
----
-title: 比尔·盖茨的母亲对该不该用TAB键不感兴趣
-date: '2026-05-10'
-tags:
-- microsoft
-- development
-- engineer
-slug: bill-gates-mother-not-interested-in-using-tab-key
----
-
 # 比尔·盖茨的母亲对该不该用TAB键不感兴趣
 
 微软资深工程师 Raymond Chen 近日在其博客中回顾了一则趣闻。

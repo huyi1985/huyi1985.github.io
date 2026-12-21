@@ -1,13 +1,3 @@
----
-title: cd命令最初不叫cd，竟有两个曾用名
-date: '2026-05-28'
-tags:
-- Unix
-- shell
-- command
-slug: cd-command-originally-had-two-other-names
----
-
 # cd命令最初不叫cd，竟有两个曾用名
 
 刚毕业找工作那会，面试官问我：“你熟悉 Linux 吗？常用哪些命令？”

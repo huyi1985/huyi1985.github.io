@@ -1,13 +1,3 @@
----
-title: 当DNS服务器变成了“十万个为什么”的百科全书
-date: '2026-03-20'
-tags:
-- DNS
-- internet
-- server
-slug: dns-server-as-encyclopedia
----
-
 # 当DNS服务器变成了“十万个为什么”的百科全书
 
 **DNS 服务器**就像互联网中的“**114 查号台**”。

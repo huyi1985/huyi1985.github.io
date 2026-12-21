@@ -1,13 +1,3 @@
----
-title: 微信到底该不该用SQLite？有时候访问数据库反倒比读写文件更快？
-date: '2026-07-14'
-tags:
-- database
-- SQL
-- file
-slug: weixin-dao-di-gai-bu-gai-yong-sqlite-you-shi-hou-fang-wen-sh
----
-
 # 微信到底该不该用SQLite？有时候访问数据库反倒比读写文件更快？
 
 最近，一场关于**微信应该如何存储聊天消息**的争论，在开发者圈子里引发了热议。

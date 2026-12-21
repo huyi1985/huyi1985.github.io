@@ -1,13 +1,3 @@
----
-title: 在Unix V6的源代码中还有一句“挑衅式”的注释，是无礼的挑战，还是……
-date: '2025-08-04'
-tags:
-- Unix
-- source-code
-- kernel
-slug: provocative-comment-in-unix-v6-source-code
----
-
 # 在Unix V6的源代码中还有一句“挑衅式”的注释，是无礼的挑战，还是……
 
 ![](img1.webp)

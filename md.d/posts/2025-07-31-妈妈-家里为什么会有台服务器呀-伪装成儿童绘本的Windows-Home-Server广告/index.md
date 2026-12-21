@@ -1,13 +1,3 @@
----
-title: 妈妈，家里为什么会有台服务器呀？——伪装成儿童绘本的Windows Home Server广告
-date: '2025-07-31'
-tags:
-- Windows
-- server
-- storage
-slug: mama-jiali-weishenme-hui-you-tai-fuwuqi-weishe-children-huib
----
-
 https://habr.com/ru/companies/ru_mts/articles/928850/
 https://www.amazon.com/Mommy-Why-There-Server-House/dp/160530641X
 

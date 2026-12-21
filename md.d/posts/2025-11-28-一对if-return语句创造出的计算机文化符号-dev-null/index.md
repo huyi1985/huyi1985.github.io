@@ -1,13 +1,3 @@
----
-title: 一对if-return语句创造出的计算机文化符号：dev/null
-date: '2025-11-28'
-tags:
-- Unix
-- V7
-- kernel
-slug: if-return-dev-null
----
-
 # 一对if-return语句创造出的计算机文化符号：dev/null
 
 在 Unix 世界里，有一个如同“黑洞”的特殊文件（设备）——`/dev/null`。当你想让一个喋喋不休报错的程序“闭嘴”时，只需把错误输出重定向到这个文件：`command 2>/dev/null`。

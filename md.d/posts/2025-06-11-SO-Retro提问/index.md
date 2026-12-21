@@ -1,13 +1,3 @@
----
-title: SO Retro提问
-date: '2025-06-11'
-tags:
-- Unix
-- command
-- man
-slug: so-retro-ti-wen
----
-
 %% Unix上的touch命令为什么叫touch，与new/create/update有什么联系
 
 touch命令用于更新文件的访问时间（atime）和修改时间（mtime），或是创建新文件。我的母语不是英语，所以一直很好奇为什么touch会和update或create有关（按照系统调用的写法，应该写作拼写错误的creat）。

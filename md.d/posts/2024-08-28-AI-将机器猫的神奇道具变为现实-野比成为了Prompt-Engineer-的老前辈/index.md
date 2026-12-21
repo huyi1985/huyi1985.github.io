@@ -1,13 +1,3 @@
----
-title: AI 将机器猫的神奇道具变为现实 野比成为了Prompt Engineer 的老前辈
-date: '2024-08-28'
-tags:
-- AI
-- artificial-intelligence
-- engineer
-slug: ai-machinima-tools-reality-nobita-prompt-engineer
----
-
 在《机器猫》的第 17 卷中有这样一个故事，野比抱怨漫画杂志社没眼光，竟然没有刊登自己的“杰作”。哆啦A梦说那咱们就自己办一本杂志，想登什么就登什么，于是拿出了道具“出版杂志装置”。
 
 ![](img1.png)

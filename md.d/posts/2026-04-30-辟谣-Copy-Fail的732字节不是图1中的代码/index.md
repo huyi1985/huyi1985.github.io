@@ -1,13 +1,3 @@
----
-title: 辟谣：Copy Fail的732字节不是图1中的代码
-date: '2026-04-30'
-tags:
-- Linux
-- kernel
-- code
-slug: biyyao-copy-fail-732-byte-not-code-in-figure-1
----
-
 # 辟谣：Copy Fail的732字节不是图1中的代码
 
 Copy Fail（CVE-2026-31431）描述的是一个 Linux 内核高危漏洞，攻击者仅需 732 字节的 Python 脚本即可提权至 root 账号，影响 2017 年以来几乎所有主流 Linux 发行版。
