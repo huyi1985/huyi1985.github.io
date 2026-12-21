@@ -3,16 +3,8 @@ title: Linux 中还有哆啦A梦中出现过的蒸汽机车
 date: '2025-07-18'
 tags:
 - Linux
-- terminal
 - command
-- input
-- code
-- HTTP
-- HTTPS
-- Web
-- HTML
-- GitHub
-- Git
+- terminal
 slug: linux-zhong-hai-you-duo-la-a-meng-zhong-chu-xian-guo-de-zhen
 ---
 

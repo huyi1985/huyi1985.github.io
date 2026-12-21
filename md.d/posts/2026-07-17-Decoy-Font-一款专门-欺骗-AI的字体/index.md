@@ -2,16 +2,9 @@
 title: Decoy Font：一款专门“欺骗”AI的字体
 date: '2026-07-17'
 tags:
-- man
-- DEC
-- Go
-- character
-- Web
-- open-source
 - AI
-- large-model
-- model
-- development
+- character
+- open-source
 slug: decoy-font-ai-deception
 ---
 

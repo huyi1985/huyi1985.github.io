@@ -2,19 +2,9 @@
 title: 1个emoji符号竟然不算1个字符？！
 date: '2025-11-06'
 tags:
-- DEC
-- Java
-- JavaScript
-- code
-- code
 - character
 - string
-- storage
-- HTTP
-- HTTPS
-- IP
-- browser
-- Web
+- JavaScript
 slug: 1-emoji-bu-suanshu-1-ge-zi-fu
 ---
 

@@ -2,15 +2,9 @@
 title: 作为一名扛着Osborne电脑的战地记者，我是如何早于著名法新社的同行发布重大新闻的
 date: '2025-08-03'
 tags:
-- heap
-- processor
 - computer
-- device
+- processor
 - machine
-- vi
-- data
-- development
-- software
 slug: as-a-war-reporter-with-osborne-computer-how-i-reported-major
 ---
 

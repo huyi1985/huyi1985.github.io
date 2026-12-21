@@ -2,22 +2,9 @@
 title: Ref
 date: '2026-03-24'
 tags:
-- man
-- Go
-- machine
-- network
-- IP
-- cat
-- tail
-- sed
-- find
-- nc
-- vi
 - AI
-- artificial-intelligence
 - LLM
 - model
-- Windows
 draft: true
 slug: ref
 ---

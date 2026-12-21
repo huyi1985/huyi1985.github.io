@@ -2,49 +2,9 @@
 title: SQLite 比文件系统快 35%：一场颠覆常识的性能实验
 date: '2026-07-14'
 tags:
-- operating-system
-- kernel
-- command
-- command-line
-- file
-- filesystem
-- path
-- syscall
-- code
-- parameter
-- integer
-- byte
-- memory
-- loop
-- storage
-- device
-- machine
-- performance
-- optimization
-- HTTP
-- HTTPS
-- API
-- website
-- page
-- GitHub
-- open-source
-- cat
-- grep
-- nc
 - database
 - SQL
-- MySQL
-- data
-- index
-- Windows
-- microsoft
-- Windows 7
-- Mac
-- Git
-- compilation
-- development
-- software
-- engineer
+- performance
 slug: sqlite-faster-than-filesystem-35-percent
 ---
 

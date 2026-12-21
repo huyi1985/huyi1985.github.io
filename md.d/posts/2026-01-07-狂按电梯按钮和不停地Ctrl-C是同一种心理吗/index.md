@@ -2,20 +2,9 @@
 title: 狂按电梯按钮和不停地Ctrl+C是同一种心理吗？
 date: '2026-01-07'
 tags:
-- Linux
-- command
-- input
-- output
 - signal
-- code
-- character
-- string
-- loop
-- HTTP
-- HTTPS
-- Web
-- GitHub
-- Git
+- input
+- command
 slug: kuang-an-dian-ti-dan-hao-he-bu-ting-de-ctrlc-shi-tong-zhong-
 ---
 

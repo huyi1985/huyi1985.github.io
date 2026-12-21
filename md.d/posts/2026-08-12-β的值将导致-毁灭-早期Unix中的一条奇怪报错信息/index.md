@@ -3,30 +3,8 @@ title: β的值将导致“毁灭”：早期Unix中的一条奇怪报错信息
 date: '2026-08-12'
 tags:
 - Unix
-- Linux
-- terminal
-- command
-- file
-- output
-- bell-labs
-- Ken Thompson
-- Dennis Ritchie
-- PDP-7
-- PDP-11
 - source-code
-- code
-- character
-- ASCII
-- server
-- machine
-- performance
-- HTTP
-- HTTPS
-- IP
-- vi
-- AI
-- development
-- programmer
+- bell-labs
 slug: beta-value-leads-to-destruction-strange-error-message-in-ear
 ---
 

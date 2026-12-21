@@ -2,21 +2,9 @@
 title: 30行C代码、2个小时实现正则表达式匹配
 date: '2026-08-05'
 tags:
-- Unix
-- operating-system
-- bell-labs
 - Brian Kernighan
-- Go
-- code
-- code
-- character
-- memory
-- recursion
-- HTTP
-- HTTPS
-- IP
 - grep
-- vi
+- recursion
 slug: 30-lines-c-code-2-hours-regex-matching
 ---
 

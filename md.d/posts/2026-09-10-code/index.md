@@ -2,18 +2,9 @@
 title: code
 date: '2026-09-10'
 tags:
-- Java
 - JavaScript
 - code
-- function
-- parameter
-- syntax
-- character
-- string
-- IP
-- browser
 - HTML
-- nc
 draft: true
 slug: code-java-js-syntax
 ---

@@ -2,18 +2,9 @@
 title: 反直觉！-1和1之间所有小数之和是多少？不是0吗？
 date: '2026-03-06'
 tags:
-- code
 - type
-- integer
 - binary
 - algorithm
-- loop
-- CPU
-- storage
-- computer
-- Web
-- sed
-- AI
 slug: sum-of-decimals-between-minus-one-and-one
 ---
 

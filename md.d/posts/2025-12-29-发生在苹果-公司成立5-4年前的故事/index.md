@@ -2,13 +2,9 @@
 title: 发生在苹果公司成立5+4年前的故事
 date: '2025-12-29'
 tags:
-- signal
-- AT&T
-- computer
-- device
-- network
-- Web
 - apple
+- AT&T
+- signal
 slug: story-from-5-plus-4-years-before-apple-inc-founded
 ---
 

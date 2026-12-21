@@ -2,21 +2,9 @@
 title: PHP 又一个Bug：写成 httpS://就绕过加密了
 date: '2026-11-20'
 tags:
-- 文件
 - PHP
-- 函数
-- 参数
-- 字符
-- 处理器
-- 网络
-- HTTP
 - HTTPS
-- Web
-- API
 - URL
-- curl
-- 数据
-- 开发
 ---
 
 # PHP 又一个Bug：写成 httpS://就绕过加密了

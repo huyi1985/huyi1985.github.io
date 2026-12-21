@@ -2,18 +2,9 @@
 title: FC游戏“炸弹人”的前世与72小时极限编程
 date: '2025-11-19'
 tags:
-- man
 - BASIC
-- compiler
-- computer
-- PC
-- machine
-- Web
-- AI
-- model
-- compilation
-- development
 - programmer
+- development
 slug: fc-game-bomb-man-history-and-72-hour-extreme-programming
 ---
 

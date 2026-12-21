@@ -2,18 +2,9 @@
 title: 出土于1979年的C代码：如何判断一段文本是不是英文？
 date: '2025-06-05'
 tags:
-- shell
-- command
-- file
-- V7
 - source-code
-- code
+- V7
 - function
-- return
-- type
-- HTTP
-- HTTPS
-- nc
 slug: c-code-1979-check-if-text-is-english
 ---
 

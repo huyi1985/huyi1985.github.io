@@ -2,11 +2,9 @@
 title: Ref Bill Joy
 date: '2026-01-16'
 tags:
+- nc
 - HTTP
 - HTTPS
-- nc
-- bat
-- Mac
 draft: true
 slug: ref-bill-joy
 ---

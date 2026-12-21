@@ -4,10 +4,7 @@ date: '2026-04-30'
 tags:
 - Linux
 - kernel
-- Python
 - code
-- byte
-- AI
 slug: biyyao-copy-fail-732-byte-not-code-in-figure-1
 ---
 

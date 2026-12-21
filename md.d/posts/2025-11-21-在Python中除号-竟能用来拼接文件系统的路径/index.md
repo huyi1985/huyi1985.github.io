@@ -2,19 +2,9 @@
 title: 在Python中除号“/”竟能用来拼接文件系统的路径
 date: '2025-11-21'
 tags:
-- file
-- filesystem
-- path
 - Python
-- code
-- function
-- parameter
-- return
-- type
-- character
-- string
-- vi
-- AI
+- path
+- filesystem
 slug: python-division-slash-path-concatenation
 ---
 

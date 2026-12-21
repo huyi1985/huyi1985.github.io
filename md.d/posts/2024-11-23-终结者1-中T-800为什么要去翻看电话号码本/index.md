@@ -2,12 +2,9 @@
 title: 《终结者1》中T-800为什么要去翻看电话号码本？
 date: '2024-11-23'
 tags:
-- signal
-- type
-- website
-- page
 - database
 - data
+- page
 slug: t800-why-check-phone-book-in-terminator-1
 ---
 

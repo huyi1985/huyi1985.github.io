@@ -2,20 +2,9 @@
 title: SQLite整数转字符串的性能优化：查表法的取舍
 date: '2026-09-11'
 tags:
-- output
 - integer
-- character
 - string
-- byte
-- storage
 - performance
-- optimization
-- HTTP
-- HTTPS
-- HTML
-- SQL
-- AI
-- Git
 slug: sqlite-integer-to-string-performance-optimization-table-look
 ---
 

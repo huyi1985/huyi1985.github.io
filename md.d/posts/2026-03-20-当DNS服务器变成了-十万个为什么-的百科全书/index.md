@@ -2,31 +2,9 @@
 title: 当DNS服务器变成了“十万个为什么”的百科全书
 date: '2026-03-20'
 tags:
-- shell
-- bash
-- command
-- input
-- output
-- man
-- type
-- storage
-- server
-- machine
-- internet
-- HTTP
-- HTTPS
-- UDP
-- IP
 - DNS
-- browser
-- Web
-- find
-- bat
-- vi
-- data
-- LLM
-- model
-- Windows
+- internet
+- server
 slug: dns-server-as-encyclopedia
 ---
 

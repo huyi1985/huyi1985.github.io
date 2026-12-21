@@ -3,18 +3,8 @@ title: 参考
 date: '2025-05-30'
 tags:
 - bash
-- code
-- compiler
-- function
-- type
-- HTTP
-- HTTPS
-- IP
 - cat
 - sed
-- nc
-- vi
-- Microsoft
 draft: true
 slug: can-reference
 ---

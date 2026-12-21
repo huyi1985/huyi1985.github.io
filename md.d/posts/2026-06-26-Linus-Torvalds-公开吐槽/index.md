@@ -2,15 +2,9 @@
 title: Linus Torvalds 公开吐槽
 date: '2026-06-26'
 tags:
-- code
-- compiler
-- Web
-- website
 - open-source
 - AI
-- compilation
-- development
-- programmer
+- compiler
 slug: linus-torvalds-public-criticism
 ---
 

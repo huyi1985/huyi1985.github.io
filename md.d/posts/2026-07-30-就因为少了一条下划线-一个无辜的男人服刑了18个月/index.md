@@ -2,14 +2,9 @@
 title: 就因为少了一条下划线，一个无辜的男人服刑了18个月
 date: '2026-07-30'
 tags:
-- man
-- DEC
 - character
-- HTTP
-- HTTPS
-- sed
+- man
 - data
-- software
 slug: due-to-missing-underline-innocent-man-served-18-months
 ---
 

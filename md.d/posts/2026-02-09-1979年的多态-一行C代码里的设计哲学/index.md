@@ -3,45 +3,8 @@ title: 1979年的多态：一行C代码里的设计哲学
 date: '2026-02-09'
 tags:
 - Unix
-- Linux
-- BSD
-- kernel
-- command
-- instruction
-- file
-- syscall
-- Bell Laboratories
-- bell-labs
-- Ken Thompson
-- Dennis Ritchie
-- PDP-11
 - V7
-- time-sharing
 - c-language
-- cpp
-- Go
-- Java
-- code
-- code
-- function
-- parameter
-- syntax
-- type
-- pointer
-- device
-- performance
-- IP
-- sed
-- nc
-- vi
-- data
-- index
-- AI
-- model
-- Windows
-- compilation
-- build
-- engineer
 draft: true
 slug: polymorphism-in-1979-design-philosophy-in-a-line-of-c-code
 ---

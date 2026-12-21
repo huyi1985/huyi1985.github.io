@@ -3,21 +3,8 @@ title: Unix世界最著名的拼写错误creat之一是有意为之？
 date: '2025-06-11'
 tags:
 - Unix
-- Linux
-- kernel
-- command
-- man
 - syscall
-- PDP-7
-- PDP-11
-- V7
-- source-code
-- code
-- byte
-- memory
-- Mac
-- macOS
-- programmer
+- man
 slug: unix-famous-spelling-error-creat-intentional
 ---
 

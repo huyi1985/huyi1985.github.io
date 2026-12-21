@@ -2,21 +2,9 @@
 title: 从 FC 超级马里奥飞跃旗杆想到：HTML DOM 元素有没有最大宽度？
 date: '2025-03-05'
 tags:
-- Go
-- source-code
-- code
-- parameter
-- loop
-- storage
-- HTTP
-- HTTPS
-- browser
 - HTML
+- browser
 - page
-- GitHub
-- data
-- Git
-- development
 slug: html-dom-maximum-width
 ---
 

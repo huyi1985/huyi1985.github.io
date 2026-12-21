@@ -2,19 +2,9 @@
 title: 20241116 一个神奇的网站 0.30000000000000004.com
 date: '2025-02-04'
 tags:
-- programming-language
-- Java
+- website
 - JavaScript
 - code
-- computer
-- HTTP
-- HTTPS
-- IP
-- browser
-- website
-- cat
-- development
-- engineer
 slug: yige-shenqi-de-wangzhan
 ---
 

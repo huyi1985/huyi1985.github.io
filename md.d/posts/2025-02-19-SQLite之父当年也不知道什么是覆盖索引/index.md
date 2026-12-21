@@ -2,16 +2,9 @@
 title: SQLite之父当年也不知道什么是覆盖索引
 date: '2025-02-19'
 tags:
-- PHP
-- IP
-- vi
 - database
 - SQL
-- MySQL
-- data
 - index
-- development
-- programmer
 slug: sqlite-covering-index-explained
 ---
 

@@ -3,28 +3,8 @@ title: 这很可能是Unix中唯一以法语单词命名的命令
 date: '2026-03-30'
 tags:
 - Unix
-- Linux
-- BSD
-- kernel
-- bash
 - command
-- path
-- input
-- man
-- POSIX
 - bell-labs
-- Research Unix
-- source-code
-- code
-- character
-- internet
-- Internet
-- network
-- TCP
-- Web
-- grep
-- awk
-- vi
 slug: this-is-likely-the-only-command-in-unix-named-after-a-french
 ---
 

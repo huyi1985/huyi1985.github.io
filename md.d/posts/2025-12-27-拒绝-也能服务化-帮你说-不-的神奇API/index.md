@@ -2,21 +2,9 @@
 title: “拒绝”也能服务化，帮你说“不”的神奇API
 date: '2025-12-27'
 tags:
-- Go
-- return
-- storage
-- HTTP
-- HTTPS
 - API
-- GitHub
-- head
-- bat
-- vi
+- HTTP
 - AI
-- Git
-- development
-- software
-- programmer
 slug: refusal-as-a-service-magical-api-to-say-no
 ---
 

@@ -2,33 +2,9 @@
 title: 把虚拟内存放进虚拟磁盘，这样能优化性能吗？
 date: '2026-06-03'
 tags:
-- Linux
-- operating-system
-- kernel
-- process
-- bash
-- command
-- file
-- filesystem
-- path
 - memory
-- loop
-- computer
-- device
-- machine
 - performance
 - optimization
-- Web
-- page
-- cat
-- head
-- grep
-- nc
-- vi
-- data
-- AI
-- Windows
-- software
 slug: can-virtual-memory-on-virtual-disk-optimize-performance
 ---
 

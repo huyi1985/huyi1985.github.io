@@ -2,11 +2,8 @@
 title: 愚人节的玩笑成真了，鸽子真能传送IP数据包
 date: '2026-10-05'
 tags:
-- man
 - IP
-- vi
 - data
-- AI
 - engineer
 slug: pigeon-transmits-ip-packets
 ---

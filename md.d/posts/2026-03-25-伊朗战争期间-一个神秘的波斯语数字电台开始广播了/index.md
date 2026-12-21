@@ -5,9 +5,6 @@ tags:
 - signal
 - code
 - device
-- internet
-- network
-- Web
 slug: mysterious-persian-numeric-radio-broadcasts-during-iran-war
 ---
 

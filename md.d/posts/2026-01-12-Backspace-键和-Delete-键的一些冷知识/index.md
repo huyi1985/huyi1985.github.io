@@ -2,20 +2,9 @@
 title: Backspace 键和 Delete 键的一些冷知识
 date: '2026-01-12'
 tags:
-- Unix
-- terminal
-- man
-- character
 - ASCII
-- computer
-- HTTP
-- HTTPS
-- IP
-- browser
-- HTML
-- sed
-- nc
-- Mac
+- terminal
+- character
 slug: backspace-and-delete-key-facts
 ---
 

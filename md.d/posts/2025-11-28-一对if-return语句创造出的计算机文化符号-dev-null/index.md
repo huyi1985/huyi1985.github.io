@@ -3,24 +3,8 @@ title: 一对if-return语句创造出的计算机文化符号：dev/null
 date: '2025-11-28'
 tags:
 - Unix
-- kernel
-- file
-- output
-- man
 - V7
-- Go
-- source-code
-- code
-- return
-- character
-- computer
-- device
-- performance
-- IP
-- Web
-- vi
-- AI
-- apple
+- kernel
 slug: if-return-dev-null
 ---
 

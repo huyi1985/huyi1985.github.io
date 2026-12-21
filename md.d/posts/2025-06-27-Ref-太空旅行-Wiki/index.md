@@ -5,7 +5,6 @@ tags:
 - HTTP
 - HTTPS
 - IP
-- vi
 draft: true
 slug: space-travel-wiki
 ---

@@ -2,27 +2,9 @@
 title: 无名之人：魏培源与ViolaWWW
 date: '2026-01-27'
 tags:
-- Unix
-- programming-language
-- Java
-- JavaScript
-- code
-- internet
-- Internet
-- network
-- IP
 - browser
 - Web
-- website
-- open-source
-- cat
-- vi
-- AI
-- Windows
-- microsoft
-- Apple
-- build
-- development
+- internet
 slug: wumingzhiren-weipeiyuan-yu-viola-www
 ---
 

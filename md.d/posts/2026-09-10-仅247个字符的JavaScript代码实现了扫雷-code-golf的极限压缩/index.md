@@ -2,21 +2,9 @@
 title: 仅247个字符的JavaScript代码实现了扫雷：code golf的极限压缩
 date: '2026-09-09'
 tags:
-- Go
-- Java
 - JavaScript
-- code
-- code
-- function
-- type
 - character
 - recursion
-- storage
-- IP
-- browser
-- Web
-- HTML
-- data
 slug: minesweeper-in-247-chars
 ---
 

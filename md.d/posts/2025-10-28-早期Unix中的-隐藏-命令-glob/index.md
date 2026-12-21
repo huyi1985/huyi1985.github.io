@@ -3,33 +3,8 @@ title: 早期Unix中的“隐藏”命令——glob
 date: '2025-10-28'
 tags:
 - Unix
-- terminal
-- shell
-- bash
 - command
-- file
-- input
-- output
-- man
-- syscall
-- PDP-7
-- PDP-11
-- cpp
-- Python
-- Go
-- source-code
-- code
-- function
-- parameter
-- processor
-- storage
-- computer
-- machine
-- performance
-- Web
-- development
-- software
-- programmer
+- shell
 slug: hidden-command-in-early-unix-glob
 ---
 

@@ -2,40 +2,9 @@
 title: 还记得十几年前 PHP 那个 0x00+2=4 的 Bug 吗
 date: '2025-02-28'
 tags:
-- Linux
-- file
-- stdin
-- input
-- man
 - PHP
-- Go
-- code
-- code
-- include
-- main
-- integer
-- character
-- string
 - binary
-- pointer
-- algorithm
-- loop
-- computer
-- PC
-- HTTP
-- HTTPS
-- Web
-- HTML
-- cat
-- sed
-- nc
-- database
-- Redis
-- data
-- AI
-- build
-- development
-- engineer
+- string
 slug: php-bug-0x00-2-4
 ---
 

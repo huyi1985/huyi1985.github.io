@@ -2,23 +2,9 @@
 title: 20241116 SQLite之父当年也不知道什么是覆盖索引
 date: '2024-10-30'
 tags:
-- man
-- PHP
-- Go
-- main
-- storage
-- internet
-- HTTP
-- HTTPS
-- IP
-- nc
-- vi
 - database
 - SQL
-- MySQL
-- data
 - index
-- AI
 slug: sqlite-father-unknown-covering-index
 ---
 

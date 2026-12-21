@@ -2,28 +2,9 @@
 title: 术语趣闻 ephemeral 从临时端口到红颜薄命
 date: '2025-02-12'
 tags:
-- Linux
-- operating-system
-- command
-- file
-- output
-- Go
-- main
-- syntax
-- loop
-- storage
-- computer
-- server
 - network
 - TCP
-- UDP
 - IP
-- sed
-- nc
-- data
-- AI
-- Windows
-- apple
 slug: shuyuquwen-ephemeral-cong-ling-shi-duan-kou-dao-hongyan-bodi
 ---
 

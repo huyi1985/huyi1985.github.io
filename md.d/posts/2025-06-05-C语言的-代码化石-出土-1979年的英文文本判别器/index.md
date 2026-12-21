@@ -2,33 +2,9 @@
 title: C语言的”代码化石“出土：1979年的英文文本判别器
 date: '2025-06-05'
 tags:
-- Unix
-- operating-system
-- shell
-- command
-- file
-- output
-- V7
 - c-language
 - source-code
-- code
-- function
-- parameter
-- return
-- syntax
-- type
-- character
-- string
-- ASCII
-- pointer
-- algorithm
-- loop
-- HTTP
-- HTTPS
-- Web
-- nc
-- LLM
-- model
+- Unix
 slug: c-language-code-fossil-1979-text-classifier
 ---
 

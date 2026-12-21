@@ -3,15 +3,8 @@ title: 藏在Unix源代码里的两张汇率表
 date: '2026-09-02'
 tags:
 - Unix
-- Linux
-- command
-- file
-- output
 - V7
 - source-code
-- code
-- nc
-- data
 slug: hidden-exchange-rate-tables-in-unix-source-code
 ---
 

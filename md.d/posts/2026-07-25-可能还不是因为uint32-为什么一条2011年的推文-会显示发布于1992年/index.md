@@ -3,7 +3,6 @@ title: 可能还不是因为uint32：为什么一条2011年的推文，会显示
 date: '2026-07-25'
 tags:
 - integer
-- storage
 - Web
 - URL
 slug: why-a-2011-tweet-shows-published-in-1992

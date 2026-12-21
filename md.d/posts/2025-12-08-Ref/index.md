@@ -2,26 +2,9 @@
 title: Ref
 date: '2025-12-08'
 tags:
-- Unix
-- command
-- file
-- AT&T
-- code
-- type
 - character
-- string
 - ASCII
-- computer
-- ARM
-- HTTP
-- HTTPS
-- IP
-- Web
-- GitHub
-- open-source
-- community
-- grep
-- Git
+- type
 draft: true
 slug: ref
 ---

@@ -2,19 +2,9 @@
 title: '`cat -`命令不能立即复写你输入的每个字符吗？'
 date: '2026-01-05'
 tags:
-- Linux
-- kernel
-- process
-- terminal
-- bash
-- command
-- stdin
-- input
-- output
-- parameter
-- character
 - cat
-- data
+- stdin
+- terminal
 slug: cat-command-cannot-immediately-overwrite-each-character-you-
 ---
 

@@ -3,19 +3,8 @@ title: PHP有了新搭档：缝合怪FrankenPHP！
 date: '2025-06-24'
 tags:
 - PHP
-- Go
-- code
-- interpreter
-- memory
 - server
 - performance
-- optimization
-- HTTP
-- Web
-- API
-- vi
-- data
-- development
 slug: php-new-partner-frankenphp
 ---
 

@@ -2,19 +2,9 @@
 title: Ref
 date: '2026-03-23'
 tags:
-- path
-- input
-- signal
-- algorithm
-- loop
-- computer
-- optimization
-- HTTP
-- HTTPS
-- IP
 - AI
+- algorithm
 - model
-- build
 draft: true
 slug: ref
 ---

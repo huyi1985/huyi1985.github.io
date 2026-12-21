@@ -2,30 +2,9 @@
 title: 英文
 date: '2025-08-25'
 tags:
-- terminal
-- man
-- signal
-- DEC
-- Go
-- code
-- return
-- include
-- main
 - ASCII
-- ARM
-- IP
-- API
-- cat
-- tac
-- tail
-- head
-- sed
-- find
-- nc
-- bat
-- vi
-- AI
-- Mac
+- code
+- terminal
 slug: yingwen
 ---
 

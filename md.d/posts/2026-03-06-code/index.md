@@ -2,9 +2,8 @@
 title: code
 date: '2026-03-06'
 tags:
-- man
 - main
-- sed
+- man
 - AI
 slug: code-rust-float-sum
 ---

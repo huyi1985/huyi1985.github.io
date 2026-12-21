@@ -2,27 +2,9 @@
 title: 女朋友的一句担心，让他在凌晨重写了51万行代码，走到了法律边缘
 date: '2026-04-03'
 tags:
-- file
-- signal
-- programming-language
-- Python
-- Go
-- Java
 - source-code
-- code
-- code
-- IP
-- Web
-- API
 - GitHub
-- community
 - AI
-- model
-- Git
-- build
-- development
-- software
-- engineer
 slug: girlfriend-worry-led-to-rewriting-510000-lines-of-code-at-mi
 ---
 

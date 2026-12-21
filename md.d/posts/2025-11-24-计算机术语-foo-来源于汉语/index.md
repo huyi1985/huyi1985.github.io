@@ -2,14 +2,9 @@
 title: 计算机术语“foo”来源于汉语？
 date: '2025-11-24'
 tags:
-- man
 - programming-language
-- code
 - function
-- algorithm
-- computer
-- Web
-- data
+- code
 slug: foo-yuan-yu-han-yu
 ---
 

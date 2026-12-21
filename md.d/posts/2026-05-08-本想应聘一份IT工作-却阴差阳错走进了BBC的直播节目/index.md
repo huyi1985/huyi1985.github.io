@@ -2,14 +2,9 @@
 title: 本想应聘一份IT工作，却阴差阳错走进了BBC的直播节目
 date: '2026-05-08'
 tags:
-- man
-- Go
 - internet
 - Web
-- nc
-- data
 - Apple
-- apple
 slug: from-it-job-to-bbc-live-show
 ---
 

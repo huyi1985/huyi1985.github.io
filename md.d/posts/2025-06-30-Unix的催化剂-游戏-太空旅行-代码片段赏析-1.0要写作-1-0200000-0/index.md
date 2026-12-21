@@ -2,22 +2,9 @@
 title: Unix的催化剂·游戏《太空旅行》代码片段赏析：1.0要写作“1;0200000;0”
 date: '2025-06-30'
 tags:
-- Unix
-- Ken Thompson
 - PDP-7
-- V7
 - assembly
-- code
-- binary
-- byte
-- memory
-- storage
-- computer
-- machine
-- Web
-- data
-- development
-- programmer
+- Unix
 slug: unix-catalyst-game-space-travel-code-snippet-appreciation-1-
 ---
 

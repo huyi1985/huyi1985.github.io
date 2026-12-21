@@ -2,12 +2,8 @@
 title: a silly metric number of lines of code written by AI
 date: '2025-08-23'
 tags:
-- man
-- code
-- code
-- ARM
-- nc
 - AI
+- code
 - development
 slug: silly-metric-lines-of-code-ai
 ---

@@ -5,7 +5,6 @@ tags:
 - programming-language
 - type
 - computer
-- cat
 draft: true
 slug: ref
 ---

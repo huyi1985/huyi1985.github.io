@@ -3,28 +3,8 @@ title: cd命令最初不叫cd，竟有两个曾用名
 date: '2026-05-28'
 tags:
 - Unix
-- Linux
-- BSD
-- operating-system
-- kernel
 - shell
 - command
-- syscall
-- Ken Thompson
-- Dennis Ritchie
-- Multics
-- PDP-7
-- PDP-11
-- DEC
-- V7
-- character
-- computer
-- machine
-- Web
-- nc
-- development
-- software
-- engineer
 slug: cd-command-originally-had-two-other-names
 ---
 

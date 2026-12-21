@@ -3,19 +3,8 @@ title: PHP又出Bug了？md5('240610708')竟然等于 md5('QNKCDZO')！
 date: '2025-03-30'
 tags:
 - PHP
-- source-code
-- code
-- function
 - type
-- character
 - string
-- performance
-- optimization
-- tac
-- nc
-- database
-- data
-- development
 slug: php-bug-md5-equality
 ---
 

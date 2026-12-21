@@ -2,23 +2,9 @@
 title: 操作系统有个代号不稀奇，但轮番换了多个就离谱了
 date: '2025-05-15'
 tags:
-- Unix
 - operating-system
-- DEC
-- Go
-- code
-- memory
-- device
-- internet
-- Web
-- vi
-- AI
-- Windows
-- microsoft
 - Windows XP
-- apple
-- development
-- programmer
+- Windows
 slug: operatingsystemcodenames
 ---
 

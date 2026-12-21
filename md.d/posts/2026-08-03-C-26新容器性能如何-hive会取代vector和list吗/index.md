@@ -3,15 +3,8 @@ title: C++ 26新容器性能如何？hive会取代vector和list吗？
 date: '2026-08-03'
 tags:
 - cpp
-- compiler
-- pointer
-- memory
-- CPU
-- storage
 - performance
-- optimization
-- data
-- compilation
+- memory
 draft: true
 slug: c-26-new-containers-performance-hive-replace-vector-list
 ---

@@ -4,15 +4,7 @@ date: '2025-11-27'
 tags:
 - Unix
 - man
-- Go
-- HTTP
-- HTTPS
 - IP
-- sed
-- nc
-- vi
-- AI
-- Mac
 slug: computer-culture
 ---
 

@@ -4,14 +4,7 @@ date: '2026-10-13'
 tags:
 - Bell Labs
 - Ken Thompson
-- BASIC
 - Go
-- HTTP
-- HTTPS
-- IP
-- find
-- vi
-- AI
 draft: true
 slug: ken-thompson-baby-alligator-office
 ---

@@ -3,26 +3,8 @@ title: GNU Readline 库在 Unix/BSD 源码树中的起源追踪
 date: '2026-03-05'
 tags:
 - Unix
-- Linux
 - BSD
-- operating-system
-- kernel
-- terminal
 - bash
-- file
-- path
-- man
-- Go
-- code
-- API
-- cat
-- nc
-- vi
-- emacs
-- AI
-- LLM
-- Mac
-- development
 draft: true
 slug: gnu-readline-library-origin-tracking-in-unix-bsd-source-tree
 ---

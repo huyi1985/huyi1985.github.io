@@ -3,38 +3,8 @@ title: 你可能不知道的cd命令的两个小秘密
 date: '2026-05-28'
 tags:
 - Unix
-- Linux
-- BSD
-- kernel
-- process
-- shell
 - command
-- file
 - path
-- input
-- man
-- syscall
-- Ken Thompson
-- Dennis Ritchie
-- PDP-7
-- V7
-- programming-language
-- source-code
-- code
-- interpreter
-- function
-- parameter
-- syntax
-- character
-- string
-- memory
-- machine
-- HTTP
-- HTTPS
-- GitHub
-- nc
-- AI
-- Git
 slug: two-little-secrets-of-cd-command
 ---
 

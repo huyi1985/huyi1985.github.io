@@ -2,14 +2,9 @@
 title: 回字有四样写法，Unicode 说：确有其事
 date: '2026-09-18'
 tags:
-- file
-- man
 - Python
-- code
-- code
 - character
 - database
-- data
 draft: true
 slug: hui-zi-you-si-yang-xie-fa-unicode-shuo-que-you-qi-shi
 ---

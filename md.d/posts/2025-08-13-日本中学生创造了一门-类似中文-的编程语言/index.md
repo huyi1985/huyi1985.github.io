@@ -2,30 +2,9 @@
 title: 日本中学生创造了一门“类似中文”的编程语言
 date: '2025-08-13'
 tags:
-- command
-- file
-- input
-- output
 - programming-language
-- cpp
-- Python
-- PHP
-- Go
-- Java
-- source-code
-- code
-- function
-- parameter
-- return
-- integer
-- storage
-- HTTP
-- HTTPS
-- GitHub
-- SQL
-- MySQL
-- Git
 - compilation
+- source-code
 slug: japan-middle-school-students-create-programming-language-sim
 ---
 

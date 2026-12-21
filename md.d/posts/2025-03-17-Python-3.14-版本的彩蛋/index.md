@@ -2,15 +2,9 @@
 title: Python 3.14 版本的彩蛋
 date: '2025-03-17'
 tags:
-- bash
-- file
 - Python
-- code
-- computer
-- IP
 - community
-- vi
-- software
+- code
 slug: python-3-14-easter-egg
 ---
 

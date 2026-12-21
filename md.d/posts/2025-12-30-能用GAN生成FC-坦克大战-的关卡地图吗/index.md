@@ -2,20 +2,9 @@
 title: 能用GAN生成FC《坦克大战》的关卡地图吗？
 date: '2025-12-30'
 tags:
-- input
-- output
-- code
-- integer
-- machine
-- network
-- Web
-- data
-- AI
 - machine-learning
-- deep-learning
 - neural-network
 - model
-- debug
 slug: gan-generate-fc-tank-battle-level-map
 ---
 

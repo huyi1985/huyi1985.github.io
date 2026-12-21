@@ -2,22 +2,9 @@
 title: 达特茅斯学院曾“打着添置家具的幌子”，偷偷购买了台计算机
 date: '2025-09-11'
 tags:
-- input
-- output
-- DTSS
-- Dartmouth Time-Sharing System
-- time-sharing
 - Dartmouth
-- dartmouth
-- dartmouth-college
-- John Kemeny
-- Thomas Kurtz
-- BASIC
-- binary
-- computer
-- performance
-- Web
-- data
+- DTSS
+- time-sharing
 slug: dartmouth-college-secretly-purchased-computer-under-furnitur
 ---
 

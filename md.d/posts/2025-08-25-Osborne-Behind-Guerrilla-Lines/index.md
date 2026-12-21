@@ -2,34 +2,9 @@
 title: Osborne —— Behind Guerrilla Lines
 date: '2025-08-25'
 tags:
-- terminal
-- terminal
-- man
-- DEC
-- Go
-- main
-- processor
 - computer
-- device
-- machine
-- ARM
-- HTTP
-- HTTPS
-- IP
-- cat
-- tac
-- tail
-- head
-- sed
-- find
-- nc
-- bat
-- vi
-- data
-- AI
-- Mac
-- development
-- software
+- terminal
+- processor
 slug: osborne-behind-guerrilla-lines
 ---
 

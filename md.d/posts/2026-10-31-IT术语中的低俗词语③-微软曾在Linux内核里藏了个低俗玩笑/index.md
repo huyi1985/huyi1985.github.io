@@ -4,22 +4,7 @@ date: '2026-10-31'
 tags:
 - Linux
 - kernel
-- kernel
-- DEC
-- Go
-- source-code
-- code
-- character
-- string
-- HTTP
-- HTTPS
-- Web
-- GitHub
-- community
 - microsoft
-- Git
-- development
-- engineer
 slug: msft-linux-joke
 ---
 

@@ -2,16 +2,9 @@
 title: Windows NT的NT不是“New Technology”的缩写吗？
 date: '2026-07-29'
 tags:
-- code
-- processor
-- performance
-- x86
 - Windows
 - microsoft
-- debug
-- build
-- development
-- engineer
+- processor
 slug: windows-nt-nt-not-new-technology-abbreviation
 ---
 

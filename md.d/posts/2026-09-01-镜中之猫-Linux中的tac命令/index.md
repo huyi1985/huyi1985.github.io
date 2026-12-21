@@ -2,29 +2,9 @@
 title: 镜中之猫：Linux中的tac命令
 date: '2026-08-31'
 tags:
-- Linux
-- terminal
-- command
-- file
-- output
-- code
-- network
-- Web
-- cat
 - tac
-- tail
-- head
-- grep
-- netcat
-- nc
-- kafkacat
-- kcat
-- zcat
-- lolcat
-- bat
-- batcat
-- Kafka
-- AI
+- cat
+- command
 slug: mirror-cat-tac-command-linux
 ---
 

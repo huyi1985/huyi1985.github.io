@@ -2,18 +2,9 @@
 title: JSON 竟是被那种交友网站带火的
 date: '2025-07-18'
 tags:
-- file
-- output
-- code
-- storage
-- server
 - Internet
-- network
-- browser
 - website
 - data
-- AI
-- programmer
 slug: json-jiao-you-wang-zhan
 ---
 

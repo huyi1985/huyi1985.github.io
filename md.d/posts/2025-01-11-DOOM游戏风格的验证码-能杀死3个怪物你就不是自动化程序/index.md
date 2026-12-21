@@ -2,28 +2,9 @@
 title: DOOM游戏风格的验证码——能杀死3个怪物你就不是自动化程序
 date: '2025-01-11'
 tags:
-- input
-- man
-- V7
-- code
-- type
-- character
-- computer
-- PC
-- machine
-- internet
-- network
-- HTTP
-- HTTPS
-- Web
-- website
-- page
-- GitHub
-- vi
 - AI
-- Git
-- build
-- development
+- machine
+- Web
 slug: doom-game-style-captcha
 ---
 

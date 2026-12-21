@@ -2,37 +2,9 @@
 title: 何意味？有人用汇编语言写了个HTTP服务器
 date: '2026-05-20'
 tags:
-- instruction
-- file
-- output
-- Python
-- Go
-- Java
 - assembly
-- code
-- integer
-- character
-- string
-- memory
-- heap
-- server
-- device
-- machine
-- instruction-set
-- ARM
-- network
 - HTTP
-- HTTPS
-- Web
-- URL
-- GitHub
-- head
-- awk
-- curl
-- data
-- AI
-- Apple
-- Git
+- server
 slug: what-does-it-mean-someone-wrote-an-http-server-in-assembly-l
 ---
 

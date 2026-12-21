@@ -5,7 +5,6 @@ tags:
 - Python
 - internet
 - community
-- nc
 draft: true
 slug: cao-gang
 ---

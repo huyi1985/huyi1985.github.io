@@ -2,26 +2,9 @@
 title: 客户端一定要连服务器吗？能够自己连接自己吗？
 date: '2025-02-13'
 tags:
-- BSD
-- bash
-- command
-- parameter
-- computer
-- server
 - network
-- HTTP
+- server
 - TCP
-- IP
-- browser
-- Web
-- cat
-- sed
-- netcat
-- nc
-- AI
-- apple
-- Mac
-- macOS
 slug: client-must-connect-server-can-connect-itself
 ---
 

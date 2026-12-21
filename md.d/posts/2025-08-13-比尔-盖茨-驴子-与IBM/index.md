@@ -2,43 +2,9 @@
 title: 比尔·盖茨、驴子🫏与IBM
 date: '2025-08-13'
 tags:
-- operating-system
-- command
-- instruction
-- file
-- input
-- output
-- dartmouth
-- dartmouth-college
-- John G. Kemeny
-- Thomas E. Kurtz
 - BASIC
-- Beginner's All-purpose Symbolic Instruction Code
-- programming-language
-- Go
-- source-code
-- code
-- code
-- interpreter
-- character
-- CPU
-- processor
-- computer
-- PC
-- device
-- machine
-- x86
-- HTTP
-- HTTPS
-- Web
-- cat
-- AI
 - microsoft
-- Apple
-- apple
-- development
-- software
-- engineer
+- PC
 slug: bill-gates-donkey-ibm
 ---
 

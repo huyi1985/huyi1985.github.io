@@ -2,15 +2,9 @@
 title: for小红书 客户端能自己连接自己吗
 date: '2025-02-14'
 tags:
-- command
-- parameter
-- server
 - network
-- HTTP
+- server
 - TCP
-- IP
-- Web
-- nc
 slug: for-xiaohongshu-ketuwendangzijiziji
 ---
 

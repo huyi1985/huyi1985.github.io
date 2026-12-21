@@ -2,23 +2,9 @@
 title: Brian Fox 与 GNU 用户交互工具
 date: '2026-03-05'
 tags:
-- Unix
-- BSD
-- terminal
-- shell
 - bash
-- command
-- command-line
-- input
-- man
-- Web
-- page
-- nc
-- vi
-- emacs
-- index
-- LLM
-- Mac
+- shell
+- terminal
 draft: true
 slug: brian-fox-gnu-user-interaction-tool
 ---

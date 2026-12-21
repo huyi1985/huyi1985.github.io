@@ -4,17 +4,7 @@ date: '2025-06-11'
 tags:
 - Unix
 - command
-- file
 - man
-- syscall
-- system call
-- Go
-- Java
-- code
-- cat
-- sed
-- nc
-- AI
 slug: so-retro-ti-wen
 ---
 

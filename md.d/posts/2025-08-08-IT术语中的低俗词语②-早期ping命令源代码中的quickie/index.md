@@ -2,23 +2,9 @@
 title: IT术语中的低俗词语②：早期ping命令源代码中的quickie
 date: '2025-08-08'
 tags:
-- Unix
-- Linux
-- BSD
-- operating-system
-- kernel
 - command
-- man
 - source-code
-- code
 - network
-- Web
-- vi
-- data
-- Windows
-- Mac
-- macOS
-- compilation
 slug: it-terms-slang-quickie-in-ping-source-code
 ---
 

@@ -3,23 +3,8 @@ title: ”新建文件”只是早期Unix上touch命令的副作用？程序别�
 date: '2025-06-17'
 tags:
 - Unix
-- operating-system
 - command
 - file
-- syscall
-- bell-labs
-- Ken Thompson
-- V7
-- programming-language
-- Go
-- source-code
-- code
-- function
-- return
-- character
-- byte
-- Web
-- programmer
 slug: new-file-just-a-side-effect-of-touch-command-on-early-unix
 ---
 

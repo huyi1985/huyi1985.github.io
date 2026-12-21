@@ -2,12 +2,9 @@
 title: Ref
 date: '2026-03-26'
 tags:
-- code
-- HTTP
-- HTTPS
 - GitHub
-- vi
 - Git
+- code
 draft: true
 slug: ref
 ---

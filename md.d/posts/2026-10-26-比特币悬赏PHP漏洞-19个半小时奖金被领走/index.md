@@ -2,13 +2,8 @@
 title: 比特币悬赏PHP漏洞：19个半小时奖金被领走
 date: '2026-10-26'
 tags:
-- shell
 - PHP
-- code
-- memory
-- HTTP
-- HTTPS
-- Web
+- shell
 - website
 draft: true
 slug: bitcoin-bounty-php-vulnerability-19-and-a-half-hours-prize-c

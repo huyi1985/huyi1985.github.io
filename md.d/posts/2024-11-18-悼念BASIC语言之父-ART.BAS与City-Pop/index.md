@@ -2,24 +2,9 @@
 title: 悼念BASIC语言之父：ART.BAS与City Pop
 date: '2024-11-18'
 tags:
-- input
+- BASIC
 - John Kemeny
 - Thomas Kurtz
-- Thomas E. Kurtz
-- BASIC
-- c-language
-- Go
-- code
-- code
-- computer
-- PC
-- performance
-- x86
-- HTTP
-- HTTPS
-- community
-- microsoft
-- programmer
 slug: remembering-father-of-basic-art-bas-and-city-pop
 ---
 

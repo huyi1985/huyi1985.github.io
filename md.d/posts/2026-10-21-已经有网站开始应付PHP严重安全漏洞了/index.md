@@ -2,14 +2,9 @@
 title: 已经有网站开始应付PHP严重安全漏洞了？
 date: '2026-10-21'
 tags:
-- shell
 - PHP
-- code
-- internet
-- network
+- shell
 - website
-- community
-- AI
 slug: php-security-vulnerability-response
 ---
 

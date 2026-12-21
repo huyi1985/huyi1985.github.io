@@ -2,38 +2,9 @@
 title: 用汇编语言编写计算两整数之和的程序（中）
 date: '2025-03-03'
 tags:
-- command
-- instruction
-- input
-- output
 - assembly
-- Assembly
-- code
-- code
-- main
-- type
-- integer
-- binary
-- byte
-- memory
-- CPU
-- storage
-- computer
-- PC
-- machine
 - x86
-- HTTP
-- HTTPS
-- IP
-- Web
-- HTML
-- nc
-- data
-- AI
-- debug
-- debug
-- development
-- software
+- integer
 slug: calculate-sum-of-two-integers-using-assembly
 ---
 

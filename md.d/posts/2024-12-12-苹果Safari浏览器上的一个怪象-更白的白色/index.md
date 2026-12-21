@@ -2,20 +2,9 @@
 title: 苹果Safari浏览器上的一个怪象——更白的白色
 date: '2024-12-12'
 tags:
-- source-code
-- code
-- processor
-- device
-- HTTP
-- HTTPS
 - browser
-- page
-- GitHub
-- vi
 - apple
-- Mac
 - macOS
-- Git
 slug: strange-phenomenon-on-apple-safari-whiter-white
 ---
 

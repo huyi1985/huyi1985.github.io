@@ -2,27 +2,9 @@
 title: curl的作者宣布“躺平”一个月：一场AI引发的开源危机
 date: '2026-06-18'
 tags:
-- Linux
-- kernel
-- command
-- Python
-- code
-- server
-- device
-- internet
-- network
-- HTTP
-- HTTPS
-- Web
-- API
-- URL
-- open-source
 - curl
-- data
+- open-source
 - AI
-- model
-- development
-- programmer
 slug: curl-author-announces-lay-flat-for-a-month-an-ai-induced-ope
 ---
 

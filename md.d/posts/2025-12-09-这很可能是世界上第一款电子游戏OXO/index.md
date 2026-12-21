@@ -2,14 +2,9 @@
 title: 这很可能是世界上第一款电子游戏OXO
 date: '2025-12-09'
 tags:
+- computer
 - input
 - memory
-- storage
-- computer
-- device
-- machine
-- data
-- development
 slug: the-first-video-game-oxo
 ---
 

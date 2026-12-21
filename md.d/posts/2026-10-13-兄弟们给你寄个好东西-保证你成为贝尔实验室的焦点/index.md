@@ -2,11 +2,9 @@
 title: 兄弟们给你寄个好东西，保证你成为贝尔实验室的焦点
 date: '2026-10-13'
 tags:
-- Unix
-- bell-labs
 - Ken Thompson
-- heap
-- IP
+- bell-labs
+- Unix
 slug: brothers-send-you-something-good-become-bell-labs-focus
 ---
 

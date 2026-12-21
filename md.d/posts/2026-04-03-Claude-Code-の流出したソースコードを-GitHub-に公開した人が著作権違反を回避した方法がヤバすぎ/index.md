@@ -2,35 +2,9 @@
 title: Claude Code の流出したソースコードを GitHub に公開した人が著作権違反を回避した方法がヤバすぎ
 date: '2026-04-03'
 tags:
-- shell
-- pipe
-- man
-- BASIC
-- Python
-- Go
 - source-code
-- code
-- code
-- include
-- main
-- HTTP
-- HTTPS
-- IP
-- Web
-- HTML
-- API
 - GitHub
 - open-source
-- community
-- cat
-- sed
-- find
-- nc
-- vi
-- AI
-- LLM
-- Mac
-- Git
 slug: claude-code-source-code-leak-github-copyright-violation-meth
 ---
 

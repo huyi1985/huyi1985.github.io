@@ -4,18 +4,7 @@ date: '2025-12-25'
 tags:
 - Unix
 - terminal
-- bash
-- command
-- input
 - bell-labs
-- source-code
-- code
-- parameter
-- character
-- Web
-- SQL
-- MySQL
-- programmer
 slug: unix-v6-user-password-change-print-paper-destruction
 ---
 

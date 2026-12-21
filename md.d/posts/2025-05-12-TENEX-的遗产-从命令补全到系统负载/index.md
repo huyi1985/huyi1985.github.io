@@ -2,33 +2,9 @@
 title: TENEX 的遗产：从命令补全到系统负载
 date: '2025-05-12'
 tags:
-- Unix
-- Linux
-- BSD
 - operating-system
-- process
 - terminal
-- shell
-- bash
-- command
 - command-line
-- file
-- man
-- memory
-- stack
-- algorithm
-- CPU
-- computer
-- device
-- page
-- vi
-- AI
-- model
-- Windows
-- Mac
-- macOS
-- debug
-- development
 slug: tenex-legacy-from-command-completion-to-system-load
 ---
 

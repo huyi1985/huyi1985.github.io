@@ -4,15 +4,7 @@ date: '2025-12-25'
 tags:
 - command
 - command-line
-- file
-- input
 - man
-- code
-- parameter
-- character
-- string
-- IP
-- model
 draft: true
 slug: mingwenmima-shifouhui-xianshi-zai-zhi-shang
 ---

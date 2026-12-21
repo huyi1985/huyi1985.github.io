@@ -2,13 +2,9 @@
 title: “回字有四样写法”，我写了一段Python代码
 date: '2026-09-18'
 tags:
-- file
-- man
 - Python
 - code
-- code
 - database
-- data
 slug: huizi-you-siyang-xiefa-python-daima
 ---
 

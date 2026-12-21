@@ -4,14 +4,7 @@ date: '2026-04-13'
 tags:
 - Linux
 - kernel
-- man
-- code
-- main
-- HTTP
-- HTTPS
-- bat
 - AI
-- Mac
 draft: true
 slug: ref
 ---

@@ -2,13 +2,9 @@
 title: 反直觉：-1和1之间所有小数之和是几
 date: '2026-03-06'
 tags:
-- code
 - type
 - binary
 - algorithm
-- loop
-- CPU
-- AI
 slug: sum-of-decimals-between-negative-one-and-one
 ---
 

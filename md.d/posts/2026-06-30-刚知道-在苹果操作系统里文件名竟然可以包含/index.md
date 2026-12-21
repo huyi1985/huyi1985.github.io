@@ -2,27 +2,9 @@
 title: 刚知道，在苹果操作系统里文件名竟然可以包含/
 date: '2026-06-30'
 tags:
-- Unix
-- Linux
-- BSD
-- operating-system
-- terminal
-- bash
-- file
-- filesystem
-- path
-- bell-labs
-- character
-- machine
-- Web
-- find
-- nc
-- vi
-- Windows
-- apple
-- Mac
 - macOS
-- engineer
+- apple
+- filesystem
 slug: gang-zhi-dao-zai-ping-guo-cao-zuo-xi-tong-li-wen-jian-ming-q
 ---
 

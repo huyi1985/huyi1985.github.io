@@ -2,20 +2,9 @@
 title: PHP 3是这样诞生的：2.0耽误作业得高分了
 date: '2026-08-22'
 tags:
-- man
 - PHP
-- code
-- computer
-- HTTP
-- HTTPS
 - Web
 - website
-- tac
-- vi
-- AI
-- compilation
-- development
-- software
 draft: true
 slug: php-3-shi-zheng-sheng-de-2-0-dan-wu-zuo-ye-de-gao-fen-le
 ---

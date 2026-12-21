@@ -2,12 +2,9 @@
 title: 一行DOS命令“模拟”Linux的touch命令
 date: '2026-10-01'
 tags:
-- Linux
-- command
-- file
-- parameter
 - bat
 - Windows
+- command
 slug: yi-hang-dos-ming-ling-simulate-linux-touch-ming-ling
 ---
 

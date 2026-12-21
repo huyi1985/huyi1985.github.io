@@ -2,26 +2,9 @@
 title: 在编程语言中，0.9循环是不是也等于1？
 date: '2026-03-13'
 tags:
-- Unix
-- Linux
-- bash
-- output
 - programming-language
-- Python
-- PHP
-- Java
-- JavaScript
-- code
 - type
-- memory
-- heap
-- loop
-- storage
-- computer
-- IP
-- Web
-- cat
-- Mac
+- Python
 slug: is-0-9-repeating-equal-to-1
 ---
 

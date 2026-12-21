@@ -2,23 +2,9 @@
 title: 人工智能七十年：从达特茅斯会议到大语言模型
 date: '2026-06-24'
 tags:
-- output
-- dartmouth
-- dartmouth-college
-- code
-- computer
-- machine
-- Web
-- community
-- data
 - AI
-- artificial-intelligence
-- machine-learning
-- deep-learning
+- dartmouth
 - large-model
-- model
-- development
-- engineer
 slug: artificial-intelligence-seventy-years-dartmouth-conference-t
 ---
 

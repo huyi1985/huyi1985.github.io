@@ -2,7 +2,6 @@
 title: 《疯狂动物城2》还藏着码农才懂的For Dummies的梗
 date: '2026-01-02'
 tags:
-- heap
 - computer
 - IP
 - Web

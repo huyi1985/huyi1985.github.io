@@ -5,7 +5,6 @@ tags:
 - Python
 - code
 - parameter
-- Web
 slug: huiyi-laolao-jia-sipingmi-matan-mengtekaluofa-yu-bosongfenbu
 ---
 

@@ -4,17 +4,7 @@ date: '2026-04-13'
 tags:
 - Linux
 - kernel
-- code
-- compiler
-- Web
-- open-source
-- community
-- vi
 - AI
-- model
-- compilation
-- development
-- engineer
 slug: linux-ai-code-guidelines
 ---
 

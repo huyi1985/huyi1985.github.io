@@ -2,23 +2,9 @@
 title: 在1982年相距上千公里的两台计算机之间是如何传输文件的
 date: '2025-07-21'
 tags:
-- command
 - file
-- input
-- signal
-- code
-- computer
-- internet
 - network
-- HTTP
-- HTTPS
-- IP
-- Web
-- vi
-- data
-- AI
-- development
-- software
+- internet
 slug: file-transfer-between-computers-in-1982
 ---
 

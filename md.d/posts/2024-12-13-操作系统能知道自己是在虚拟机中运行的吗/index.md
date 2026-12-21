@@ -2,31 +2,9 @@
 title: 操作系统能知道自己是在虚拟机中运行的吗？
 date: '2024-12-13'
 tags:
-- Linux
 - operating-system
-- bash
-- command
-- instruction
-- file
-- filesystem
-- path
-- output
-- man
-- signal
-- signal
-- DEC
-- Go
 - CPU
-- computer
 - x86
-- nc
-- vi
-- data
-- AI
-- apple
-- Mac
-- macOS
-- software
 slug: can-operating-systems-detect-virtual-machines
 ---
 

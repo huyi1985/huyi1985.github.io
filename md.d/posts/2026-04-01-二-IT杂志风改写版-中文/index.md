@@ -2,25 +2,9 @@
 title: 🧾 二、IT杂志风改写版（中文）
 date: '2026-04-01'
 tags:
-- output
-- man
-- computer
-- device
-- machine
-- optimization
-- internet
-- IP
-- Web
 - AI
 - artificial-intelligence
 - model
-- microsoft
-- Apple
-- apple
-- Mac
-- Macintosh
-- development
-- engineer
 slug: it-magazine-revision
 ---
 

@@ -4,9 +4,6 @@ date: '2026-08-17'
 tags:
 - Linux
 - command
-- Go
-- internet
-- network
 - programmer
 draft: true
 slug: sudo-yixiangyaode-logoweihansandwich

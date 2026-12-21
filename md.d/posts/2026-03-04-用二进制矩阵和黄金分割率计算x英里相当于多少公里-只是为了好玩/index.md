@@ -5,7 +5,6 @@ tags:
 - code
 - integer
 - binary
-- Web
 slug: binary-matrix-golden-ratio-miles-to-kilometers
 ---
 

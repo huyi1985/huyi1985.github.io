@@ -2,25 +2,9 @@
 title: at符号
 date: '2025-05-20'
 tags:
-- man
-- DEC
-- Python
-- Go
-- code
-- include
 - ASCII
 - internet
-- HTTP
-- HTTPS
-- IP
-- API
-- cat
-- sed
-- nc
-- vi
-- AI
-- Mac
-- Git
+- code
 slug: at-symbol
 ---
 

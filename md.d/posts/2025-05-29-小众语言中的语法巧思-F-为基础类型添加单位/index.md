@@ -3,13 +3,8 @@ title: 小众语言中的语法巧思：F#为基础类型添加单位
 date: '2025-05-29'
 tags:
 - programming-language
-- code
-- compiler
 - syntax
 - type
-- integer
-- compilation
-- development
 slug: grammar-in-minority-languages-adding-units-to-f-basic-types
 ---
 

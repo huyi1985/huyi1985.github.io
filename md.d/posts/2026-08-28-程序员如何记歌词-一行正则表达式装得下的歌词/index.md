@@ -2,12 +2,9 @@
 title: 程序员如何记歌词：一行正则表达式装得下的歌词
 date: '2026-08-28'
 tags:
-- path
 - syntax
-- loop
-- Web
-- AI
 - programmer
+- loop
 slug: geeks-remember-lyrics-regex
 ---
 

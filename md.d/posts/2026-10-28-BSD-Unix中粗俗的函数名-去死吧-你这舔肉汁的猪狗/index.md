@@ -2,18 +2,9 @@
 title: BSD Unix中粗俗的函数名：去死吧，你这舔肉汁的猪狗！
 date: '2026-10-28'
 tags:
-- Unix
 - BSD
-- terminal
+- Unix
 - function
-- parameter
-- character
-- ASCII
-- computer
-- machine
-- nc
-- development
-- programmer
 slug: bsd-unix-cuspid-functions-go-to-hell-you-sauce-licking-pig-d
 ---
 

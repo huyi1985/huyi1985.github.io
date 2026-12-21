@@ -2,21 +2,9 @@
 title: IT术语中的低俗词语①：promiscuous
 date: '2025-09-16'
 tags:
-- Linux
-- kernel
-- command
-- source-code
-- code
-- stack
-- machine
 - network
-- TCP
-- Web
-- vi
-- data
-- Mac
-- debug
-- development
+- kernel
+- Linux
 slug: it-terms-vulgar-words-promiscuous
 ---
 

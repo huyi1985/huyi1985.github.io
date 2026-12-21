@@ -2,20 +2,9 @@
 title: Python明明执行了print，为什么屏幕上空空如也
 date: '2026-01-23'
 tags:
-- terminal
-- bash
-- command
-- file
-- stdout
-- input
-- output
-- pipe
 - Python
-- PHP
-- code
-- parameter
-- grep
-- programmer
+- stdout
+- terminal
 slug: python-print-empty-output
 ---
 

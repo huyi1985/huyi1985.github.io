@@ -3,29 +3,8 @@ title: 早期Unix开发者一夜间能产出多少成绩和Bug？
 date: '2025-12-22'
 tags:
 - Unix
-- command
-- file
-- input
-- man
-- Ken Thompson
-- Dennis Ritchie
-- Brian Kernighan
-- Doug McIlroy
 - V7
 - source-code
-- code
-- compiler
-- compiler
-- parameter
-- syntax
-- algorithm
-- loop
-- computer
-- machine
-- performance
-- Web
-- compilation
-- development
 slug: early-unix-developers-output-bugs
 ---
 

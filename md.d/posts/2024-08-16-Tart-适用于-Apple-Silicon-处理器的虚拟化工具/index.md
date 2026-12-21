@@ -2,15 +2,9 @@
 title: Tart——适用于 Apple Silicon 处理器的虚拟化工具
 date: '2024-08-16'
 tags:
-- Linux
-- bash
-- command
-- processor
-- vi
 - Apple
-- Mac
+- processor
 - macOS
-- software
 slug: tart-virtualization-tool-for-apple-silicon
 ---
 

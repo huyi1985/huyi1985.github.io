@@ -2,26 +2,9 @@
 title: 比尔·乔伊18天内就做出的“死了么”：TCP Keepalive
 date: '2026-01-15'
 tags:
-- Unix
-- BSD
-- command
-- DEC
-- code
-- function
-- parameter
-- return
-- type
-- pointer
-- PC
-- internet
-- Internet
-- network
 - TCP
-- Web
-- vi
-- data
-- compilation
-- programmer
+- BSD
+- network
 slug: bill-joy-dead-in-18-days-tcp-keepalive
 ---
 

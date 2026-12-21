@@ -2,34 +2,9 @@
 title: Java 起源的故事：失败的机顶盒项目如何催生传奇语言
 date: '2025-08-06'
 tags:
-- Unix
-- instruction
-- file
-- programming-language
-- Go
 - Java
-- JavaScript
-- code
+- programming-language
 - interpreter
-- pointer
-- CPU
-- computer
-- PC
-- server
-- instruction-set
-- IP
-- browser
-- Web
-- HTML
-- page
-- nc
-- AI
-- Windows
-- microsoft
-- Mac
-- debug
-- development
-- software
 slug: java-origin-story-failed-set-top-box-project
 ---
 

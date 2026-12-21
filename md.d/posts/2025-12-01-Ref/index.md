@@ -2,14 +2,9 @@
 title: Ref
 date: '2025-12-01'
 tags:
-- Go
+- AI
 - HTTP
 - HTTPS
-- IP
-- HTML
-- tail
-- nc
-- AI
 draft: true
 slug: ref
 ---

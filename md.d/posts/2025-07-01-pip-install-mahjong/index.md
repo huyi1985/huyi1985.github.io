@@ -2,15 +2,9 @@
 title: pip install mahjong
 date: '2025-07-01'
 tags:
-- output
-- man
 - Python
-- code
-- IP
 - open-source
-- tail
-- sed
-- AI
+- code
 slug: pip-install-mahjong
 ---
 

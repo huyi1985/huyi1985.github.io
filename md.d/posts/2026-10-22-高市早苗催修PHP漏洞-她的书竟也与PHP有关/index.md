@@ -2,9 +2,8 @@
 title: 高市早苗催修PHP漏洞，她的书竟也与PHP有关
 date: '2026-10-22'
 tags:
-- programming-language
 - PHP
-- network
+- programming-language
 - website
 draft: true
 slug: gao-shi-zao-mai-cui-xiu-php-lou-dong

@@ -2,10 +2,9 @@
 title: Ref
 date: '2025-12-30'
 tags:
-- PHP
 - HTTP
 - HTTPS
-- bat
+- PHP
 draft: true
 slug: ref
 ---

@@ -2,19 +2,9 @@
 title: Ref code
 date: '2025-12-10'
 tags:
+- Windows
 - shell
 - file
-- Go
-- type
-- recursion
-- HTTP
-- HTTPS
-- IP
-- HTML
-- tac
-- nc
-- Windows
-- Git
 draft: true
 slug: ref-code
 ---

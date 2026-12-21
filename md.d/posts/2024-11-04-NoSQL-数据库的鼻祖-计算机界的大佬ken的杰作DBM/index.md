@@ -2,39 +2,9 @@
 title: NoSQL 数据库的鼻祖——计算机界的大佬ken的杰作DBM
 date: '2024-11-04'
 tags:
-- Unix
-- operating-system
-- bash
-- command
-- file
-- man
 - Ken Thompson
-- c-language
-- PHP
-- Go
-- code
-- function
-- parameter
-- return
-- main
-- storage
-- computer
-- internet
-- HTTP
-- HTTPS
-- API
-- cat
-- strings
-- nc
+- Unix
 - database
-- SQL
-- MySQL
-- Redis
-- data
-- AI
-- model
-- development
-- programmer
 slug: nosql-database-ancestor-ken-dbms-masterpiece
 ---
 
