@@ -6,6 +6,7 @@ tags:
 - man
 - AI
 slug: code-rust-float-sum
+draft: true
 ---
 
 ```rust

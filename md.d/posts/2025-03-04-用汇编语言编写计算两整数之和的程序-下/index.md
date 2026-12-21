@@ -6,6 +6,7 @@ tags:
 - integer
 - CPU
 slug: calculate-sum-of-two-integers-using-assembly-language-part-2
+draft: true
 ---
 
 # 用汇编语言编写计算两整数之和的程序（下）

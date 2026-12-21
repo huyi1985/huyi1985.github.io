@@ -6,6 +6,7 @@ tags:
 - return
 - vi
 slug: code-kernel-cdevsw
+draft: true
 ---
 
 ```c

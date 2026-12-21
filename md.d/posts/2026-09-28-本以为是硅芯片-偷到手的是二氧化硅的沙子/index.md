@@ -6,6 +6,7 @@ tags:
 - Go
 - development
 slug: ben-yi-wei-shi-gui-xin-pian-tou-dao-shou-de-shi-er-yan-hua-d
+draft: true
 ---
 
 # 本以为是硅芯片，偷到手的是二氧化硅的沙子
