@@ -71,7 +71,10 @@ def build_fm(row, sidecar: bool) -> str:
     """按 DB 行重建 frontmatter 块（含结尾换行）。sidecar=True → 英文侧字段。"""
     title = row["en_title"] if sidecar else row["title"]
     date = row["date"]
-    tags = json.loads(row["tags"] or "[]")
+    if sidecar:
+        tags = json.loads(row["en_tags"] or row["tags"] or "[]") if "en_tags" in row.keys() else json.loads(row["tags"] or "[]")
+    else:
+        tags = json.loads(row["tags"] or "[]")
     slug = (row["en_slug"] or "") if sidecar else (row["slug"] or "")
     lines = [f"title: {yq(title)}"]
     if date:
