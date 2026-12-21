@@ -6,7 +6,7 @@ Episode 26 of the Japanese anime series *Neon Genesis Evangelion* has this to sa
 
 D. Richard Hipp, the American computer scientist and software developer who created SQLite, isn’t buying it. He firmly believes that if you want freedom, you have to do things yourself. If someone says, “Let us solve that problem for you,” be on your guard. What they really mean is, “We’re going to take away some of your freedom.”
 
-![](img1.webp)
+![D. Richard Hipp, the father of SQLite](img1.webp)
 
 Richard is something of a self-sufficient “doomsday prepper.” From his text editor to his parser generator (Lemon), from the famous SQLite database to the little-known Fossil version control system, he does it all himself, keeping his fate in the software world firmly in his own hands.
 
