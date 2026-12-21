@@ -51,12 +51,15 @@ def load_cfg() -> dict:
     }
 
 
-def chat(cfg: dict, system: str, user: str, temperature: float = 0.3, retries: int = 3) -> str:
-    payload = json.dumps({
+def chat(cfg: dict, system: str, user: str, temperature: float | None = None, retries: int = 3) -> str:
+    # gpt-5.5/5.6/6.x 系列只接受默认 temperature（传 0.3 直接 400），故默认不传
+    body = {
         "model": cfg["model"],
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "temperature": temperature,
-    }).encode()
+    }
+    if temperature is not None:
+        body["temperature"] = temperature
+    payload = json.dumps(body).encode()
     req = urllib.request.Request(
         cfg["base_url"] + "/chat/completions", data=payload,
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {cfg['key']}"},
