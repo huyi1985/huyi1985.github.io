@@ -76,9 +76,17 @@ def build_fm(row, sidecar: bool) -> str:
     else:
         tags = json.loads(row["tags"] or "[]")
     slug = (row["en_slug"] or "") if sidecar else (row["slug"] or "")
+    desc = ""
+    if "zh_desc" in row.keys():
+        desc = (row["en_desc"] if sidecar else row["zh_desc"]) or ""
     lines = [f"title: {yq(title)}"]
     if date:
         lines.append(f"date: '{date}'")
+    lm = (row["updated_at"] or "").strip()
+    if lm:
+        lines.append(f"lastmod: '{lm}'")
+    if desc:
+        lines.append(f"description: {yq(desc)}")
     if tags:
         lines.append("tags:")
         lines += [f"- {yq(t)}" for t in tags]
