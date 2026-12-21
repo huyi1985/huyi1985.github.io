@@ -57,7 +57,7 @@ NEW_IMG = re.compile(r'^img\d+\.(?:png|jpe?g|webp|gif|bmp|svg)$', re.I)
 # 本地图源：raw_md.d/ 下与文章同级的 md/图文件（download_images 未本地化的遗留）
 LOCAL_SRC_DIRS = (RAW_DIR,)
 
-FRONT_KEYS = ("title", "date", "tags", "draft", "slug", "url_en")  # 只保留这些；去 source
+FRONT_KEYS = ("title", "date", "tags", "draft", "slug")  # 只保留这些；去 source / url_en(i18n 后模板自动互认)
 # 锁定文章（data/articles.db locked=1）：不重渲染、URL/标签冻结——见 load_locked
 DB_PATH = BASE / "data" / "articles.db"
 
@@ -123,21 +123,44 @@ def load_freeze() -> set[str]:
     return _load_name_list(FREEZE_PATH)
 
 
-def load_locked() -> set[str]:
-    """锁定文章（data/articles.db locked=1）→ bundle 目录名集合。
-    命中即：bundle 完整保留（不重写 index.md、不清理），URL/标签/正文全部冻结。"""
+def _query_bundles(where: str, label: str) -> set[str]:
     if not DB_PATH.is_file():
         return set()
     try:
         import sqlite3
         con = sqlite3.connect(DB_PATH)
         try:
-            return {r[0] for r in con.execute("SELECT bundle FROM articles WHERE locked=1")}
+            return {r[0] for r in con.execute(f"SELECT bundle FROM articles WHERE {where}")}
         finally:
             con.close()
     except Exception as e:
-        log(f"[WARN] 读取 {DB_PATH} 失败：{e}（本轮无锁定保护）")
+        log(f"[WARN] 读取 {DB_PATH} 失败：{e}（本轮无{label}保护）")
         return set()
+
+
+def load_locked() -> set[str]:
+    """锁定文章（data/articles.db locked=1）→ bundle 目录名集合。
+    命中即：bundle 完整保留（不重写 index.md、不清理），URL/标签/正文全部冻结。"""
+    return _query_bundles("locked=1", "锁定")
+
+
+def load_offline() -> set[str]:
+    """下线文章（data/articles.db offline=1）→ bundle 目录名集合。
+    命中即：跳过渲染，且给 bundle 注入 draft:true（页面 404、不进任何列表）。"""
+    return _query_bundles("offline=1", "下线")
+
+
+def inject_draft(bundle_dir: Path) -> None:
+    """给 bundle 的 index.md frontmatter 注入 draft: true（幂等）。"""
+    idx = bundle_dir / "index.md"
+    if not idx.is_file():
+        return
+    t = idx.read_text(encoding="utf-8")
+    if re.search(r"(?m)^draft:\s*true\s*$", t):
+        return
+    m = re.match(r"\A---\n(.*?)\n---\n", t, re.S)
+    if m:
+        idx.write_text("---\n" + m.group(1) + "\ndraft: true\n---\n" + t[m.end():], encoding="utf-8")
 
 
 def load_keywords() -> list[str]:
@@ -303,10 +326,12 @@ def main() -> int:
     blacklist = load_blacklist()
     freeze = load_freeze()
     locked = load_locked()
+    offline = load_offline()
     keywords = load_keywords()
     log(f"黑名单：{len(blacklist)} 个" if blacklist else "黑名单：空")
     log(f"冻结名单：{len(freeze)} 个" if freeze else "冻结名单：空")
     log(f"锁定文章（db locked=1）：{len(locked)} 篇" if locked else "锁定文章：无")
+    log(f"下线文章（db offline=1）：{len(offline)} 篇" if offline else "下线文章：无")
     log(f"关键词词典：{len(keywords)} 个" if keywords else "关键词词典：空")
 
     mds = sorted(RAW_DIR.glob("*.md"))
@@ -343,17 +368,26 @@ def main() -> int:
                     return 1
 
     posts_dir = MD_DIR / "posts"
+    en_sidecars: dict[str, bytes] = {}
     if not args.dry_run:
         # 全量：清空 md.d/posts（保留 static/ 与锁定 bundle——locked=1 不重渲染）
         if args.limit == 0:
             if posts_dir.exists():
-                if locked:
+                # 英文译文是 bundle 内 index.en.md 侧车文件，不来自 raw → 清空前抢救，重建后放回
+                for d in posts_dir.iterdir():
+                    f = d / "index.en.md" if d.is_dir() else None
+                    if f and f.is_file():
+                        en_sidecars[d.name] = f.read_bytes()
+                keep = locked | offline
+                if keep:
                     for d in posts_dir.iterdir():
-                        if d.is_dir() and d.name not in locked:
+                        if d.is_dir() and d.name not in keep:
                             shutil.rmtree(d)
-                    log(f"全量清空：保留锁定 bundle {len([d for d in posts_dir.iterdir() if d.is_dir()])} 个")
+                    log(f"全量清空：保留锁定/下线 bundle {len([d for d in posts_dir.iterdir() if d.is_dir()])} 个")
                 else:
                     shutil.rmtree(posts_dir)
+                if en_sidecars:
+                    log(f"英文侧车文件：暂存 {len(en_sidecars)} 个（重建后放回）")
         elif args.revert:
             for md in mds:
                 if md.name in (w.name for w in window):
@@ -380,6 +414,13 @@ def main() -> int:
         stem = md.stem
         if stem in locked:
             # 锁定：bundle 原样保留，不重写 index.md（URL/标签/正文冻结）
+            moved += 1
+            continue
+        if stem in offline:
+            # 下线：不渲染新内容，仅确保 bundle 带 draft:true（页面不发布）
+            if not args.dry_run:
+                inject_draft(posts_dir / stem)
+            draft_count += 1
             moved += 1
             continue
         bundle = posts_dir / stem
@@ -432,6 +473,9 @@ def main() -> int:
                     shutil.copy2(src, bundle / fname)
                     img_copied += 1
         (bundle / "index.md").write_text(dump_front(fm) + new_body.lstrip("\n"), encoding="utf-8")
+        if stem in en_sidecars:
+            # 放回翻译产物 index.en.md（不来自 raw，重建会丢）
+            (bundle / "index.en.md").write_bytes(en_sidecars[stem])
         moved += 1
 
     if not args.dry_run and args.limit == 0 and pool:

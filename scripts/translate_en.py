@@ -134,7 +134,10 @@ def main() -> int:
             print(f"  [PLAN] {title}（{len(body)} 字）")
             continue
         try:
-            slug = make_slug(cfg, title)
+            # en 页在 bundle 内（i18n 同名配对），URL=/en/<zh-slug>/ → 复用中文 slug，不再机翻
+            slug = item["zh_url"].strip("/").split("/")[-1]
+            if not slug or "%" in slug:  # 无 slug 的老文章（percent-URL）：机翻一个
+                slug = make_slug(cfg, title)
             if not slug:
                 raise RuntimeError("空 slug")
             en_title = chat(cfg, "Translate the following Chinese article title to a natural English title. Reply ONLY with the title.", title)
@@ -167,7 +170,7 @@ def main() -> int:
             if r.returncode != 0:
                 raise RuntimeError(r.stderr.strip() or r.stdout.strip())
             done += 1
-            print(f"  ✓ {title} → /en/{slug}/")
+            print(f"  ✓ {title} → /en/{slug}/（bundle 内 index.en.md）")
         except Exception as e:
             failed += 1
             print(f"  ✗ {title}: {e}", file=sys.stderr)

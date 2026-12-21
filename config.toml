@@ -2,8 +2,11 @@
 # 域名注册后修改 baseURL；广告位默认关闭，接入联盟后启用
 
 baseURL = "https://huyi1985.github.io/"    # GitHub Pages 根路径
-languageCode = "zh-CN"
 title = "计算机历史 · 奇闻与资料库"
+
+# 双语：默认语言 = 中文（URL 不带前缀，既有链接全部不变）；见文件末尾 [languages]
+defaultContentLanguage = "zh"
+
 enableRobotsTXT = true
 pygmentsCodeFences = true
 
@@ -54,3 +57,19 @@ isPlainText = true
 
 [outputs]
 home = ["html", "rss", "sitemaptxt"]
+
+# ── 双语 i18n（2026-12-21）──────────────────────────────────────────
+# 默认语言 zh：URL 不带前缀（保持全部既有链接不变）。
+# 英文页 = 同一 bundle 内 index.en.md（与 index.md 并列，图片资源共享），
+# Hugo 自动发布到 /en/<slug>/，并与中文页互认 Translations（hreflang/语言跳转用）。
+# 未翻译的文章不会在 /en/ 下生成任何页面（Hugo 无跨语言内容回退）。
+[languages]
+  [languages.zh]
+    languageCode = "zh-CN"
+    languageName = "中文"
+    weight = 1
+  [languages.en]
+    languageCode = "en"
+    languageName = "English"
+    title = "Computer History · Stories & References"
+    weight = 2

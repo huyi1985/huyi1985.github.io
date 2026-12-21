@@ -13,15 +13,17 @@ locked=1 的语义（由 build_md_d.py / 本脚本 sync 强制执行）：
 
 子命令：
   init                    建库建表
-  sync                    扫 md.d/posts 同步中文侧（新增插入 / 未锁定更新 / 锁定仅补空字段）
-  lock <title>            锁定文章（可多值）
-  unlock <title>          解锁
-  needs-translate         列出 en_needs_translate=1 的文章 JSON（供翻译脚本消费）
-  set-en <title> --slug S 写回英文侧并置 en_needs_translate=0
+  sync                    扫 md.d/posts 同步中文侧（新增插入 / 未锁定更新 / 锁定仅补空字段；
+                          offline=1 的 bundle 自动注入 draft）
+  lock / unlock <title>   锁定/解锁（URL、标签、渲染冻结）
+  offline / online <title> 下线/上线（下线=不渲染、站点不展示，DB 保留）
+  needs-translate         列出 en_needs_translate=1 且未下线的文章 JSON（供翻译脚本消费）
+  set-page <title>        翻译完成后写 bundle 内 index.en.md（Hugo i18n，/en/<slug>/）
   skip-en <title>         标记英文已处理但无需翻译（flag=0，不生成 en_url）
-  list [--all]            概要 / 明细
-  show <title>            单篇详情
-  stats                   统计
+  list / show / stats     查看
+  history / rollback      版本链查看 / 回滚
+
+URL 约定：zh_url/en_url 仅存路径（/slug/、/en/slug/），域名由模板/indexnow 拼接。
 
 用法：python3.11 scripts/articles_db.py <子命令> ...
 """
@@ -41,7 +43,7 @@ BASE = Path(__file__).resolve().parent.parent
 MD_DIR = BASE / "md.d"
 POSTS_DIR = MD_DIR / "posts"
 STATIC_DIR = MD_DIR / "static"
-EN_DIR = MD_DIR / "en"
+EN_DIR = MD_DIR / "en"  # [已弃用] 旧独立分区路线；现行=en 侧车文件 bundle/index.en.md
 DATA_DIR = BASE / "data"
 DB_PATH = DATA_DIR / "articles.db"
 CONFIG_PATH = BASE / "config.toml"
@@ -51,14 +53,15 @@ CREATE TABLE IF NOT EXISTS articles (
     title              TEXT PRIMARY KEY,          -- 中文标题
     bundle             TEXT NOT NULL UNIQUE,       -- md.d/posts 目录名
     date               TEXT,
-    zh_url             TEXT NOT NULL,              -- https://…/<slug-or-bundle>/
+    zh_url             TEXT NOT NULL,              -- /<slug-or-bundle>/（仅路径，不含域名）
     zh_html            TEXT NOT NULL,              -- md.d/posts/<bundle>/index.md
     tags               TEXT,                       -- JSON 数组
     locked             INTEGER NOT NULL DEFAULT 0, -- 1=冻结 URL/标签/渲染
+    offline            INTEGER NOT NULL DEFAULT 0, -- 1=已下线：构建注入 draft，站点不展示
     en_title           TEXT,
     en_slug            TEXT,
-    en_url             TEXT,                       -- https://…/en/<en_slug>.html
-    en_html            TEXT,                       -- static/en/<en_slug>.html
+    en_url             TEXT,                       -- /en/<en_slug>/（仅路径，不含域名）
+    en_html            TEXT,                       -- md.d/posts/<bundle>/index.en.md
     en_needs_translate INTEGER NOT NULL DEFAULT 1, -- 0=跳过后续全量机翻
     updated_at         TEXT
 );
@@ -80,7 +83,7 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_ins AFTER INSERT ON articles BEGIN
     INSERT INTO articles_history(title, version, event, snapshot, changed_at)
     VALUES (NEW.title, 1, 'INSERT',
             json_object('title',NEW.title,'bundle',NEW.bundle,'date',NEW.date,'zh_url',NEW.zh_url,
-                        'zh_html',NEW.zh_html,'tags',NEW.tags,'locked',NEW.locked,'en_title',NEW.en_title,
+                        'zh_html',NEW.zh_html,'tags',NEW.tags,'locked',NEW.locked,'offline',NEW.offline,'en_title',NEW.en_title,
                         'en_slug',NEW.en_slug,'en_url',NEW.en_url,'en_html',NEW.en_html,
                         'en_needs_translate',NEW.en_needs_translate,'updated_at',NEW.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
@@ -93,7 +96,7 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_upd AFTER UPDATE ON articles BEGIN
             (SELECT COALESCE(MAX(version),0)+1 FROM articles_history WHERE title=OLD.title),
             'UPDATE',
             json_object('title',OLD.title,'bundle',OLD.bundle,'date',OLD.date,'zh_url',OLD.zh_url,
-                        'zh_html',OLD.zh_html,'tags',OLD.tags,'locked',OLD.locked,'en_title',OLD.en_title,
+                        'zh_html',OLD.zh_html,'tags',OLD.tags,'locked',OLD.locked,'offline',OLD.offline,'en_title',OLD.en_title,
                         'en_slug',OLD.en_slug,'en_url',OLD.en_url,'en_html',OLD.en_html,
                         'en_needs_translate',OLD.en_needs_translate,'updated_at',OLD.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
@@ -128,7 +131,28 @@ def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    migrate(conn)
     return conn
+
+
+def migrate(conn: sqlite3.Connection) -> None:
+    """旧库迁移：加 offline 列；URL 去掉域名只留路径；清历史遗留的 url_en 侧旧值格式。"""
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(articles)")}
+    if "offline" not in cols:
+        conn.execute("ALTER TABLE articles ADD COLUMN offline INTEGER NOT NULL DEFAULT 0")
+        conn.commit()
+    root = base_url().rstrip("/")
+    if root:
+        migrated = 0
+        for col in ("zh_url", "en_url"):
+            rows = conn.execute(f"SELECT title, {col} FROM articles WHERE {col} LIKE ?", (root + "/%",)).fetchall()
+            for r in rows:
+                conn.execute(f"UPDATE articles SET {col}=? WHERE title=?",
+                             ("/" + r[col].removeprefix(root + "/"), r["title"]))
+                migrated += 1
+        if migrated:
+            conn.commit()
+            print(f"[migrate] {migrated} 条 URL 已去域名（保留路径）")
 
 
 def now_iso() -> str:
@@ -147,10 +171,11 @@ def parse_fm(text: str) -> dict:
 
 
 def zh_url_for(fm: dict, bundle: str) -> str:
+    """中文页 URL（仅路径，如 /slug/；域名在模板/indexnow 处拼接）。"""
     slug = str(fm.get("slug") or "").strip()
     if slug:
-        return base_url() + slug.strip("/") + "/"
-    return base_url() + quote(bundle, safe="") + "/"
+        return "/" + slug.strip("/") + "/"
+    return "/" + quote(bundle, safe="") + "/"
 
 
 def iter_published():
@@ -161,6 +186,20 @@ def iter_published():
             continue
         text = idx.read_text(encoding="utf-8", errors="replace")
         yield d.name, text, parse_fm(text)
+
+
+def fm_is_not_draft(idx: Path) -> bool:
+    return parse_fm(idx.read_text(encoding="utf-8", errors="replace")).get("draft") is not True
+
+
+def inject_draft(idx: Path) -> None:
+    t = idx.read_text(encoding="utf-8")
+    if re.search(r"(?m)^draft:\s*true", t):
+        return
+    m = re.match(r"\A---\n(.*?)\n---\n", t, re.S)
+    if m:
+        t = "---\n" + m.group(1) + "\ndraft: true\n---\n" + t[m.end():]
+        idx.write_text(t, encoding="utf-8")
 
 
 def cmd_init(conn, args):
@@ -179,6 +218,7 @@ def cmd_sync(conn, args):
             print(f"  [SKIP] {bundle}：无 title")
             continue
         if fm.get("draft") is True:
+            # 库里标了 offline 的草稿：正常下线态，保留记录不删
             skipped_draft += 1
             continue
         tags = fm.get("tags") or []
@@ -216,12 +256,18 @@ def cmd_sync(conn, args):
                 updated += 1
             title_owner[title] = bundle
     # 库里 bundle 已消失（被删 bundle）或已转 draft（下线）→ 删除记录
+    offline_titles = {r["title"] for r in cur.execute("SELECT title FROM articles WHERE offline=1")}
     gone = [b for b in existing if not (POSTS_DIR / b).is_dir()]
     offlined = []
     for b in list(existing):
         idx = POSTS_DIR / b / "index.md"
-        if idx.is_file() and parse_fm(idx.read_text(encoding="utf-8", errors="replace")).get("draft") is True:
+        if idx.is_file() and parse_fm(idx.read_text(encoding="utf-8", errors="replace")).get("draft") is True \
+                and existing[b]["title"] not in offline_titles:
             offlined.append(b)
+        elif existing[b]["title"] in offline_titles and idx.is_file() and fm_is_not_draft(idx):
+            # DB 说下线但 bundle 还活着 → 注入 draft（sync 负责落盘）
+            inject_draft(idx)
+            print(f"  [OFFLINE  ] {b}：注入 draft:true")
     for b in gone + offlined:
         cur.execute("DELETE FROM articles WHERE bundle=?", (b,))
     conn.commit()
@@ -267,7 +313,7 @@ def cmd_unlock(conn, args):
 
 def cmd_needs_translate(conn, args):
     rows = conn.execute(
-        "SELECT * FROM articles WHERE en_needs_translate=1 ORDER BY date DESC"
+        "SELECT * FROM articles WHERE en_needs_translate=1 AND offline=0 ORDER BY date DESC"
     ).fetchall()
     out = []
     for r in rows:
@@ -295,63 +341,63 @@ def cmd_needs_translate(conn, args):
     return 0
 
 
-def cmd_set_en(conn, args):
-    r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
-    if r is None:
-        print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
-        return 1
-    slug = args.slug.strip().strip("/")
-    en_url = base_url() + "en/" + slug + ".html"
-    en_html = f"static/en/{slug}.html"  # 项目根 static → 站点根 /en/（contentDir 模式下 md.d/static 映射 /static/）
-    conn.execute(
-        "UPDATE articles SET en_title=?, en_slug=?, en_url=?, en_html=?, en_needs_translate=0, updated_at=?"
-        " WHERE title=?",
-        (args.en_title, slug, en_url, en_html, now_iso(), args.title),
-    )
-    conn.commit()
-    print(f"  EN 就绪：{args.title} → {en_url}")
-    return 0
-
-
 def cmd_set_page(conn, args):
-    """翻译完成后：写 md.d/en/<slug>.md 页面 + 回填中文 bundle 的 url_en + 登记英文侧。
-    页面走 Hugo content（/en/<slug>/ URL），自动被默认 sitemap.xml/sitemap.txt 收录。"""
+    """翻译完成后：把英文正文写成 bundle 内 index.en.md（Hugo i18n 同名配对），
+    自动发布到 /en/<zh-slug>/（slug 与中文页一致），并与中文页互认 Translations。
+    图片相对引用（imgN.ext）与中文页同 bundle，天然有效，无需改写。"""
     r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
     if r is None:
         print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
         return 1
-    slug = args.slug.strip().strip("/")
+    bundle_dir = POSTS_DIR / r["bundle"]
+    if not bundle_dir.is_dir():
+        print(f"[ERROR] bundle 不存在：{bundle_dir}", file=sys.stderr)
+        return 1
     body = Path(args.body_file).read_text(encoding="utf-8")
-    src_url = r["zh_url"]
-    # 正文相对图（imgN.ext）→ 中文页绝对 URL（en 页在 /en/ 下，相对引用会失效）
-    body = re.sub(r'(!\[[^\]]*\]\()(img[^)]+\))',
-                  lambda m: m.group(1) + src_url + m.group(2), body)
-    fm = [f"title: {args.en_title}", f"date: '{args.date or r['date']}'",
-          f"url: /en/{slug}/", f"url_zh: {src_url}"]
-    page = EN_DIR / f"{slug}.md"
-    page.parent.mkdir(parents=True, exist_ok=True)
+    # en 页 slug = 中文页 slug（URL 即 /en/<slug>/）
+    fm_zh = parse_fm((bundle_dir / "index.md").read_text(encoding="utf-8"))
+    slug = str(fm_zh.get("slug") or "").strip() or args.slug.strip().strip("/")
+    fm = [f"title: {args.en_title}", f"date: '{args.date or r['date']}'"]
+    if fm_zh.get("tags"):
+        fm.append("tags:")
+        fm += [f"- {t}" for t in fm_zh["tags"]]
+    fm.append(f"slug: {slug}")
+    page = bundle_dir / "index.en.md"
     page.write_text("---\n" + "\n".join(fm) + "\n---\n\n" + body.lstrip("\n"), encoding="utf-8")
-    en_url = base_url() + "en/" + slug + "/"
-    # 回填中文 bundle frontmatter 的 url_en（模板语言跳转用）
-    idx = POSTS_DIR / r["bundle"] / "index.md"
-    if idx.is_file():
-        t = idx.read_text(encoding="utf-8")
-        if re.search(r"(?m)^url_en:", t):
-            t = re.sub(r"(?m)^url_en:.*$", f"url_en: {en_url}", t)
-        else:
-            t = re.sub(r"(?m)^(slug:.*)$", rf"\g<1>\nurl_en: {en_url}", t, count=1)
-            if not re.search(r"(?m)^slug:", t):
-                mm = re.match(r"\A---\n(.*?)\n---\n", t, re.S)
-                t = "---\n" + mm.group(1) + f"\nurl_en: {en_url}\n---\n" + t[mm.end():]
-        idx.write_text(t, encoding="utf-8")
+    en_url = "/en/" + slug + "/"
     conn.execute(
         "UPDATE articles SET en_title=?, en_slug=?, en_url=?, en_html=?, en_needs_translate=0, updated_at=?"
         " WHERE title=?",
-        (args.en_title, slug, en_url, f"md.d/en/{slug}.md", now_iso(), args.title),
+        (args.en_title, slug, en_url, f"md.d/posts/{r['bundle']}/index.en.md", now_iso(), args.title),
     )
     conn.commit()
     print(f"  EN 页面就绪：{page} → {en_url}")
     return 0
+
+
+def _set_offline(conn, titles, val, verb):
+    n = 0
+    for t in titles:
+        r = conn.execute("SELECT title FROM articles WHERE title=?", (t,)).fetchone()
+        if r is None:
+            print(f"[WARN] 库中无此文：{t!r}", file=sys.stderr)
+            continue
+        conn.execute("UPDATE articles SET offline=?, updated_at=? WHERE title=?", (val, now_iso(), r["title"]))
+        n += 1
+        print(f"  已{verb}：{r['title']}")
+    conn.commit()
+    print(f"{verb} {n} 篇")
+    return 0 if n else 1
+
+
+def cmd_offline(conn, args):
+    """下线：bundle 注入 draft:true（构建不再重写它），DB 保留记录，站点不展示。"""
+    return _set_offline(conn, args.titles, 1, "下线")
+
+
+def cmd_online(conn, args):
+    """恢复上线：清 offline 标记（bundle 的 draft 需手动或用 sync 后的构建处理）。"""
+    return _set_offline(conn, args.titles, 0, "上线")
 
 
 def cmd_skip_en(conn, args):
@@ -373,7 +419,8 @@ def cmd_list(conn, args):
     n = conn.execute("SELECT COUNT(*) c FROM articles").fetchone()["c"]
     locked = conn.execute("SELECT COUNT(*) c FROM articles WHERE locked=1").fetchone()["c"]
     need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1").fetchone()["c"]
-    print(f"文章 {n} 篇（锁定 {locked}，待翻译 {need}）→ {DB_PATH}")
+    off = conn.execute("SELECT COUNT(*) c FROM articles WHERE offline=1").fetchone()["c"]
+    print(f"文章 {n} 篇（锁定 {locked}，下线 {off}，待翻译 {need}）→ {DB_PATH}")
     return 0
 
 
@@ -422,9 +469,11 @@ def cmd_rollback(conn, args):
     s = json.loads(h["snapshot"])
     # 快照里的 title 可能与查询参数不同（改名发生在其后）；主键用快照值
     target = s["title"]
-    cols = ["bundle", "date", "zh_url", "zh_html", "tags", "locked", "en_title",
+    cols = ["bundle", "date", "zh_url", "zh_html", "tags", "locked", "offline", "en_title",
             "en_slug", "en_url", "en_html", "en_needs_translate"]
-    vals = [s.get(c) for c in cols]
+    # 迁移前旧快照可能缺列（offline 等）→ 给 NOT NULL 列兜底默认值
+    defaults = {"locked": 0, "offline": 0, "en_needs_translate": 1}
+    vals = [s.get(c) if s.get(c) is not None else defaults.get(c) for c in cols]
     exists = conn.execute("SELECT 1 FROM articles WHERE title=?", (target,)).fetchone()
     if exists:
         conn.execute(f"UPDATE articles SET {','.join(c+'=?' for c in cols)}, updated_at=? WHERE title=?",
@@ -446,9 +495,10 @@ def cmd_stats(conn, args):
     total = conn.execute("SELECT COUNT(*) c FROM articles").fetchone()["c"]
     locked = conn.execute("SELECT COUNT(*) c FROM articles WHERE locked=1").fetchone()["c"]
     translated = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_url IS NOT NULL").fetchone()["c"]
-    need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1").fetchone()["c"]
-    print(json.dumps({"total": total, "locked": locked, "translated": translated, "needs_translate": need},
-                     ensure_ascii=False))
+    need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1 AND offline=0").fetchone()["c"]
+    off = conn.execute("SELECT COUNT(*) c FROM articles WHERE offline=1").fetchone()["c"]
+    print(json.dumps({"total": total, "locked": locked, "offline": off, "translated": translated,
+                      "needs_translate": need}, ensure_ascii=False))
     return 0
 
 
@@ -463,7 +513,8 @@ def main() -> int:
     p = sub.add_parser("unlock"); p.add_argument("titles", nargs="+")
     p = sub.add_parser("needs-translate"); p.add_argument("--out")
     p = sub.add_parser("set-page"); p.add_argument("title"); p.add_argument("--slug", required=True); p.add_argument("--en-title", dest="en_title", required=True); p.add_argument("--body-file", dest="body_file", required=True); p.add_argument("--date")
-    p = sub.add_parser("set-en"); p.add_argument("title"); p.add_argument("--slug", required=True); p.add_argument("--en-title", dest="en_title", required=True)
+    p = sub.add_parser("offline"); p.add_argument("titles", nargs="+")
+    p = sub.add_parser("online"); p.add_argument("titles", nargs="+")
     p = sub.add_parser("skip-en"); p.add_argument("title")
     p = sub.add_parser("list"); p.add_argument("--all", action="store_true")
     p = sub.add_parser("show"); p.add_argument("title")

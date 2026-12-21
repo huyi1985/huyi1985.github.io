@@ -40,15 +40,22 @@ BATCH = 10000  # IndexNow 单次提交上限
 UA = {"User-Agent": "IndexNowSubmit/1.0"}
 
 
+ORIGIN = f"https://{HOST}"
+
+
 def db_urls():
+    """DB 里 zh_url/en_url 仅存路径（/…/），此处拼回绝对 URL。"""
     if not DB_PATH.exists():
         sys.exit(f"找不到数据库：{DB_PATH}（先跑 python3.11 scripts/articles_db.py sync）")
     con = sqlite3.connect(str(DB_PATH))
-    rows = con.execute("SELECT zh_url, en_url FROM articles").fetchall()
+    rows = con.execute("SELECT zh_url, en_url, offline FROM articles WHERE offline=0").fetchall()
     con.close()
     urls = []
-    for zh, en in rows:
-        urls += [u.strip() for u in (zh, en) if u and u.strip()]
+    for zh, en, _off in rows:
+        for u in (zh, en):
+            if u and u.strip():
+                u = u.strip()
+                urls.append(u if u.startswith("http") else ORIGIN + u)
     return urls
 
 
