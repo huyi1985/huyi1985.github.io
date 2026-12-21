@@ -228,6 +228,9 @@ def cmd_sync(conn, args):
     title_owner = {r["title"]: r["bundle"] for r in existing.values()}
     inserted = updated = frozen = skipped_draft = conflicts = 0
     for bundle, text, fm in iter_published():
+        if bundle in existing and not fm:
+            # 自 5b5447d：git 存无 frontmatter 正文，元数据只活在 DB → 在库 bundle 无事可做
+            continue
         title = str(fm.get("title") or "").strip()
         if not title:
             print(f"  [SKIP] {bundle}：无 title")

@@ -157,7 +157,10 @@ def edit_flow(conn, row) -> int:
             elif tags:
                 fm = "tags:\n" + "\n".join(f"- {x}" for x in tags) + "\n" + fm
             idx.write_text("---\n" + fm + "\n---\n" + t[m.end():], encoding="utf-8")
-        print(f"已保存：DB + bundle frontmatter → {tags}")
+            print(f"已保存：DB + bundle frontmatter → {tags}")
+        else:
+            # 正文已无 frontmatter（元数据只活在 DB，inject_front.py 部署前注入）
+            print(f"已保存 DB（bundle 为无 frontmatter 正文，注入时生效）→ {tags}")
     else:
         print(f"已保存 DB（bundle 文件不存在，跳过 frontmatter）：{tags}")
     return 0
