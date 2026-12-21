@@ -1,0 +1,140 @@
+#!/usr/bin/env python3.11
+# -*- coding: utf-8 -*-
+"""
+indexnow.py — 向 IndexNow (api.indexnow.org) 推送站点 URL，加速 Bing/Cocoro/Yandex 等收录。
+
+前提：
+  1. 密钥文件 static/<key>.txt 已随 hugo 部署到站点根：
+     https://huyi1985.github.io/c856cddcd94c4aca975e8332f83915c5.txt 内容为密钥本身。
+  2. 只推送"已上线"的 URL —— 必须在 git push 且 Pages 部署完成之后运行，
+     否则 IndexNow 验证失败。脚本默认会先校验线上密钥文件，不通即中止。
+
+URL 来源（默认）：data/articles.db 的 zh_url + 已生成的 en_url，
+再从线上 sitemap.xml 补充非文章 URL（首页/标签页等），去重后一并提交。
+
+用法：
+  python3.11 scripts/indexnow.py               # db + sitemap 全量提交
+  python3.11 scripts/indexnow.py --dry-run     # 只统计不提交
+  python3.11 scripts/indexnow.py --urls a.txt  # 提交指定 URL 列表（每行一个）
+  python3.11 scripts/indexnow.py --no-sitemap  # 只用 db，不拉 sitemap
+"""
+
+import argparse
+import json
+import sqlite3
+import sys
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+DB_PATH = BASE / "data" / "articles.db"
+
+HOST = "huyi1985.github.io"
+KEY = "c856cddcd94c4aca975e8332f83915c5"
+KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
+SITEMAP = f"https://{HOST}/sitemap.xml"
+ENDPOINT = "https://api.indexnow.org/indexnow"
+BATCH = 10000  # IndexNow 单次提交上限
+UA = {"User-Agent": "IndexNowSubmit/1.0"}
+
+
+def db_urls():
+    if not DB_PATH.exists():
+        sys.exit(f"找不到数据库：{DB_PATH}（先跑 python3.11 scripts/articles_db.py sync）")
+    con = sqlite3.connect(str(DB_PATH))
+    rows = con.execute("SELECT zh_url, en_url FROM articles").fetchall()
+    con.close()
+    urls = []
+    for zh, en in rows:
+        urls += [u.strip() for u in (zh, en) if u and u.strip()]
+    return urls
+
+
+def sitemap_urls():
+    req = urllib.request.Request(SITEMAP, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    return [el.text.strip() for el in root.iter(f"{ns}loc") if el.text and el.text.strip()]
+
+
+def key_live_ok():
+    """确认密钥文件已在线上站点根可访问且内容匹配。"""
+    req = urllib.request.Request(KEY_LOCATION, headers=UA)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200 and r.read().decode("utf-8").strip() == KEY
+    except (urllib.error.URLError, OSError):
+        return False
+
+
+def post(urls):
+    body = json.dumps({
+        "host": HOST,
+        "key": KEY,
+        "keyLocation": KEY_LOCATION,
+        "urlList": urls,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        ENDPOINT, data=body, method="POST",
+        headers={"Content-Type": "application/json; charset=utf-8", **UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace")[:300]
+
+
+def collect(args):
+    if args.urls:
+        return [l.strip() for l in Path(args.urls).read_text().splitlines() if l.strip()]
+    urls = db_urls()
+    if not args.no_sitemap:
+        try:
+            urls += sitemap_urls()
+        except Exception as e:
+            print(f"[WARN] 拉取线上 sitemap 失败，仅用 db URL：{e}")
+    return list(dict.fromkeys(u for u in urls if u.startswith(f"https://{HOST}/")))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--urls", help="URL 列表文件（每行一个），覆盖默认来源")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-sitemap", action="store_true", help="不拉线上 sitemap 补充")
+    ap.add_argument("--force-key", action="store_true", help="跳过线上密钥文件校验")
+    args = ap.parse_args()
+
+    final = collect(args)
+    if not final:
+        sys.exit("没有可提交的 URL")
+
+    print(f"待提交 URL：{len(final)} 条")
+    if args.dry_run:
+        for u in final[:10]:
+            print(" ", u)
+        print("…（dry-run，未提交）")
+        return
+
+    if not args.force_key and not key_live_ok():
+        sys.exit(f"[中止] 密钥文件线上不可达或内容不符：{KEY_LOCATION}\n"
+                 "        部署尚未生效，等 GitHub Pages 部署完成后再运行。")
+
+    ok = fail = 0
+    for i in range(0, len(final), BATCH):
+        batch = final[i:i + BATCH]
+        code, err = post(batch)
+        if code in (200, 202):
+            ok += len(batch)
+            print(f"批次 {i // BATCH + 1}：{len(batch)} 条 → HTTP {code} ✅")
+        else:
+            fail += len(batch)
+            print(f"批次 {i // BATCH + 1}：HTTP {code} ❌ {err}")
+    print(f"完成：成功 {ok}，失败 {fail}")
+    sys.exit(0 if fail == 0 else 1)
+
+
+if __name__ == "__main__":
+    main()
