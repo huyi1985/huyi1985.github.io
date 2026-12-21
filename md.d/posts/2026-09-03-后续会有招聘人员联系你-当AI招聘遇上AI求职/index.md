@@ -4,6 +4,7 @@ date: '2026-09-03'
 tags:
 - Web
 - AI
+slug: ai-recruitment-ai-job-seeking
 ---
 
 # “后续会有招聘人员联系你”，当AI招聘遇上AI求职

@@ -5,26 +5,27 @@ tags:
 - Unix
 - Linux
 - BSD
-- 内核
+- kernel
 - bash
-- 命令
-- 路径
-- 输入
+- command
+- path
+- input
 - man
 - POSIX
-- 贝尔实验室
+- bell-labs
 - Research Unix
-- 源代码
-- 代码
-- 字符
-- 互联网
+- source-code
+- code
+- character
+- internet
 - Internet
-- 网络
+- network
 - TCP
 - Web
 - grep
 - awk
 - vi
+slug: this-is-likely-the-only-command-in-unix-named-after-a-french
 ---
 
 # 这很可能是Unix中唯一以法语单词命名的命令

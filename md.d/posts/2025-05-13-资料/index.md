@@ -5,6 +5,7 @@ tags:
 - DEC
 - HTTP
 - HTTPS
+slug: ziliao
 ---
 
 超マシン復活 #1 DEC TOPS-20 レトロOSワールド: 先人の知恵を探す知的冒険 ラズパイで動く超マシン (計算機屋さんの技)

@@ -3,11 +3,12 @@ title: C++的吉祥物，是一只断了腿的肥老鼠？
 date: '2026-10-29'
 tags:
 - man
-- C++
+- cpp
 - Web
 - LLM
-- 软件
-- 程序员
+- software
+- programmer
+slug: cpp-mascot-fat-mouse
 ---
 
 # C++的吉祥物，是一只断了腿的肥老鼠？

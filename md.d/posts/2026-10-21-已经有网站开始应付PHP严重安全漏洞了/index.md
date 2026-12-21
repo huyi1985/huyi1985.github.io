@@ -4,12 +4,13 @@ date: '2026-10-21'
 tags:
 - shell
 - PHP
-- 代码
-- 互联网
-- 网络
-- 网站
-- 社区
+- code
+- internet
+- network
+- website
+- community
 - AI
+slug: php-security-vulnerability-response
 ---
 
 # 已经有网站开始应付PHP严重安全漏洞了？

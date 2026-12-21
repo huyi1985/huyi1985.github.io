@@ -4,12 +4,13 @@ date: '2026-07-30'
 tags:
 - man
 - DEC
-- 字符
+- character
 - HTTP
 - HTTPS
 - sed
-- 数据
-- 软件
+- data
+- software
+slug: due-to-missing-underline-innocent-man-served-18-months
 ---
 
 # 就因为少了一条下划线，一个无辜的男人服刑了18个月

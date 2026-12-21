@@ -5,44 +5,45 @@ tags:
 - Unix
 - Linux
 - BSD
-- 内核
-- 命令
-- 指令
-- 文件
-- 系统调用
+- kernel
+- command
+- instruction
+- file
+- syscall
 - Bell Laboratories
-- 贝尔实验室
+- bell-labs
 - Ken Thompson
 - Dennis Ritchie
 - PDP-11
 - V7
 - time-sharing
-- C语言
-- C++
+- c-language
+- cpp
 - Go
 - Java
-- 代码
 - code
-- 函数
-- 参数
-- 语法
-- 类型
-- 指针
-- 设备
-- 性能
+- code
+- function
+- parameter
+- syntax
+- type
+- pointer
+- device
+- performance
 - IP
 - sed
 - nc
 - vi
-- 数据
-- 索引
+- data
+- index
 - AI
-- 模型
+- model
 - Windows
-- 编译
-- 构建
-- 工程师
+- compilation
+- build
+- engineer
 draft: true
+slug: polymorphism-in-1979-design-philosophy-in-a-line-of-c-code
 ---
 
 # 1979年的多态：一行C代码里的设计哲学

@@ -4,6 +4,7 @@ date: '2024-11-18'
 tags:
 - Go
 - nc
+slug: xie-zhu-shi-shi-zhong-zheng-yi-ge-kong-ge
 ---
 
 # 写注释时，//之后、注释之前要不要留1个空格？

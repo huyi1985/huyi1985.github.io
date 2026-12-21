@@ -4,29 +4,30 @@ date: '2026-03-20'
 tags:
 - shell
 - bash
-- 命令
-- 输入
-- 输出
+- command
+- input
+- output
 - man
-- 类型
-- 存储
-- 服务器
-- 机器
-- 互联网
+- type
+- storage
+- server
+- machine
+- internet
 - HTTP
 - HTTPS
 - UDP
 - IP
 - DNS
-- 浏览器
+- browser
 - Web
 - find
 - bat
 - vi
-- 数据
+- data
 - LLM
-- 模型
+- model
 - Windows
+slug: dns-server-as-encyclopedia
 ---
 
 # 当DNS服务器变成了“十万个为什么”的百科全书

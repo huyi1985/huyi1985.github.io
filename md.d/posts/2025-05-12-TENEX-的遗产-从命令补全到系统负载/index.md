@@ -5,30 +5,31 @@ tags:
 - Unix
 - Linux
 - BSD
-- 操作系统
-- 进程
-- 终端
+- operating-system
+- process
+- terminal
 - shell
 - bash
-- 命令
-- 命令行
-- 文件
+- command
+- command-line
+- file
 - man
-- 内存
-- 栈
-- 算法
+- memory
+- stack
+- algorithm
 - CPU
-- 计算机
-- 设备
-- 页面
+- computer
+- device
+- page
 - vi
 - AI
-- 模型
+- model
 - Windows
 - Mac
 - macOS
-- 调试
-- 开发
+- debug
+- development
+slug: tenex-legacy-from-command-completion-to-system-load
 ---
 
 # TENEX 的遗产：从命令补全到系统负载

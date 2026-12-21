@@ -7,6 +7,7 @@ tags:
 - HTTPS
 - bat
 draft: true
+slug: ref
 ---
 
 http://selmiak.bplaced.net/games/nes/index.php?lang=eng&game=Battle-City&level=28#map

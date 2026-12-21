@@ -7,6 +7,7 @@ tags:
 - IP
 - vi
 draft: true
+slug: space-travel-wiki
 ---
 
 https://en.wikipedia.org/wiki/Space_Travel_(video_game)#cite_note-Hist-2

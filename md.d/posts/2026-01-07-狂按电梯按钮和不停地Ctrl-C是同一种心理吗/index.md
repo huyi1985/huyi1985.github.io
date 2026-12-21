@@ -3,19 +3,20 @@ title: 狂按电梯按钮和不停地Ctrl+C是同一种心理吗？
 date: '2026-01-07'
 tags:
 - Linux
-- 命令
-- 输入
-- 输出
-- 信号
-- 代码
-- 字符
-- 字符串
-- 循环
+- command
+- input
+- output
+- signal
+- code
+- character
+- string
+- loop
 - HTTP
 - HTTPS
 - Web
 - GitHub
 - Git
+slug: kuang-an-dian-ti-dan-hao-he-bu-ting-de-ctrlc-shi-tong-zhong-
 ---
 
 # 狂按电梯按钮和不停地Ctrl+C是同一种心理吗？

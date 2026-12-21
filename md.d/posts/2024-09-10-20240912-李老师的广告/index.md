@@ -3,7 +3,8 @@ title: 20240912 李老师的广告
 date: '2024-09-10'
 tags:
 - Go
-- 开发
+- development
+slug: li-laoshi-de-guanggao
 ---
 
 ## Go线上问题拍案惊奇——底层破解之道

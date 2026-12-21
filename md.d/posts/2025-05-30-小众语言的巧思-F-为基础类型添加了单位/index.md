@@ -2,16 +2,17 @@
 title: 小众语言的巧思：F#为基础类型添加了单位
 date: '2025-05-30'
 tags:
-- 编程语言
-- C++
+- programming-language
+- cpp
 - Go
-- 代码
-- 编译器
-- 函数
-- 类型
-- 整数
-- 编译
-- 开发
+- code
+- compiler
+- function
+- type
+- integer
+- compilation
+- development
+slug: xiao-zhong-yu-yu-de-qiao-si-f-shu-wei-ji-cheng-lei-tian-jia-
 ---
 
 # 小众语言的巧思：F#为基础类型添加了单位

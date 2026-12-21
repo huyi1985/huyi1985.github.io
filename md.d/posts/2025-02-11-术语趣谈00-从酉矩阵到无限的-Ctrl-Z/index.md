@@ -2,8 +2,9 @@
 title: 术语趣谈00：从酉矩阵到无限的 Ctrl-Z
 date: '2025-02-11'
 tags:
-- 计算机
-- 苹果
+- computer
+- apple
+slug: shuyuqutan00-congyoujuzhen-dao-wuxiandectrlz
 ---
 
 我第一次接触“酉矩阵”这个术语是在翻译《图解量子计算机》的时候。巧的是，还没有理解“酉”字从何而来，又来了个“辛矩阵”。

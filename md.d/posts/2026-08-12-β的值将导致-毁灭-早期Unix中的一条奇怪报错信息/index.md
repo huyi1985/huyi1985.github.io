@@ -4,27 +4,30 @@ date: '2026-08-12'
 tags:
 - Unix
 - Linux
-- 终端
-- 命令
-- 文件
-- 输出
-- 贝尔实验室
+- terminal
+- command
+- file
+- output
+- bell-labs
 - Ken Thompson
 - Dennis Ritchie
 - PDP-7
 - PDP-11
-- 源代码
-- 代码
-- 字符
+- source-code
+- code
+- character
 - ASCII
-- 服务器
-- 机器
-- 性能
-- Web
+- server
+- machine
+- performance
+- HTTP
+- HTTPS
+- IP
 - vi
 - AI
-- 开发
-- 程序员
+- development
+- programmer
+slug: beta-value-leads-to-destruction-strange-error-message-in-ear
 ---
 
 # β的值将导致“毁灭”：早期Unix中的一条奇怪报错信息
@@ -51,7 +54,7 @@ write(1,"values of \016B\017 will give rise to dom!\n",37);
 
 要想触发这条报错信息还是挺简单的，比如试图通过 `mv . dir` 给当前目录重命名：
 
-![为“.”代表的当前目录重命名，就会看到这条报错信息](img1.webp)
+![为“.”代表的当前目录重命名，就会看到这条报错信息](https://p.ipic.vip/l06tmm.png)
 
 这里使用的是终端模拟器，并不支持通过 SO、SI 切换字符集，因此中间的 `B` 不会显示成 `β`。还有一点值得注意，今天几乎每天都要使用的 `cd` 命令，当时叫作 `chdir`。
 
@@ -61,7 +64,7 @@ write(1,"values of \016B\017 will give rise to dom!\n",37);
 
 1969 年，Ken Thompson 等人在一台闲置的 PDP-7 上开发出了初代 Unix。到了 1970 年，他们希望把 Unix 移植到更强大的 PDP-11 上，但这需要说服管理层投入资金购买这台 65000 美元的机器。于是，他们提出了一个非常**实际的用途**（借口）：把 Unix 发展成一套**文本处理系统**，“赋能”贝尔实验室的专利申请。
 
-![1970年代初，Ken Thompson（坐）和Dennis Ritchie（站）在贝尔实验室的PDP-11旁](img2.webp)
+![1970年代初，Ken Thompson（坐）和Dennis Ritchie（站）在贝尔实验室的PDP-11旁](https://p.ipic.vip/qckc6a.png)
 
 所以，当时的 Unix，还不是高性能服务器的代表，而是帮助贝尔实验室**写专利的文本处理系统**。据 Dennis Ritchie 回忆，当时实验室六楼有几名打字员通过终端在 Unix 上工作。有一天，有人无意看见作为屏幕的打印纸上孤零零地出现了一句话：
 

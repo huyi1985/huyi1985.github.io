@@ -13,6 +13,7 @@ tags:
 - vi
 - AI
 draft: true
+slug: ken-thompson-baby-alligator-office
 ---
 
 # Ken Thompson discusses raising a baby alligator in his office

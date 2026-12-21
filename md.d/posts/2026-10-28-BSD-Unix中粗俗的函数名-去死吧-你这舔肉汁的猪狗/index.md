@@ -4,16 +4,17 @@ date: '2026-10-28'
 tags:
 - Unix
 - BSD
-- 终端
-- 函数
-- 参数
-- 字符
+- terminal
+- function
+- parameter
+- character
 - ASCII
-- 计算机
-- 机器
+- computer
+- machine
 - nc
-- 开发
-- 程序员
+- development
+- programmer
+slug: bsd-unix-cuspid-functions-go-to-hell-you-sauce-licking-pig-d
 ---
 
 # BSD Unix中粗俗的函数名：去死吧，你这舔肉汁的猪狗！

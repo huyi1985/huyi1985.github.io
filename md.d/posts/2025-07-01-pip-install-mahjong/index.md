@@ -2,15 +2,16 @@
 title: pip install mahjong
 date: '2025-07-01'
 tags:
-- 输出
+- output
 - man
 - Python
-- 代码
+- code
 - IP
-- 开源
+- open-source
 - tail
 - sed
 - AI
+slug: pip-install-mahjong
 ---
 
 如果你喜欢打麻将🀄️，又刚好学了一点Python编程🐍，那说不定会对“mahjong”这个开源项目感兴趣。

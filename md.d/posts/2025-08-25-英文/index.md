@@ -26,6 +26,7 @@ tags:
 - vi
 - AI
 - Mac
+slug: yingwen
 ---
 
 This freelance journalist reported on the Afghan rebels' resistance to the Soviet-backed regime in their country and filed his stories back to the U.S. using an Osborne computer.

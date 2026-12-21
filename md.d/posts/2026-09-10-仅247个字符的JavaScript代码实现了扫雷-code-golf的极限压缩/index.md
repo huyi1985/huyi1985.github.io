@@ -5,18 +5,19 @@ tags:
 - Go
 - Java
 - JavaScript
-- 代码
 - code
-- 函数
-- 类型
-- 字符
-- 递归
-- 存储
+- code
+- function
+- type
+- character
+- recursion
+- storage
 - IP
-- 浏览器
+- browser
 - Web
 - HTML
-- 数据
+- data
+slug: minesweeper-in-247-chars
 ---
 
 # 仅247个字符的JavaScript代码实现了扫雷：code golf的极限压缩

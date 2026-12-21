@@ -17,6 +17,7 @@ tags:
 - AI
 - Git
 draft: true
+slug: ref
 ---
 
 #Unix #creat #ken

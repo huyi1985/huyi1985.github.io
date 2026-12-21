@@ -5,8 +5,8 @@ tags:
 - bash
 - code
 - compiler
-- 函数
-- 类型
+- function
+- type
 - HTTP
 - HTTPS
 - IP
@@ -16,6 +16,7 @@ tags:
 - vi
 - Microsoft
 draft: true
+slug: can-reference
 ---
 
 # 参考

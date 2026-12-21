@@ -4,24 +4,25 @@ date: '2025-02-13'
 tags:
 - BSD
 - bash
-- 命令
-- 参数
-- 计算机
-- 服务器
-- 网络
+- command
+- parameter
+- computer
+- server
+- network
 - HTTP
 - TCP
 - IP
-- 浏览器
+- browser
 - Web
 - cat
 - sed
 - netcat
 - nc
 - AI
-- 苹果
+- apple
 - Mac
 - macOS
+slug: client-must-connect-server-can-connect-itself
 ---
 
 # 客户端一定要连服务器吗？能够自己连接自己吗？
