@@ -150,19 +150,6 @@ def load_offline() -> set[str]:
     return _query_bundles("offline=1", "下线")
 
 
-def inject_draft(bundle_dir: Path) -> None:
-    """给 bundle 的 index.md frontmatter 注入 draft: true（幂等）。"""
-    idx = bundle_dir / "index.md"
-    if not idx.is_file():
-        return
-    t = idx.read_text(encoding="utf-8")
-    if re.search(r"(?m)^draft:\s*true\s*$", t):
-        return
-    m = re.match(r"\A---\n(.*?)\n---\n", t, re.S)
-    if m:
-        idx.write_text("---\n" + m.group(1) + "\ndraft: true\n---\n" + t[m.end():], encoding="utf-8")
-
-
 def load_keywords() -> list[str]:
     """关键词词典：正文纯子串匹配命中即作为 tag。返回有序词列表（顺序即 tag 优先级）。"""
     if not KEYWORDS_PATH.is_file():
@@ -378,7 +365,7 @@ def main() -> int:
                     f = d / "index.en.md" if d.is_dir() else None
                     if f and f.is_file():
                         en_sidecars[d.name] = f.read_bytes()
-                keep = locked | offline
+                keep = locked  # offline 不保留：全量清空时一并删除
                 if keep:
                     for d in posts_dir.iterdir():
                         if d.is_dir() and d.name not in keep:
@@ -417,10 +404,10 @@ def main() -> int:
             moved += 1
             continue
         if stem in offline:
-            # 下线：不渲染新内容，仅确保 bundle 带 draft:true（页面不发布）
-            if not args.dry_run:
-                inject_draft(posts_dir / stem)
-            draft_count += 1
+            # 下线：不渲染且删除既有 bundle（raw 里若还有残留源文件也不产出）
+            if not args.dry_run and (posts_dir / stem).is_dir():
+                shutil.rmtree(posts_dir / stem)
+                log(f"  [OFFLINE  ] {stem}：已删 bundle")
             moved += 1
             continue
         bundle = posts_dir / stem

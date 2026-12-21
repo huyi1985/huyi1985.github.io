@@ -117,6 +117,26 @@ def sanitize_filename(text: str) -> str:
     return out
 
 
+def _load_offline_stems() -> set[str]:
+    """data/articles.db 中 offline=1 的 bundle 名（= raw 文件名 stem）。库不在则空集。"""
+    db = Path(__file__).resolve().parent.parent / "data" / "articles.db"
+    if not db.is_file():
+        return set()
+    try:
+        import sqlite3
+        con = sqlite3.connect(str(db))
+        try:
+            return {r[0] for r in con.execute("SELECT bundle FROM articles WHERE offline=1")}
+        finally:
+            con.close()
+    except Exception as e:
+        log(f"  [WARN] 读下线名单失败：{e}（本轮不拦截）")
+        return set()
+
+
+OFFLINE_STEMS = _load_offline_stems()
+
+
 def collect_from_dir(src: Path, dry_run: bool, force: bool = False) -> list[dict]:
     """从源目录递归提取文章 md → raw_md.d/（扁平，一篇文章一个 md）。
 
@@ -135,6 +155,13 @@ def collect_from_dir(src: Path, dry_run: bool, force: bool = False) -> list[dict
         stem = md.stem
         if stem in EXCLUDED_FILENAMES:
             log(f"  [SKIP md ] {stem} (排除清单)")
+            continue
+        if stem in OFFLINE_STEMS:
+            # 已下线文章（data/articles.db offline=1）：不进 raw，残留旧文件删掉
+            dest_old = TARGET_DIR / f"{stem}.md"
+            if not dry_run and dest_old.is_file():
+                dest_old.unlink()
+            log(f"  [OFFLINE ] {stem}（DB 下线，跳过并从 raw 删除）")
             continue
 
         title = infer_title(md)

@@ -16,7 +16,7 @@ locked=1 的语义（由 build_md_d.py / 本脚本 sync 强制执行）：
   sync                    扫 md.d/posts 同步中文侧（新增插入 / 未锁定更新 / 锁定仅补空字段；
                           offline=1 的 bundle 自动注入 draft）
   lock / unlock <title>   锁定/解锁（URL、标签、渲染冻结）
-  offline / online <title> 下线/上线（下线=不渲染、站点不展示，DB 保留）
+  offline / online <title> 下线=删 posts/raw 中文件（DB 留档），上线=重跑流水线
   needs-translate         列出 en_needs_translate=1 且未下线的文章 JSON（供翻译脚本消费）
   set-page <title>        翻译完成后写 bundle 内 index.en.md（Hugo i18n，/en/<slug>/）
   skip-en <title>         标记英文已处理但无需翻译（flag=0，不生成 en_url）
@@ -188,20 +188,6 @@ def iter_published():
         yield d.name, text, parse_fm(text)
 
 
-def fm_is_not_draft(idx: Path) -> bool:
-    return parse_fm(idx.read_text(encoding="utf-8", errors="replace")).get("draft") is not True
-
-
-def inject_draft(idx: Path) -> None:
-    t = idx.read_text(encoding="utf-8")
-    if re.search(r"(?m)^draft:\s*true", t):
-        return
-    m = re.match(r"\A---\n(.*?)\n---\n", t, re.S)
-    if m:
-        t = "---\n" + m.group(1) + "\ndraft: true\n---\n" + t[m.end():]
-        idx.write_text(t, encoding="utf-8")
-
-
 def cmd_init(conn, args):
     print(f"已建库：{DB_PATH}（表 articles 就绪）")
     return 0
@@ -257,17 +243,18 @@ def cmd_sync(conn, args):
             title_owner[title] = bundle
     # 库里 bundle 已消失（被删 bundle）或已转 draft（下线）→ 删除记录
     offline_titles = {r["title"] for r in cur.execute("SELECT title FROM articles WHERE offline=1")}
-    gone = [b for b in existing if not (POSTS_DIR / b).is_dir()]
+    # offline 记录的 bundle 文件本就该不存在（下线已删）→ 不算孤儿
+    gone = [b for b in existing if not (POSTS_DIR / b).is_dir()
+            and existing[b]["title"] not in offline_titles]
     offlined = []
     for b in list(existing):
         idx = POSTS_DIR / b / "index.md"
         if idx.is_file() and parse_fm(idx.read_text(encoding="utf-8", errors="replace")).get("draft") is True \
                 and existing[b]["title"] not in offline_titles:
             offlined.append(b)
-        elif existing[b]["title"] in offline_titles and idx.is_file() and fm_is_not_draft(idx):
-            # DB 说下线但 bundle 还活着 → 注入 draft（sync 负责落盘）
-            inject_draft(idx)
-            print(f"  [OFFLINE  ] {b}：注入 draft:true")
+        elif existing[b]["title"] in offline_titles and (POSTS_DIR / b).is_dir():
+            # DB 说下线但 bundle 又出现了（误拷回/collect 复活）→ 删文件
+            print(f"  [OFFLINE  ] {b}：{_purge_article_files(b)}")
     for b in gone + offlined:
         cur.execute("DELETE FROM articles WHERE bundle=?", (b,))
     conn.commit()
@@ -390,14 +377,40 @@ def _set_offline(conn, titles, val, verb):
     return 0 if n else 1
 
 
+def _purge_article_files(bundle: str, dry: bool = False) -> str:
+    """删 bundle 目录 + raw_md.d 同名 md。返回描述。"""
+    import shutil
+    d = POSTS_DIR / bundle
+    raw = BASE / "raw_md.d" / f"{bundle}.md"
+    parts = []
+    if d.is_dir():
+        if not dry:
+            shutil.rmtree(d)
+        parts.append(f"删 {d.relative_to(BASE)}")
+    if raw.is_file():
+        if not dry:
+            raw.unlink()
+        parts.append(f"删 {raw.relative_to(BASE)}")
+    return "；".join(parts) or "（文件本就不存在）"
+
+
 def cmd_offline(conn, args):
-    """下线：bundle 注入 draft:true（构建不再重写它），DB 保留记录，站点不展示。"""
-    return _set_offline(conn, args.titles, 1, "下线")
+    """下线：从 md.d/posts 和 raw_md.d 删除文件（站点 404、流水线不再产出），
+    DB 保留记录（offline=1，内容可从 git 历史找回）。"""
+    rc = _set_offline(conn, args.titles, 1, "下线")
+    for t in args.titles:
+        r = conn.execute("SELECT bundle FROM articles WHERE title=? AND offline=1", (t,)).fetchone()
+        if r:
+            print(f"  {_purge_article_files(r['bundle'])}")
+    return rc
 
 
 def cmd_online(conn, args):
-    """恢复上线：清 offline 标记（bundle 的 draft 需手动或用 sync 后的构建处理）。"""
-    return _set_offline(conn, args.titles, 0, "上线")
+    """恢复上线：清 offline 标记。文件需重新走 collect/download/build（tmp 里放源文件）。"""
+    rc = _set_offline(conn, args.titles, 0, "上线")
+    for t in args.titles:
+        print(f"  提示：{t} 需重跑 collect→download→build --limit N 生成 bundle")
+    return rc
 
 
 def cmd_skip_en(conn, args):
