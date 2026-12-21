@@ -1,0 +1,484 @@
+#!/usr/bin/env python3.11
+# -*- coding: utf-8 -*-
+"""
+articles_db.py — 文章元数据 SQLite 数据库（data/articles.db）
+
+中文标题为主键，记录：bundle 目录、date、zh_url、zh_html、tags、locked；
+英文侧：en_title、en_slug、en_url、en_html、en_needs_translate。
+
+locked=1 的语义（由 build_md_d.py / 本脚本 sync 强制执行）：
+  - 不重新渲染其 HTML（bundle 内容冻结）
+  - zh_url 不变
+  - tags 不变
+
+子命令：
+  init                    建库建表
+  sync                    扫 md.d/posts 同步中文侧（新增插入 / 未锁定更新 / 锁定仅补空字段）
+  lock <title>            锁定文章（可多值）
+  unlock <title>          解锁
+  needs-translate         列出 en_needs_translate=1 的文章 JSON（供翻译脚本消费）
+  set-en <title> --slug S 写回英文侧并置 en_needs_translate=0
+  skip-en <title>         标记英文已处理但无需翻译（flag=0，不生成 en_url）
+  list [--all]            概要 / 明细
+  show <title>            单篇详情
+  stats                   统计
+
+用法：python3.11 scripts/articles_db.py <子命令> ...
+"""
+
+import argparse
+import json
+import re
+import sqlite3
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
+
+import yaml
+
+BASE = Path(__file__).resolve().parent.parent
+MD_DIR = BASE / "md.d"
+POSTS_DIR = MD_DIR / "posts"
+STATIC_DIR = MD_DIR / "static"
+EN_DIR = MD_DIR / "en"
+DATA_DIR = BASE / "data"
+DB_PATH = DATA_DIR / "articles.db"
+CONFIG_PATH = BASE / "config.toml"
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS articles (
+    title              TEXT PRIMARY KEY,          -- 中文标题
+    bundle             TEXT NOT NULL UNIQUE,       -- md.d/posts 目录名
+    date               TEXT,
+    zh_url             TEXT NOT NULL,              -- https://…/<slug-or-bundle>/
+    zh_html            TEXT NOT NULL,              -- md.d/posts/<bundle>/index.md
+    tags               TEXT,                       -- JSON 数组
+    locked             INTEGER NOT NULL DEFAULT 0, -- 1=冻结 URL/标签/渲染
+    en_title           TEXT,
+    en_slug            TEXT,
+    en_url             TEXT,                       -- https://…/en/<en_slug>.html
+    en_html            TEXT,                       -- static/en/<en_slug>.html
+    en_needs_translate INTEGER NOT NULL DEFAULT 1, -- 0=跳过后续全量机翻
+    updated_at         TEXT
+);
+
+-- 历史版本链：触发器在每次 INSERT/UPDATE/DELETE 时快照整行进 articles_history，
+-- version 按 title 递增；rollback 可把任意 title 恢复到任意 version 的快照。
+CREATE TABLE IF NOT EXISTS articles_history (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    title      TEXT NOT NULL,
+    version    INTEGER NOT NULL,                  -- 1=初始快照(INSERT 时行内容)，此后每次变更前旧行递增
+    event      TEXT NOT NULL,                     -- INSERT/UPDATE/RENAME/DELETE（触发本快照的动作）
+    snapshot   TEXT NOT NULL,                     -- 整行 JSON
+    changed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_hist_title ON articles_history(title, version);
+
+-- INSERT 时记 version 1（初始快照）；UPDATE/DELETE 记变更前旧行（回滚目标）。
+CREATE TRIGGER IF NOT EXISTS trg_articles_ins AFTER INSERT ON articles BEGIN
+    INSERT INTO articles_history(title, version, event, snapshot, changed_at)
+    VALUES (NEW.title, 1, 'INSERT',
+            json_object('title',NEW.title,'bundle',NEW.bundle,'date',NEW.date,'zh_url',NEW.zh_url,
+                        'zh_html',NEW.zh_html,'tags',NEW.tags,'locked',NEW.locked,'en_title',NEW.en_title,
+                        'en_slug',NEW.en_slug,'en_url',NEW.en_url,'en_html',NEW.en_html,
+                        'en_needs_translate',NEW.en_needs_translate,'updated_at',NEW.updated_at),
+            strftime('%Y-%m-%dT%H:%M:%SZ','now'));
+END;
+
+-- UPDATE 记变更前旧行，挂在 OLD.title 名下（改名时版本链归旧标题）。
+CREATE TRIGGER IF NOT EXISTS trg_articles_upd AFTER UPDATE ON articles BEGIN
+    INSERT INTO articles_history(title, version, event, snapshot, changed_at)
+    VALUES (OLD.title,
+            (SELECT COALESCE(MAX(version),0)+1 FROM articles_history WHERE title=OLD.title),
+            'UPDATE',
+            json_object('title',OLD.title,'bundle',OLD.bundle,'date',OLD.date,'zh_url',OLD.zh_url,
+                        'zh_html',OLD.zh_html,'tags',OLD.tags,'locked',OLD.locked,'en_title',OLD.en_title,
+                        'en_slug',OLD.en_slug,'en_url',OLD.en_url,'en_html',OLD.en_html,
+                        'en_needs_translate',OLD.en_needs_translate,'updated_at',OLD.updated_at),
+            strftime('%Y-%m-%dT%H:%M:%SZ','now'));
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_articles_del AFTER DELETE ON articles BEGIN
+    INSERT INTO articles_history(title, version, event, snapshot, changed_at)
+    VALUES (OLD.title,
+            (SELECT COALESCE(MAX(version),0)+1 FROM articles_history WHERE title=OLD.title),
+            'DELETE',
+            json_object('title',OLD.title,'bundle',OLD.bundle,'date',OLD.date,'zh_url',OLD.zh_url,
+                        'zh_html',OLD.zh_html,'tags',OLD.tags,'locked',OLD.locked,'en_title',OLD.en_title,
+                        'en_slug',OLD.en_slug,'en_url',OLD.en_url,'en_html',OLD.en_html,
+                        'en_needs_translate',OLD.en_needs_translate,'updated_at',OLD.updated_at),
+            strftime('%Y-%m-%dT%H:%M:%SZ','now'));
+END;
+"""
+
+
+def base_url() -> str:
+    try:
+        m = re.search(r'baseURL\s*=\s*"([^"]+)"', CONFIG_PATH.read_text(encoding="utf-8"))
+        if m:
+            return m.group(1)
+    except OSError:
+        pass
+    return "https://huyi1985.github.io/"
+
+
+def connect() -> sqlite3.Connection:
+    DATA_DIR.mkdir(exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SCHEMA)
+    return conn
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_fm(text: str) -> dict:
+    m = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return {}
+    try:
+        fm = yaml.safe_load(m.group(1))
+        return fm if isinstance(fm, dict) else {}
+    except yaml.YAMLError:
+        return {}
+
+
+def zh_url_for(fm: dict, bundle: str) -> str:
+    slug = str(fm.get("slug") or "").strip()
+    if slug:
+        return base_url() + slug.strip("/") + "/"
+    return base_url() + quote(bundle, safe="") + "/"
+
+
+def iter_published():
+    """产出 (bundle_dir, index_text, fm)。跳过无 index.md 的目录。"""
+    for d in sorted(POSTS_DIR.iterdir()):
+        idx = d / "index.md"
+        if not d.is_dir() or not idx.is_file():
+            continue
+        text = idx.read_text(encoding="utf-8", errors="replace")
+        yield d.name, text, parse_fm(text)
+
+
+def cmd_init(conn, args):
+    print(f"已建库：{DB_PATH}（表 articles 就绪）")
+    return 0
+
+
+def cmd_sync(conn, args):
+    cur = conn.cursor()
+    existing = {r["bundle"]: r for r in cur.execute("SELECT * FROM articles")}
+    title_owner = {r["title"]: r["bundle"] for r in existing.values()}
+    inserted = updated = frozen = skipped_draft = conflicts = 0
+    for bundle, text, fm in iter_published():
+        title = str(fm.get("title") or "").strip()
+        if not title:
+            print(f"  [SKIP] {bundle}：无 title")
+            continue
+        if fm.get("draft") is True:
+            skipped_draft += 1
+            continue
+        tags = fm.get("tags") or []
+        tags_json = json.dumps(list(tags), ensure_ascii=False)
+        date = str(fm.get("date") or "")[:10] or None
+        url = zh_url_for(fm, bundle)
+        rel_html = f"md.d/posts/{bundle}/index.md"
+        row = existing.get(bundle)
+        if row is None:
+            other = title_owner.get(title)
+            if other:
+                print(f"  [CONFLICT] 标题重复：{title!r} 已属于 {other}，跳过 {bundle}（请下线其一或改名）")
+                conflicts += 1
+                continue
+            cur.execute(
+                "INSERT INTO articles (title,bundle,date,zh_url,zh_html,tags,locked,en_needs_translate,updated_at)"
+                " VALUES (?,?,?,?,?,?,0,1,?)",
+                (title, bundle, date, url, rel_html, tags_json, now_iso()),
+            )
+            title_owner[title] = bundle
+            inserted += 1
+        elif row["locked"]:
+            # 锁定：url/tags/渲染冻结；只补未设置的 date
+            if row["date"] is None and date:
+                cur.execute("UPDATE articles SET date=?, updated_at=? WHERE bundle=?", (date, now_iso(), bundle))
+            frozen += 1
+        else:
+            unchanged = (row["title"] == title and row["date"] == date and row["zh_url"] == url
+                         and row["zh_html"] == rel_html and row["tags"] == tags_json)
+            if not unchanged:
+                cur.execute(
+                    "UPDATE articles SET title=?, date=?, zh_url=?, zh_html=?, tags=?, updated_at=? WHERE bundle=?",
+                    (title, date, url, rel_html, tags_json, now_iso(), bundle),
+                )
+                updated += 1
+            title_owner[title] = bundle
+    # 库里 bundle 已消失（被删 bundle）或已转 draft（下线）→ 删除记录
+    gone = [b for b in existing if not (POSTS_DIR / b).is_dir()]
+    offlined = []
+    for b in list(existing):
+        idx = POSTS_DIR / b / "index.md"
+        if idx.is_file() and parse_fm(idx.read_text(encoding="utf-8", errors="replace")).get("draft") is True:
+            offlined.append(b)
+    for b in gone + offlined:
+        cur.execute("DELETE FROM articles WHERE bundle=?", (b,))
+    conn.commit()
+    print(f"sync 完成：新增 {inserted}，更新 {updated}，锁定跳过 {frozen}，"
+          f"draft 跳过 {skipped_draft}，删除下线/孤儿 {len(gone) + len(offlined)}，标题冲突 {conflicts}")
+    return 0
+
+
+def _titles_arg(conn, titles):
+    rows = []
+    for t in titles:
+        r = conn.execute("SELECT * FROM articles WHERE title=?", (t,)).fetchone()
+        if r is None:
+            print(f"[WARN] 库中无此文：{t!r}", file=sys.stderr)
+        rows.append(r)
+    return rows
+
+
+def cmd_lock(conn, args):
+    rows = _titles_arg(conn, args.titles)
+    n = 0
+    for r in rows:
+        if r:
+            conn.execute("UPDATE articles SET locked=1, updated_at=? WHERE title=?", (now_iso(), r["title"]))
+            n += 1
+            print(f"  已锁定：{r['title']}")
+    conn.commit()
+    print(f"锁定 {n} 篇")
+    return 0 if n else 1
+
+
+def cmd_unlock(conn, args):
+    rows = _titles_arg(conn, args.titles)
+    n = 0
+    for r in rows:
+        if r:
+            conn.execute("UPDATE articles SET locked=0, updated_at=? WHERE title=?", (now_iso(), r["title"]))
+            n += 1
+            print(f"  已解锁：{r['title']}")
+    conn.commit()
+    return 0 if n else 1
+
+
+def cmd_needs_translate(conn, args):
+    rows = conn.execute(
+        "SELECT * FROM articles WHERE en_needs_translate=1 ORDER BY date DESC"
+    ).fetchall()
+    out = []
+    for r in rows:
+        bundle_dir = POSTS_DIR / r["bundle"]
+        idx = bundle_dir / "index.md"
+        body = ""
+        if idx.is_file():
+            t = idx.read_text(encoding="utf-8", errors="replace")
+            m = re.match(r"\A---\n.*?\n---\n", t, re.S)
+            body = t[m.end():] if m else t
+        out.append({
+            "title": r["title"], "bundle": r["bundle"],
+            "zh_url": r["zh_url"], "date": r["date"],
+            "tags": json.loads(r["tags"] or "[]"),
+            "body_md": body,
+        })
+    dest = Path(args.out) if args.out else None
+    payload = json.dumps(out, ensure_ascii=False, indent=1)
+    if dest:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(payload, encoding="utf-8")
+        print(f"待翻译 {len(out)} 篇 → {dest}")
+    else:
+        print(payload)
+    return 0
+
+
+def cmd_set_en(conn, args):
+    r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
+    if r is None:
+        print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
+        return 1
+    slug = args.slug.strip().strip("/")
+    en_url = base_url() + "en/" + slug + ".html"
+    en_html = f"static/en/{slug}.html"  # 项目根 static → 站点根 /en/（contentDir 模式下 md.d/static 映射 /static/）
+    conn.execute(
+        "UPDATE articles SET en_title=?, en_slug=?, en_url=?, en_html=?, en_needs_translate=0, updated_at=?"
+        " WHERE title=?",
+        (args.en_title, slug, en_url, en_html, now_iso(), args.title),
+    )
+    conn.commit()
+    print(f"  EN 就绪：{args.title} → {en_url}")
+    return 0
+
+
+def cmd_set_page(conn, args):
+    """翻译完成后：写 md.d/en/<slug>.md 页面 + 回填中文 bundle 的 url_en + 登记英文侧。
+    页面走 Hugo content（/en/<slug>/ URL），自动被默认 sitemap.xml/sitemap.txt 收录。"""
+    r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
+    if r is None:
+        print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
+        return 1
+    slug = args.slug.strip().strip("/")
+    body = Path(args.body_file).read_text(encoding="utf-8")
+    src_url = r["zh_url"]
+    # 正文相对图（imgN.ext）→ 中文页绝对 URL（en 页在 /en/ 下，相对引用会失效）
+    body = re.sub(r'(!\[[^\]]*\]\()(img[^)]+\))',
+                  lambda m: m.group(1) + src_url + m.group(2), body)
+    fm = [f"title: {args.en_title}", f"date: '{args.date or r['date']}'",
+          f"url: /en/{slug}/", f"url_zh: {src_url}"]
+    page = EN_DIR / f"{slug}.md"
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text("---\n" + "\n".join(fm) + "\n---\n\n" + body.lstrip("\n"), encoding="utf-8")
+    en_url = base_url() + "en/" + slug + "/"
+    # 回填中文 bundle frontmatter 的 url_en（模板语言跳转用）
+    idx = POSTS_DIR / r["bundle"] / "index.md"
+    if idx.is_file():
+        t = idx.read_text(encoding="utf-8")
+        if re.search(r"(?m)^url_en:", t):
+            t = re.sub(r"(?m)^url_en:.*$", f"url_en: {en_url}", t)
+        else:
+            t = re.sub(r"(?m)^(slug:.*)$", rf"\g<1>\nurl_en: {en_url}", t, count=1)
+            if not re.search(r"(?m)^slug:", t):
+                mm = re.match(r"\A---\n(.*?)\n---\n", t, re.S)
+                t = "---\n" + mm.group(1) + f"\nurl_en: {en_url}\n---\n" + t[mm.end():]
+        idx.write_text(t, encoding="utf-8")
+    conn.execute(
+        "UPDATE articles SET en_title=?, en_slug=?, en_url=?, en_html=?, en_needs_translate=0, updated_at=?"
+        " WHERE title=?",
+        (args.en_title, slug, en_url, f"md.d/en/{slug}.md", now_iso(), args.title),
+    )
+    conn.commit()
+    print(f"  EN 页面就绪：{page} → {en_url}")
+    return 0
+
+
+def cmd_skip_en(conn, args):
+    r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
+    if r is None:
+        print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
+        return 1
+    conn.execute("UPDATE articles SET en_needs_translate=0, updated_at=? WHERE title=?", (now_iso(), args.title))
+    conn.commit()
+    print(f"  已标记跳过翻译：{args.title}")
+    return 0
+
+
+def cmd_list(conn, args):
+    if args.all:
+        rows = conn.execute("SELECT * FROM articles ORDER BY date DESC").fetchall()
+        print(json.dumps([dict(r) for r in rows], ensure_ascii=False, indent=1))
+        return 0
+    n = conn.execute("SELECT COUNT(*) c FROM articles").fetchone()["c"]
+    locked = conn.execute("SELECT COUNT(*) c FROM articles WHERE locked=1").fetchone()["c"]
+    need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1").fetchone()["c"]
+    print(f"文章 {n} 篇（锁定 {locked}，待翻译 {need}）→ {DB_PATH}")
+    return 0
+
+
+def cmd_show(conn, args):
+    r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
+    if r is None:
+        print(f"[ERROR] 无此文：{args.title!r}", file=sys.stderr)
+        return 1
+    print(json.dumps(dict(r), ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_history(conn, args):
+    rows = conn.execute(
+        "SELECT version, event, changed_at, snapshot FROM articles_history WHERE title=? ORDER BY version",
+        (args.title,),
+    ).fetchall()
+    if not rows:
+        print(f"[ERROR] 无历史记录：{args.title!r}", file=sys.stderr)
+        return 1
+    out = []
+    for r in rows:
+        s = json.loads(r["snapshot"])
+        out.append({"version": r["version"], "event": r["event"], "changed_at": r["changed_at"],
+                    "zh_url": s.get("zh_url"), "tags": json.loads(s.get("tags") or "[]"),
+                    "en_needs_translate": s.get("en_needs_translate")})
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_rollback(conn, args):
+    """把 title 恢复到指定 version 的快照（默认=最近变更前状态，即 MAX(version)）。"""
+    if args.version is None:
+        r = conn.execute("SELECT MAX(version) v FROM articles_history WHERE title=?", (args.title,)).fetchone()
+        ver = r["v"]
+    else:
+        ver = args.version
+    if ver is None:
+        print(f"[ERROR] 无历史记录：{args.title!r}", file=sys.stderr)
+        return 1
+    h = conn.execute("SELECT snapshot FROM articles_history WHERE title=? AND version=?",
+                     (args.title, ver)).fetchone()
+    if h is None:
+        print(f"[ERROR] {args.title!r} 无 version {ver}", file=sys.stderr)
+        return 1
+    s = json.loads(h["snapshot"])
+    # 快照里的 title 可能与查询参数不同（改名发生在其后）；主键用快照值
+    target = s["title"]
+    cols = ["bundle", "date", "zh_url", "zh_html", "tags", "locked", "en_title",
+            "en_slug", "en_url", "en_html", "en_needs_translate"]
+    vals = [s.get(c) for c in cols]
+    exists = conn.execute("SELECT 1 FROM articles WHERE title=?", (target,)).fetchone()
+    if exists:
+        conn.execute(f"UPDATE articles SET {','.join(c+'=?' for c in cols)}, updated_at=? WHERE title=?",
+                     vals + [now_iso(), target])
+    else:
+        # 被 DELETE 掉后复活；bundle 若已被别的记录占用则让位报错
+        clash = conn.execute("SELECT title FROM articles WHERE bundle=?", (s["bundle"],)).fetchone()
+        if clash:
+            print(f"[ERROR] bundle {s['bundle']!r} 已被 {clash[0]!r} 占用，无法复活 {target!r}", file=sys.stderr)
+            return 1
+        conn.execute("INSERT INTO articles (title," + ",".join(cols) + ",updated_at) VALUES (?,?,?," +
+                     "?," * (len(cols) - 1) + "?)", [target] + vals + [now_iso()])
+    conn.commit()
+    print(f"已回滚：{target!r} → version {ver}")
+    return 0
+
+
+def cmd_stats(conn, args):
+    total = conn.execute("SELECT COUNT(*) c FROM articles").fetchone()["c"]
+    locked = conn.execute("SELECT COUNT(*) c FROM articles WHERE locked=1").fetchone()["c"]
+    translated = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_url IS NOT NULL").fetchone()["c"]
+    need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1").fetchone()["c"]
+    print(json.dumps({"total": total, "locked": locked, "translated": translated, "needs_translate": need},
+                     ensure_ascii=False))
+    return 0
+
+
+def main() -> int:
+    global DB_PATH
+    ap = argparse.ArgumentParser(description="文章元数据数据库")
+    ap.add_argument("--db", default=str(DB_PATH), help="数据库路径（默认 data/articles.db）")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init")
+    sub.add_parser("sync")
+    p = sub.add_parser("lock"); p.add_argument("titles", nargs="+")
+    p = sub.add_parser("unlock"); p.add_argument("titles", nargs="+")
+    p = sub.add_parser("needs-translate"); p.add_argument("--out")
+    p = sub.add_parser("set-page"); p.add_argument("title"); p.add_argument("--slug", required=True); p.add_argument("--en-title", dest="en_title", required=True); p.add_argument("--body-file", dest="body_file", required=True); p.add_argument("--date")
+    p = sub.add_parser("set-en"); p.add_argument("title"); p.add_argument("--slug", required=True); p.add_argument("--en-title", dest="en_title", required=True)
+    p = sub.add_parser("skip-en"); p.add_argument("title")
+    p = sub.add_parser("list"); p.add_argument("--all", action="store_true")
+    p = sub.add_parser("show"); p.add_argument("title")
+    p = sub.add_parser("history"); p.add_argument("title")
+    p = sub.add_parser("rollback"); p.add_argument("title"); p.add_argument("--version", type=int)
+    sub.add_parser("stats")
+    args = ap.parse_args()
+    DB_PATH = Path(args.db)
+    conn = connect()
+    try:
+        fn = globals()[f"cmd_{args.cmd.replace('-', '_')}"]
+        return fn(conn, args)
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

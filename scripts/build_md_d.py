@@ -57,7 +57,9 @@ NEW_IMG = re.compile(r'^img\d+\.(?:png|jpe?g|webp|gif|bmp|svg)$', re.I)
 # 本地图源：raw_md.d/ 下与文章同级的 md/图文件（download_images 未本地化的遗留）
 LOCAL_SRC_DIRS = (RAW_DIR,)
 
-FRONT_KEYS = ("title", "date", "tags", "draft")  # 只保留这些；去 source
+FRONT_KEYS = ("title", "date", "tags", "draft", "slug", "url_en")  # 只保留这些；去 source
+# 锁定文章（data/articles.db locked=1）：不重渲染、URL/标签冻结——见 load_locked
+DB_PATH = BASE / "data" / "articles.db"
 
 # 黑名单：filename.md → description（不发布的文章）
 BLACKLIST_PATH = BASE / "config.d" / "blacklist.yaml"
@@ -119,6 +121,23 @@ def load_blacklist() -> set[str]:
 def load_freeze() -> set[str]:
     """冻结名单：命中则流水线不改写正文（只规整 frontmatter + 注 draft）。返回 stem 集合。"""
     return _load_name_list(FREEZE_PATH)
+
+
+def load_locked() -> set[str]:
+    """锁定文章（data/articles.db locked=1）→ bundle 目录名集合。
+    命中即：bundle 完整保留（不重写 index.md、不清理），URL/标签/正文全部冻结。"""
+    if not DB_PATH.is_file():
+        return set()
+    try:
+        import sqlite3
+        con = sqlite3.connect(DB_PATH)
+        try:
+            return {r[0] for r in con.execute("SELECT bundle FROM articles WHERE locked=1")}
+        finally:
+            con.close()
+    except Exception as e:
+        log(f"[WARN] 读取 {DB_PATH} 失败：{e}（本轮无锁定保护）")
+        return set()
 
 
 def load_keywords() -> list[str]:
@@ -283,9 +302,11 @@ def main() -> int:
 
     blacklist = load_blacklist()
     freeze = load_freeze()
+    locked = load_locked()
     keywords = load_keywords()
     log(f"黑名单：{len(blacklist)} 个" if blacklist else "黑名单：空")
     log(f"冻结名单：{len(freeze)} 个" if freeze else "冻结名单：空")
+    log(f"锁定文章（db locked=1）：{len(locked)} 篇" if locked else "锁定文章：无")
     log(f"关键词词典：{len(keywords)} 个" if keywords else "关键词词典：空")
 
     mds = sorted(RAW_DIR.glob("*.md"))
@@ -323,10 +344,16 @@ def main() -> int:
 
     posts_dir = MD_DIR / "posts"
     if not args.dry_run:
-        # 全量：清空 md.d/posts（保留 static/）
+        # 全量：清空 md.d/posts（保留 static/ 与锁定 bundle——locked=1 不重渲染）
         if args.limit == 0:
             if posts_dir.exists():
-                shutil.rmtree(posts_dir)
+                if locked:
+                    for d in posts_dir.iterdir():
+                        if d.is_dir() and d.name not in locked:
+                            shutil.rmtree(d)
+                    log(f"全量清空：保留锁定 bundle {len([d for d in posts_dir.iterdir() if d.is_dir()])} 个")
+                else:
+                    shutil.rmtree(posts_dir)
         elif args.revert:
             for md in mds:
                 if md.name in (w.name for w in window):
@@ -351,6 +378,10 @@ def main() -> int:
         content = md.read_text(encoding="utf-8", errors="replace")
         fm, body = parse_front(content)
         stem = md.stem
+        if stem in locked:
+            # 锁定：bundle 原样保留，不重写 index.md（URL/标签/正文冻结）
+            moved += 1
+            continue
         bundle = posts_dir / stem
         is_freeze = stem in freeze
         is_draft = stem in blacklist or is_ref_title(fm.get("title"))
