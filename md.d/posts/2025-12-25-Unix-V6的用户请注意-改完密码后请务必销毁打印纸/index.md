@@ -3,20 +3,19 @@ title: Unix V6的用户请注意：改完密码后请务必销毁打印纸
 date: '2025-12-25'
 tags:
 - Unix
-- terminal
+- 终端
 - bash
-- command
-- input
-- bell-labs
-- source-code
-- code
-- parameter
-- character
+- 命令
+- 输入
+- 贝尔实验室
+- 源代码
+- 代码
+- 参数
+- 字符
 - Web
 - SQL
 - MySQL
-- programmer
-slug: unix-v6-user-password-change-print-paper-destruction
+- 程序员
 ---
 
 # Unix V6的用户请注意：改完密码后请务必销毁打印纸

@@ -4,7 +4,6 @@ date: '2025-05-22'
 tags:
 - Web
 - nc
-slug: lincoln-presidential-portrait-bill
 ---
 
 # 一张印着林肯总统肖像的药品账单

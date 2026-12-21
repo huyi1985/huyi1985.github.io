@@ -4,17 +4,16 @@ date: '2025-11-19'
 tags:
 - man
 - BASIC
-- compiler
-- computer
+- 编译器
+- 计算机
 - PC
-- machine
+- 机器
 - Web
 - AI
-- model
-- compilation
-- development
-- programmer
-slug: fc-game-bomb-man-history-and-72-hour-extreme-programming
+- 模型
+- 编译
+- 开发
+- 程序员
 ---
 
 # FC游戏“炸弹人”的前世与72小时极限编程

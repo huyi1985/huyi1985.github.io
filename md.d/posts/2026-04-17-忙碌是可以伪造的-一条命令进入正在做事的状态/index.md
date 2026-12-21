@@ -3,29 +3,28 @@ title: 忙碌是可以伪造的，一条命令进入正在做事的状态
 date: '2026-04-17'
 tags:
 - kernel
-- terminal
-- command
-- file
-- output
-- signal
-- programming-language
+- 终端
+- 命令
+- 文件
+- 输出
+- 信号
+- 编程语言
 - Go
-- parameter
-- integer
-- character
-- string
-- server
+- 参数
+- 整数
+- 字符
+- 字符串
+- 服务器
 - HTTP
 - HTTPS
 - TCP
-- browser
+- 浏览器
 - Web
 - GitHub
 - AI
 - Git
-- compilation
-- software
-slug: busy-is-fake-a-command-to-enter-doing-state
+- 编译
+- 软件
 ---
 
 # 忙碌是可以伪造的，一条命令进入正在做事的状态

@@ -3,16 +3,15 @@ title: Gabe Newell 认为，人工智能工具将导致一种“有趣的情况�
 date: '2025-08-25'
 tags:
 - DEC
-- code
+- 代码
 - PC
-- machine
+- 机器
 - HTTP
 - HTTPS
 - AI
-- artificial-intelligence
-- machine-learning
-- development
-slug: gabe-newell-ai-tools-developers
+- 人工智能
+- 机器学习
+- 开发
 ---
 
 # Gabe Newell 认为，人工智能工具将导致一种“有趣的情况”，即那些不懂编程的人会比那些已经从事编程十年的人成为“更有效、更有价值的开发者”

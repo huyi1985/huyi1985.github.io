@@ -2,15 +2,14 @@
 title: 搜索“忽略”一词就能让Google“开天窗”
 date: '2026-05-23'
 tags:
-- instruction
-- input
+- 指令
+- 输入
 - Go
 - Web
-- page
+- 页面
 - vi
-- data
+- 数据
 - AI
-slug: suo-yin-guo-yi-ci-jie-neng-rang-google-kai-tian-chuang
 ---
 
 # 搜索“忽略”一词就能让Google“开天窗”

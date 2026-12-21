@@ -2,20 +2,19 @@
 title: 20241116 一个神奇的网站 0.30000000000000004.com
 date: '2025-02-04'
 tags:
-- programming-language
+- 编程语言
 - Java
 - JavaScript
-- code
-- computer
+- 代码
+- 计算机
 - HTTP
 - HTTPS
 - IP
-- browser
-- website
+- 浏览器
+- 网站
 - cat
-- development
-- engineer
-slug: yige-shenqi-de-wangzhan
+- 开发
+- 工程师
 ---
 
 在计算 `0.1 + 0.2 = ` 时，计算机（编程语言）给出的结果往往是 `0.30000000000000004` 而不是 `0.3`。

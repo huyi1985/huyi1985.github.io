@@ -5,14 +5,13 @@ tags:
 - man
 - DEC
 - Go
-- character
+- 字符
 - Web
-- open-source
+- 开源
 - AI
-- large-model
-- model
-- development
-slug: decoy-font-ai-deception
+- 大模型
+- 模型
+- 开发
 ---
 
 # Decoy Font：一款专门“欺骗”AI的字体

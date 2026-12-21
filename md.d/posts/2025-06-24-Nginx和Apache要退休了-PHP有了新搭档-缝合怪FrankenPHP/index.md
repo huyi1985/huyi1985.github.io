@@ -2,32 +2,31 @@
 title: Nginx和Apache要退休了？PHP有了新搭档：缝合怪FrankenPHP！
 date: '2025-06-24'
 tags:
-- process
+- 进程
 - bash
-- command
-- signal
+- 命令
+- 信号
 - PHP
 - Go
-- code
-- interpreter
-- memory
-- server
-- performance
-- optimization
+- 代码
+- 解释器
+- 内存
+- 服务器
+- 性能
+- 优化
 - HTTP
 - HTTPS
 - Web
 - API
 - GitHub
-- community
+- 社区
 - nc
 - vi
-- data
+- 数据
 - Git
-- build
-- development
-- engineer
-slug: nginx-apache-retirement-frankenphp
+- 构建
+- 开发
+- 工程师
 ---
 
 # Nginx和Apache要退休了？PHP有了新搭档：缝合怪FrankenPHP！

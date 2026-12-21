@@ -6,7 +6,6 @@ tags:
 - HTTPS
 - Web
 draft: true
-slug: ref
 ---
 
 https://news.web.nhk/newsweb/na/nd-20261022de63324

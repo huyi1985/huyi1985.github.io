@@ -3,13 +3,12 @@ title: sudo一下得到想要的，Logo为何是三明治
 date: '2026-08-17'
 tags:
 - Linux
-- command
+- 命令
 - Go
-- internet
-- network
-- programmer
+- 互联网
+- 网络
+- 程序员
 draft: true
-slug: sudo-yixiangyaode-logoweihansandwich
 ---
 
 # sudo一下得到想要的，Logo为何是三明治

@@ -2,21 +2,20 @@
 title: Ref
 date: '2026-03-23'
 tags:
-- path
-- input
-- signal
-- algorithm
-- loop
-- computer
-- optimization
+- 路径
+- 输入
+- 信号
+- 算法
+- 循环
+- 计算机
+- 优化
 - HTTP
 - HTTPS
 - IP
 - AI
-- model
-- build
+- 模型
+- 构建
 draft: true
-slug: ref
 ---
 
 https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf

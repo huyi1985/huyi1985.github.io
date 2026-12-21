@@ -2,22 +2,21 @@
 title: 微信到底该不该用SQLite？有时候访问数据库反倒比读写文件更快？
 date: '2026-07-14'
 tags:
-- command
-- file
-- filesystem
-- path
-- syscall
-- type
-- binary
-- storage
-- performance
-- optimization
+- 命令
+- 文件
+- 文件系统
+- 路径
+- 系统调用
+- 类型
+- 二进制
+- 存储
+- 性能
+- 优化
 - Web
-- database
+- 数据库
 - SQL
-- data
-- development
-slug: weixin-dao-di-gai-bu-gai-yong-sqlite-you-shi-hou-fang-wen-sh
+- 数据
+- 开发
 ---
 
 # 微信到底该不该用SQLite？有时候访问数据库反倒比读写文件更快？

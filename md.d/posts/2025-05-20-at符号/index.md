@@ -9,7 +9,7 @@ tags:
 - code
 - include
 - ASCII
-- internet
+- 互联网
 - HTTP
 - HTTPS
 - IP
@@ -21,7 +21,6 @@ tags:
 - AI
 - Mac
 - Git
-slug: at-symbol
 ---
 
 从宗教，到大航海贸易，互联网时代，社交媒体时代，到AI时代

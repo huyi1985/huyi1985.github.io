@@ -3,21 +3,20 @@ title: IT术语中的低俗词语①：promiscuous
 date: '2025-09-16'
 tags:
 - Linux
-- kernel
-- command
-- source-code
-- code
-- stack
-- machine
-- network
+- 内核
+- 命令
+- 源代码
+- 代码
+- 栈
+- 机器
+- 网络
 - TCP
 - Web
 - vi
-- data
+- 数据
 - Mac
-- debug
-- development
-slug: it-terms-vulgar-words-promiscuous
+- 调试
+- 开发
 ---
 
 # IT术语中的低俗词语①：promiscuous

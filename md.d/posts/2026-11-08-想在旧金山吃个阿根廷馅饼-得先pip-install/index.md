@@ -2,27 +2,26 @@
 title: 想在旧金山吃个阿根廷馅饼，得先pip install？
 date: '2026-11-08'
 tags:
-- terminal
+- 终端
 - bash
-- command
-- command-line
-- file
+- 命令
+- 命令行
+- 文件
 - Python
 - Go
-- code
+- 代码
+- 编译器
 - compiler
-- compiler
-- parameter
-- character
+- 参数
+- 字符
 - ASCII
 - TCP
 - IP
-- browser
+- 浏览器
 - Web
 - nc
-- compilation
-- programmer
-slug: xiang-zai-jiu-jin-shan-chi-ge-a-gen-ting-xian-pai-de-xian-pa
+- 编译
+- 程序员
 ---
 
 # 想在旧金山吃个阿根廷馅饼，得先pip install？

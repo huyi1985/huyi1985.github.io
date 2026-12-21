@@ -2,19 +2,18 @@
 title: Ref 明文密码是否会显示在纸上
 date: '2025-12-25'
 tags:
-- command
-- command-line
-- file
-- input
+- 命令
+- 命令行
+- 文件
+- 输入
 - man
-- code
-- parameter
-- character
-- string
+- 代码
+- 参数
+- 字符
+- 字符串
 - IP
-- model
+- 模型
 draft: true
-slug: mingwenmima-shifouhui-xianshi-zai-zhi-shang
 ---
 
 柯林翰 一切都是纸

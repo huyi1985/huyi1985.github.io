@@ -2,9 +2,8 @@
 title: 术语趣谈00：从酉矩阵到无限的 Ctrl-Z-huyi-MacBook-home
 date: '2025-02-11'
 tags:
-- computer
+- 计算机
 draft: true
-slug: shuyu-qu-tan-00-cong-you-ju-zhen-dao-wuxian-de-ctrl-z-huyi-m
 ---
 
 我第一次接触“酉矩阵”这个术语是在翻译《图解量子计算机》的时候。巧的是，还没有理解“酉”字从何而来，又来了个“辛矩阵”。

@@ -23,7 +23,6 @@ tags:
 - Windows
 - Mac
 - Git
-slug: paper-clip-transcript
 ---
 
 # Paper Clip/Transcript

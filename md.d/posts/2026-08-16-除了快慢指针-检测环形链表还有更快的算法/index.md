@@ -2,13 +2,12 @@
 title: 除了快慢指针，检测环形链表还有更快的算法
 date: '2026-08-16'
 tags:
-- code
-- integer
-- pointer
-- algorithm
-- loop
+- 代码
+- 整数
+- 指针
+- 算法
+- 循环
 draft: true
-slug: faster-algorithm-to-detect-circular-linked-list
 ---
 
 # 除了快慢指针，检测环形链表还有更快的算法

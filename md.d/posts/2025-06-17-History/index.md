@@ -3,16 +3,16 @@ title: History
 date: '2025-06-17'
 tags:
 - Unix
-- operating-system
-- process
+- 操作系统
+- 进程
 - shell
-- command
-- file
-- filesystem
+- 命令
+- 文件
+- 文件系统
 - man
-- syscall
+- 系统调用
 - Bell Labs
-- bell-labs
+- 贝尔实验室
 - Ken Thompson
 - Dennis Ritchie
 - Brian Kernighan
@@ -21,21 +21,21 @@ tags:
 - PDP-7
 - PDP-11
 - DEC
-- time-sharing
+- 分时系统
 - time-sharing
 - Go
-- assembly
+- 汇编语言
+- 代码
 - code
-- code
+- 解释器
 - interpreter
-- interpreter
-- function
-- type
-- memory
-- computer
-- device
-- machine
-- performance
+- 函数
+- 类型
+- 内存
+- 计算机
+- 设备
+- 机器
+- 性能
 - HTTP
 - HTTPS
 - IP
@@ -46,13 +46,12 @@ tags:
 - nc
 - bat
 - vi
-- index
+- 索引
 - AI
 - Mac
 - Git
-- compilation
-- development
-slug: history
+- 编译
+- 开发
 ---
 
 有人曾问 Ken Thompson：“如果能重来一次，你会怎么重新设计 UNIX？”  

@@ -6,7 +6,6 @@ tags:
 - HTTPS
 - vi
 draft: true
-slug: ref
 ---
 
 https://www.mondo2000.com/the-inspiration-for-hypercard/ The Psychedelic Inspiration For Hypercard

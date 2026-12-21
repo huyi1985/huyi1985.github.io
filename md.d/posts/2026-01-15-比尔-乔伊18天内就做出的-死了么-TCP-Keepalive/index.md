@@ -4,25 +4,24 @@ date: '2026-01-15'
 tags:
 - Unix
 - BSD
-- command
+- 命令
 - DEC
-- code
-- function
-- parameter
+- 代码
+- 函数
+- 参数
 - return
-- type
-- pointer
+- 类型
+- 指针
 - PC
-- internet
+- 互联网
 - Internet
-- network
+- 网络
 - TCP
 - Web
 - vi
-- data
-- compilation
-- programmer
-slug: bill-joy-dead-in-18-days-tcp-keepalive
+- 数据
+- 编译
+- 程序员
 ---
 
 # 比尔·乔伊18天内就做出的“死了么”：TCP Keepalive

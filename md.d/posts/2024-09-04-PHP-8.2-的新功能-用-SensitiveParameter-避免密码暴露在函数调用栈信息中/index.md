@@ -2,25 +2,24 @@
 title: PHP 8.2 的新功能——用 SensitiveParameter 避免密码暴露在函数调用栈信息中
 date: '2024-09-04'
 tags:
-- output
+- 输出
 - PHP
 - Go
 - code
-- function
-- parameter
+- 函数
+- 参数
 - main
-- stack
-- algorithm
+- 栈
+- 算法
 - IP
 - tac
 - nc
-- database
+- 数据库
 - SQL
 - MySQL
-- data
+- 数据
 - AI
-- debug
-slug: php-8-2-new-features-sensitiveparameter-avoid-password-expos
+- 调试
 ---
 
 我们知道，若 PHP 的程序异常退出，就会输出函数调用栈信息（stack trace）。信息中列出了每一次函数调用，从产生异常的最内层函数开始，到调用这个函数的函数，再到更外层的函数，逐级向外，一直到虚拟的 `main()` 函数为止。其间每一个函数的名字和参数都会被打印出来，以便于调试和排查问题。

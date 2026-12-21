@@ -4,14 +4,13 @@ date: '2024-08-16'
 tags:
 - Linux
 - bash
-- command
-- processor
+- 命令
+- 处理器
 - vi
 - Apple
 - Mac
 - macOS
-- software
-slug: tart-virtualization-tool-for-apple-silicon
+- 软件
 ---
 
 前一阵，单位好不容易“开恩”，给我把使用了多年的 Intel MacBook 换成了 M3 的 MacBook。

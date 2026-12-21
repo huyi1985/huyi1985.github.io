@@ -5,21 +5,20 @@ tags:
 - Unix
 - Linux
 - BSD
-- operating-system
-- kernel
-- command
+- 操作系统
+- 内核
+- 命令
 - man
-- source-code
-- code
-- network
+- 源代码
+- 代码
+- 网络
 - Web
 - vi
-- data
+- 数据
 - Windows
 - Mac
 - macOS
-- compilation
-slug: it-terms-slang-quickie-in-ping-source-code
+- 编译
 ---
 
 # IT术语中的低俗词语②：早期ping命令源代码中的quickie

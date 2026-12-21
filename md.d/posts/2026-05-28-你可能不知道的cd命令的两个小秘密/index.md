@@ -5,37 +5,36 @@ tags:
 - Unix
 - Linux
 - BSD
-- kernel
-- process
+- 内核
+- 进程
 - shell
-- command
-- file
-- path
-- input
+- 命令
+- 文件
+- 路径
+- 输入
 - man
-- syscall
+- 系统调用
 - Ken Thompson
 - Dennis Ritchie
 - PDP-7
 - V7
-- programming-language
-- source-code
-- code
-- interpreter
-- function
-- parameter
-- syntax
-- character
-- string
-- memory
-- machine
+- 编程语言
+- 源代码
+- 代码
+- 解释器
+- 函数
+- 参数
+- 语法
+- 字符
+- 字符串
+- 内存
+- 机器
 - HTTP
 - HTTPS
 - GitHub
 - nc
 - AI
 - Git
-slug: two-little-secrets-of-cd-command
 ---
 
 # 你可能不知道的cd命令的两个小秘密

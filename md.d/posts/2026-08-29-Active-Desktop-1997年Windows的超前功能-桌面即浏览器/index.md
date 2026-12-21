@@ -2,15 +2,14 @@
 title: Active Desktop：1997年Windows的超前功能，桌面即浏览器
 date: '2026-08-29'
 tags:
-- internet
-- browser
+- 互联网
+- 浏览器
 - Web
 - vi
 - Windows
-- microsoft
+- 微软
 - Windows XP
 - Windows 7
-slug: active-desktop-1997-windows-feature
 ---
 
 # Active Desktop：1997年Windows的超前功能，桌面即浏览器

@@ -5,10 +5,9 @@ tags:
 - man
 - IP
 - vi
-- data
+- 数据
 - AI
-- engineer
-slug: pigeon-transmits-ip-packets
+- 工程师
 ---
 
 # 愚人节的玩笑成真了，鸽子真能传送IP数据包

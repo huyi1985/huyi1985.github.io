@@ -2,20 +2,19 @@
 title: 跨越数百年的巧合：Python 选中 @ 符号表示矩阵乘法
 date: '2025-05-23'
 tags:
-- input
+- 输入
 - Python
 - PHP
+- 代码
 - code
-- code
-- function
-- type
-- network
+- 函数
+- 类型
+- 网络
 - Web
 - nc
-- neural-network
-- programmer
+- 神经网络
+- 程序员
 draft: true
-slug: cross-century-coincidence-python-selects-at-symbol-for-matri
 ---
 
 # 跨越数百年的巧合：Python 选中 @ 符号表示矩阵乘法

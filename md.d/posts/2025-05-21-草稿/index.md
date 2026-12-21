@@ -3,11 +3,10 @@ title: 草稿
 date: '2025-05-21'
 tags:
 - Python
-- internet
-- community
+- 互联网
+- 社区
 - nc
 draft: true
-slug: cao-gang
 ---
 
 >PEP，全称是 PythonEnhancementProposal（Python 增强提案），是 Python 社区用来提出新特性、改进现有机制或记录设计决策的一种正式文档。

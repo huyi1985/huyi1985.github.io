@@ -2,16 +2,15 @@
 title: 作为一名扛着Osborne电脑的战地记者，我是如何早于著名法新社的同行发布重大新闻的
 date: '2025-08-03'
 tags:
-- heap
-- processor
-- computer
-- device
-- machine
+- 堆
+- 处理器
+- 计算机
+- 设备
+- 机器
 - vi
-- data
-- development
-- software
-slug: as-a-war-reporter-with-osborne-computer-how-i-reported-major
+- 数据
+- 开发
+- 软件
 ---
 
 我叫David Kline，是一名自由记者。

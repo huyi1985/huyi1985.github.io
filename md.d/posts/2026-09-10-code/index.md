@@ -4,18 +4,17 @@ date: '2026-09-10'
 tags:
 - Java
 - JavaScript
-- code
-- function
-- parameter
-- syntax
-- character
-- string
+- 代码
+- 函数
+- 参数
+- 语法
+- 字符
+- 字符串
 - IP
-- browser
+- 浏览器
 - HTML
 - nc
 draft: true
-slug: code-java-js-syntax
 ---
 
 ```javascript

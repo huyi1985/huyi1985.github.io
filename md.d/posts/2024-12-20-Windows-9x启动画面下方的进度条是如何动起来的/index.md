@@ -2,22 +2,21 @@
 title: Windows 9x启动画面下方的进度条是如何动起来的
 date: '2024-12-20'
 tags:
-- command
-- file
-- output
+- 命令
+- 文件
+- 输出
 - Go
-- byte
-- loop
-- storage
-- computer
+- 字节
+- 循环
+- 存储
+- 计算机
 - PC
 - Web
 - head
-- data
+- 数据
 - Windows
-- microsoft
-- programmer
-slug: windows-9x-boot-progress-bar-animation
+- 微软
+- 程序员
 ---
 
 # Windows 9x启动画面下方的进度条是如何动起来的

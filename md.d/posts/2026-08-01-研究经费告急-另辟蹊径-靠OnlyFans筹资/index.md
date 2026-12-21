@@ -3,10 +3,9 @@ title: 研究经费告急，另辟蹊径，靠OnlyFans筹资
 date: '2026-08-01'
 tags:
 - Go
-- device
+- 设备
 - ARM
-- internet
-slug: funding-crisis-onlyfans
+- 互联网
 ---
 
 # 研究经费告急，另辟蹊径，靠OnlyFans筹资

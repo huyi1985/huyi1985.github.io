@@ -2,22 +2,21 @@
 title: 一个神秘的波斯语数字电台在伊朗战争期间进行广播。
 date: '2026-03-25'
 tags:
-- terminal
-- instruction
-- file
+- 终端
+- 指令
+- 文件
 - man
-- signal
+- 信号
 - signal
 - Go
-- code
-- device
-- internet
-- network
+- 代码
+- 设备
+- 互联网
+- 网络
 - HTTP
 - HTTPS
-- community
+- 社区
 - tac
-slug: mysterious-persian-numeric-radio-broadcast-iran-war
 ---
 
 # 一个神秘的波斯语数字电台在伊朗战争期间进行广播。

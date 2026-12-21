@@ -3,19 +3,18 @@ title: Linux给引入AI生成代码立规矩：可以用AI，但别想甩锅
 date: '2026-04-13'
 tags:
 - Linux
-- kernel
-- code
-- compiler
+- 内核
+- 代码
+- 编译器
 - Web
-- open-source
-- community
+- 开源
+- 社区
 - vi
 - AI
-- model
-- compilation
-- development
-- engineer
-slug: linux-ai-code-guidelines
+- 模型
+- 编译
+- 开发
+- 工程师
 ---
 
 # Linux给引入AI生成代码立规矩：可以用AI，但别想甩锅

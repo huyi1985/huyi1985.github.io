@@ -2,21 +2,20 @@
 title: SQLite 之父打造出了一个绝对自由的软件世界
 date: '2024-07-30'
 tags:
-- source-code
-- code
-- syntax
-- storage
-- computer
+- 源代码
+- 代码
+- 语法
+- 存储
+- 计算机
 - IP
-- open-source
-- database
+- 开源
+- 数据库
 - SQL
-- data
+- 数据
 - Git
-- version-control
-- development
-- software
-slug: sqlite-father-creates-absolute-free-software-world
+- 版本控制
+- 开发
+- 软件
 ---
 
 日本动画片《新世纪福音战士 EVA》电视版的第 26 集有一段对**自由**的描述：

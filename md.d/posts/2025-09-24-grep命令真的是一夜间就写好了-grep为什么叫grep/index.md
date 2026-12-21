@@ -3,10 +3,10 @@ title: grep命令真的是一夜间就写好了？grep为什么叫grep？
 date: '2025-09-24'
 tags:
 - Unix
-- terminal
-- command
-- file
-- pipe
+- 终端
+- 命令
+- 文件
+- 管道
 - pipe
 - man
 - Ken Thompson
@@ -14,12 +14,12 @@ tags:
 - PDP-11
 - Go
 - Assembly
-- code
+- 代码
 - code
 - include
-- memory
-- heap
-- computer
+- 内存
+- 堆
+- 计算机
 - HTTP
 - HTTPS
 - IP
@@ -32,9 +32,8 @@ tags:
 - AI
 - Windows
 - Mac
-- development
-- programmer
-slug: grep-command-really-written-overnight-why-is-it-called-grep
+- 开发
+- 程序员
 ---
 
 # grep命令真的是一夜间就写好了？grep为什么叫grep？

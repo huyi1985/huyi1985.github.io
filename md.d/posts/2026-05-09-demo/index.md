@@ -2,8 +2,7 @@
 title: demo
 date: '2026-05-09'
 tags:
-- character
-slug: demo
+- 字符
 ---
 
 ## 小写转大写

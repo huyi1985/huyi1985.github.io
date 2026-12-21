@@ -5,9 +5,8 @@ tags:
 - API
 - nc
 - AI
-- software
+- 软件
 draft: true
-slug: ai-agent-took-over-gym-class-reservation
 ---
 
 # AI Agent为了帮我抢到健身课，踢掉了别人的预约

@@ -2,15 +2,14 @@
 title: IT术语趣谈：“新适配旧”是“向前”兼容还是“向后”兼容？
 date: '2025-12-04'
 tags:
-- file
-- browser
+- 文件
+- 浏览器
 - Web
 - HTML
-- data
+- 数据
 - Windows
 - Windows 7
-- software
-slug: it-terms-fun-talk-new-adapt-old-forward-compatibility-or-bac
+- 软件
 ---
 
 你真的分得清**向前兼容**（forward compatibility）和**向后兼容** (backward compatibility) 吗？

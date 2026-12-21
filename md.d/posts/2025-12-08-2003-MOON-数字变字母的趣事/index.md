@@ -3,12 +3,11 @@ title: 2003=MOON：数字变字母的趣事
 date: '2025-12-08'
 tags:
 - Unix
-- command
+- 命令
 - Brian Kernighan
-- code
+- 代码
 - Web
 - grep
-slug: 2003-moon-digit-to-letter-fun
 ---
 
 # 2003=MOON：数字变字母的趣事

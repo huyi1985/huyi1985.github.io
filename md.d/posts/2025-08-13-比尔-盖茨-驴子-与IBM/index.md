@@ -2,44 +2,43 @@
 title: 比尔·盖茨、驴子🫏与IBM
 date: '2025-08-13'
 tags:
-- operating-system
-- command
-- instruction
-- file
-- input
-- output
-- dartmouth
-- dartmouth-college
+- 操作系统
+- 命令
+- 指令
+- 文件
+- 输入
+- 输出
+- 达特茅斯
+- 达特茅斯学院
 - John G. Kemeny
 - Thomas E. Kurtz
 - BASIC
 - Beginner's All-purpose Symbolic Instruction Code
-- programming-language
+- 编程语言
 - Go
-- source-code
+- 源代码
+- 代码
 - code
-- code
-- interpreter
-- character
+- 解释器
+- 字符
 - CPU
-- processor
-- computer
+- 处理器
+- 计算机
 - PC
-- device
-- machine
+- 设备
+- 机器
 - x86
 - HTTP
 - HTTPS
 - Web
 - cat
 - AI
-- microsoft
+- 微软
 - Apple
-- apple
-- development
-- software
-- engineer
-slug: bill-gates-donkey-ibm
+- 苹果
+- 开发
+- 软件
+- 工程师
 ---
 
 # 比尔·盖茨、驴子🫏与IBM

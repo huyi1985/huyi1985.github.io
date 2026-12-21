@@ -4,13 +4,12 @@ date: '2026-05-08'
 tags:
 - man
 - Go
-- internet
+- 互联网
 - Web
 - nc
-- data
+- 数据
 - Apple
-- apple
-slug: from-it-job-to-bbc-live-show
+- 苹果
 ---
 
 # 本想应聘一份IT工作，却阴差阳错走进了BBC的直播节目

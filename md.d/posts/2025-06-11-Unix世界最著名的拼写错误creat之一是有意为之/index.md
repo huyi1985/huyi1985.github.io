@@ -4,21 +4,20 @@ date: '2025-06-11'
 tags:
 - Unix
 - Linux
-- kernel
-- command
+- 内核
+- 命令
 - man
-- syscall
+- 系统调用
 - PDP-7
 - PDP-11
 - V7
-- source-code
-- code
-- byte
-- memory
+- 源代码
+- 代码
+- 字节
+- 内存
 - Mac
 - macOS
-- programmer
-slug: unix-famous-spelling-error-creat-intentional
+- 程序员
 ---
 
 # Unix世界最著名的拼写错误creat之一是有意为之？

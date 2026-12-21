@@ -2,20 +2,19 @@
 title: 便携式电脑Osborne 1的几则传奇故事
 date: '2026-03-02'
 tags:
-- operating-system
+- 操作系统
 - BASIC
-- computer
-- device
+- 计算机
+- 设备
 - Web
 - vi
-- microsoft
+- 微软
 - Apple
-- apple
+- 苹果
 - Mac
 - Macintosh
-- software
-- engineer
-slug: osborne-1-legends
+- 软件
+- 工程师
 ---
 
 # 便携式电脑Osborne 1的几则传奇故事

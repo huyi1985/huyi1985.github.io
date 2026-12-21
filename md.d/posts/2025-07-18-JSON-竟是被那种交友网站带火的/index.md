@@ -2,19 +2,18 @@
 title: JSON 竟是被那种交友网站带火的
 date: '2025-07-18'
 tags:
-- file
-- output
-- code
-- storage
-- server
+- 文件
+- 输出
+- 代码
+- 存储
+- 服务器
 - Internet
-- network
-- browser
-- website
-- data
+- 网络
+- 浏览器
+- 网站
+- 数据
 - AI
-- programmer
-slug: json-jiao-you-wang-zhan
+- 程序员
 ---
 
 # JSON 竟是被那种交友网站带火的

@@ -2,13 +2,12 @@
 title: 有人注册山寨域名只是为了说一句“你错了”
 date: '2025-01-03'
 tags:
-- input
+- 输入
 - HTTP
 - HTTPS
 - GitHub
 - Git
-- software
-slug: someone-registered-a-counterfeit-domain-just-to-say-you-are-
+- 软件
 ---
 
 # 有人注册山寨域名只是为了说一句“你错了”

@@ -2,10 +2,9 @@
 title: 《算法少女》不是日本美少女漫画，而是……
 date: '2025-12-20'
 tags:
-- algorithm
-- computer
+- 算法
+- 计算机
 - Web
-slug: suanshoushaonvribenmeishounvmanhuashi
 ---
 
 # 《算法少女》不是日本美少女漫画，而是……

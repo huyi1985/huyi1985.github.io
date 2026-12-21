@@ -3,18 +3,17 @@ title: 老奶奶教你如何在Linux上转换音视频文件的格式
 date: '2026-08-27'
 tags:
 - Linux
-- terminal
-- command
-- command-line
-- file
-- input
-- output
+- 终端
+- 命令
+- 命令行
+- 文件
+- 输入
+- 输出
 - man
-- parameter
+- 参数
 - Windows
 - Windows 7
-- software
-slug: grandma-teaches-how-to-convert-audio-video-files-format-on-l
+- 软件
 ---
 
 # 老奶奶教你如何在Linux上转换音视频文件的格式

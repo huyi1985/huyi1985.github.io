@@ -4,15 +4,14 @@ date: '2026-09-02'
 tags:
 - Unix
 - Linux
-- command
-- file
-- output
+- 命令
+- 文件
+- 输出
 - V7
-- source-code
-- code
+- 源代码
+- 代码
 - nc
-- data
-slug: hidden-exchange-rate-tables-in-unix-source-code
+- 数据
 ---
 
 # 藏在Unix源代码里的两张汇率表

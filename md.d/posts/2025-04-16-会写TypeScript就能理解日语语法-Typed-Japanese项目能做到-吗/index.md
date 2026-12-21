@@ -2,30 +2,29 @@
 title: 会写TypeScript就能理解日语语法——Typed Japanese项目能做到（吗？）
 date: '2025-04-16'
 tags:
-- command
+- 命令
 - Go
-- code
-- function
-- parameter
+- 代码
+- 函数
+- 参数
 - main
-- syntax
-- type
-- character
-- string
-- computer
+- 语法
+- 类型
+- 字符
+- 字符串
+- 计算机
 - HTTP
 - HTTPS
 - IP
 - GitHub
-- open-source
+- 开源
 - nc
 - AI
-- model
+- 模型
 - Git
-- build
-- development
-- programmer
-slug: typescript-understanding-japanese-grammar-typed-japanese-pro
+- 构建
+- 开发
+- 程序员
 ---
 
 # 会写TypeScript就能理解日语语法——Typed Japanese项目能做到（吗？）

@@ -4,8 +4,8 @@ date: '2026-03-24'
 tags:
 - man
 - Go
-- machine
-- network
+- 机器
+- 网络
 - IP
 - cat
 - tail
@@ -14,12 +14,11 @@ tags:
 - nc
 - vi
 - AI
-- artificial-intelligence
+- 人工智能
 - LLM
-- model
+- 模型
 - Windows
 draft: true
-slug: ref
 ---
 
 近日在中国澳门街头，一名老妇被机器人吓得不轻。她情绪激动并大声斥责，警方到场后将机器人带走。经调查，该机器人属附近教育中心所有，事发时正按照程序自动行驶，双方并无肢体接触。老妇因身体不适送医检查后无大碍，且表示不再追究。网友戏称，这是史上首例机器人被捕事件。

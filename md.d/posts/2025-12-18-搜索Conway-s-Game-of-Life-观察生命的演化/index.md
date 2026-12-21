@@ -2,16 +2,15 @@
 title: 搜索Conway's Game of Life，观察生命的演化
 date: '2025-12-18'
 tags:
-- input
+- 输入
 - Go
-- browser
+- 浏览器
 - Web
 - HTML
-- page
-- index
-- model
-- debug
-slug: conways-game-of-life-observe-evolution
+- 页面
+- 索引
+- 模型
+- 调试
 ---
 
 # 搜索Conway's Game of Life，观察生命的演化

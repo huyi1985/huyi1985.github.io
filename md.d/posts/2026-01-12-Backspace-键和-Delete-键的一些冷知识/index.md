@@ -3,20 +3,19 @@ title: Backspace 键和 Delete 键的一些冷知识
 date: '2026-01-12'
 tags:
 - Unix
-- terminal
+- 终端
 - man
-- character
+- 字符
 - ASCII
-- computer
+- 计算机
 - HTTP
 - HTTPS
 - IP
-- browser
+- 浏览器
 - HTML
 - sed
 - nc
 - Mac
-slug: backspace-and-delete-key-facts
 ---
 
 https://en.wikipedia.org/wiki/Backspace

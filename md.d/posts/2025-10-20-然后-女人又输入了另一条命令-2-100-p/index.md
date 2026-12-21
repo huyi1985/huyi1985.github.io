@@ -3,24 +3,23 @@ title: 然后，女人又输入了另一条命令“2 100\^p”
 date: '2025-10-20'
 tags:
 - Unix
-- terminal
+- 终端
 - shell
-- command
-- file
-- input
-- output
-- pipe
-- bell-labs
+- 命令
+- 文件
+- 输入
+- 输出
+- 管道
+- 贝尔实验室
 - AT&T
 - Ken Thompson
 - Dennis Ritchie
-- dennis-ritchie
-- ritchie
-- code
-- stack
-- storage
-- compilation
-slug: women-inputs-another-command-2-100p
+- 丹尼斯·里奇
+- 里奇
+- 代码
+- 栈
+- 存储
+- 编译
 ---
 
 # 然后，女人又输入了另一条命令“2 100\^p”

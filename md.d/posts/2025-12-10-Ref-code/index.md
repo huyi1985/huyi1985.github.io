@@ -3,10 +3,10 @@ title: Ref code
 date: '2025-12-10'
 tags:
 - shell
-- file
+- 文件
 - Go
-- type
-- recursion
+- 类型
+- 递归
 - HTTP
 - HTTPS
 - IP
@@ -16,7 +16,6 @@ tags:
 - Windows
 - Git
 draft: true
-slug: ref-code
 ---
 
 https://gigazine.net/news/20250524-windows-moricons-dll/?utm_source=chatgpt.com

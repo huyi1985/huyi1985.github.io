@@ -2,16 +2,15 @@
 title: for小红书 客户端能自己连接自己吗
 date: '2025-02-14'
 tags:
-- command
-- parameter
-- server
-- network
+- 命令
+- 参数
+- 服务器
+- 网络
 - HTTP
 - TCP
 - IP
 - Web
 - nc
-slug: for-xiaohongshu-ketuwendangzijiziji
 ---
 
 客户端一定要连服务器吗？能够自己连接自己吗？

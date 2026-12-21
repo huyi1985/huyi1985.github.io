@@ -6,7 +6,6 @@ tags:
 - main
 - sed
 - AI
-slug: code-rust-float-sum
 ---
 
 ```rust

@@ -3,23 +3,22 @@ title: 操作系统有个代号不稀奇，但轮番换了多个就离谱了
 date: '2025-05-15'
 tags:
 - Unix
-- operating-system
+- 操作系统
 - DEC
 - Go
-- code
-- memory
-- device
-- internet
+- 代码
+- 内存
+- 设备
+- 互联网
 - Web
 - vi
 - AI
 - Windows
-- microsoft
+- 微软
 - Windows XP
-- apple
-- development
-- programmer
-slug: operatingsystemcodenames
+- 苹果
+- 开发
+- 程序员
 ---
 
 # 操作系统有个代号不稀奇，但轮番换了多个就离谱了

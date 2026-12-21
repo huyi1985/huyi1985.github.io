@@ -2,30 +2,29 @@
 title: 在 2000 年前后，硬盘分区把 26 个字母都用完会怎样？——c(24)来自 DOS v4.0 源代码的答案
 date: '2025-02-20'
 tags:
-- command
-- file
-- input
-- source-code
-- code
+- 命令
+- 文件
+- 输入
+- 源代码
+- 代码
 - code
 - main
-- type
-- integer
-- storage
+- 类型
+- 整数
+- 存储
 - HTTP
 - HTTPS
 - Web
 - GitHub
-- open-source
+- 开源
 - grep
 - AI
 - Windows
 - Microsoft
-- microsoft
+- 微软
 - Git
-- software
-- engineer
-slug: what-if-all-26-drive-letters-used-dos-v4-0
+- 软件
+- 工程师
 ---
 
 # 在 2000 年前后，硬盘分区把 26 个字母都用完会怎样？——c(24)来自 DOS v4.0 源代码的答案

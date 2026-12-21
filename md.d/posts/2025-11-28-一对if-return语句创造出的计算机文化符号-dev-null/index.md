@@ -4,24 +4,23 @@ date: '2025-11-28'
 tags:
 - Unix
 - kernel
-- file
-- output
+- 文件
+- 输出
 - man
 - V7
 - Go
-- source-code
-- code
+- 源代码
+- 代码
 - return
-- character
-- computer
-- device
-- performance
+- 字符
+- 计算机
+- 设备
+- 性能
 - IP
 - Web
 - vi
 - AI
-- apple
-slug: if-return-dev-null
+- 苹果
 ---
 
 # 一对if-return语句创造出的计算机文化符号：dev/null

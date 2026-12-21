@@ -3,26 +3,25 @@ title: 在Unix V6的源代码中还有一句“挑衅式”的注释，是无礼
 date: '2025-08-04'
 tags:
 - Unix
-- operating-system
-- kernel
-- process
-- command
-- file
-- input
-- bell-labs
+- 操作系统
+- 内核
+- 进程
+- 命令
+- 文件
+- 输入
+- 贝尔实验室
 - Dennis Ritchie
-- source-code
-- code
-- function
-- machine
+- 源代码
+- 代码
+- 函数
+- 机器
 - HTTP
 - HTTPS
 - Web
 - GitHub
-- open-source
+- 开源
 - ssh
 - Git
-slug: provocative-comment-in-unix-v6-source-code
 ---
 
 # 在Unix V6的源代码中还有一句“挑衅式”的注释，是无礼的挑战，还是……

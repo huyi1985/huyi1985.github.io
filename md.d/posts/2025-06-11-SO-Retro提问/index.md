@@ -3,19 +3,18 @@ title: SO Retro提问
 date: '2025-06-11'
 tags:
 - Unix
-- command
-- file
+- 命令
+- 文件
 - man
-- syscall
+- 系统调用
 - system call
 - Go
 - Java
-- code
+- 代码
 - cat
 - sed
 - nc
 - AI
-slug: so-retro-ti-wen
 ---
 
 %% Unix上的touch命令为什么叫touch，与new/create/update有什么联系

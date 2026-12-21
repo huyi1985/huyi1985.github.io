@@ -30,7 +30,6 @@ tags:
 - AI
 - Windows
 - Mac
-slug: please-send-all-complaints-to-dev-null
 ---
 
 Game

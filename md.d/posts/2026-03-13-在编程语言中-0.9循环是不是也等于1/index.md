@@ -5,24 +5,23 @@ tags:
 - Unix
 - Linux
 - bash
-- output
-- programming-language
+- 输出
+- 编程语言
 - Python
 - PHP
 - Java
 - JavaScript
-- code
-- type
-- memory
-- heap
-- loop
-- storage
-- computer
+- 代码
+- 类型
+- 内存
+- 堆
+- 循环
+- 存储
+- 计算机
 - IP
 - Web
 - cat
 - Mac
-slug: is-0-9-repeating-equal-to-1
 ---
 
 # 在编程语言中，0.9循环是不是也等于1？

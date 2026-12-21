@@ -3,27 +3,26 @@ title: Ref
 date: '2025-12-08'
 tags:
 - Unix
-- command
-- file
+- 命令
+- 文件
 - AT&T
 - code
-- type
-- character
-- string
+- 类型
+- 字符
+- 字符串
 - ASCII
-- computer
+- 计算机
 - ARM
 - HTTP
 - HTTPS
 - IP
 - Web
 - GitHub
-- open-source
-- community
+- 开源
+- 社区
 - grep
 - Git
 draft: true
-slug: ref
 ---
 
 下面给你一个简洁清晰的介绍，涵盖：

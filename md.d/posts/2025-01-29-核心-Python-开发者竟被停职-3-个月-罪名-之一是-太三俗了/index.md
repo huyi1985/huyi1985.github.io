@@ -2,24 +2,23 @@
 title: 核心 Python 开发者竟被停职 3 个月，“罪名”之一是“太三俗了”
 date: '2025-01-29'
 tags:
-- input
+- 输入
 - Python
 - Java
 - JavaScript
-- code
-- algorithm
-- network
+- 代码
+- 算法
+- 网络
 - HTTP
 - HTTPS
 - IP
 - Web
 - API
-- community
+- 社区
 - tac
 - nc
-- development
-- software
-slug: core-python-developer-suspended-3-months-one-charge-too-vulg
+- 开发
+- 软件
 ---
 
 # 核心 Python 开发者竟被停职 3 个月，“罪名”之一是“太三俗了”

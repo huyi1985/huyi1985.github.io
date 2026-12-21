@@ -3,25 +3,24 @@ title: https://16843009是网址吗？是什么网站的？
 date: '2026-02-05'
 tags:
 - bash
-- command
-- input
-- source-code
-- code
-- integer
-- character
-- server
+- 命令
+- 输入
+- 源代码
+- 代码
+- 整数
+- 字符
+- 服务器
 - HTTP
 - HTTPS
 - IP
 - DNS
-- browser
+- 浏览器
 - Web
 - URL
-- website
-- page
+- 网站
+- 页面
 - cat
 - curl
-slug: https16843009
 ---
 
 # https://16843009是网址吗？是什么网站的？

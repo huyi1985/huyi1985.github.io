@@ -5,17 +5,16 @@ tags:
 - DEC
 - Java
 - JavaScript
+- 代码
 - code
-- code
-- character
-- string
-- storage
+- 字符
+- 字符串
+- 存储
 - HTTP
 - HTTPS
 - IP
-- browser
+- 浏览器
 - Web
-slug: 1-emoji-bu-suanshu-1-ge-zi-fu
 ---
 
 # 1个emoji符号竟然不算1个字符？！

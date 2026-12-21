@@ -13,7 +13,6 @@ tags:
 - vi
 - AI
 - Mac
-slug: computer-culture
 ---
 
 ## References in computer culture

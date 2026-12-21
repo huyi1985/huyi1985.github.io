@@ -2,16 +2,16 @@
 title: Osborne —— Behind Guerrilla Lines
 date: '2025-08-25'
 tags:
-- terminal
+- 终端
 - terminal
 - man
 - DEC
 - Go
 - main
-- processor
-- computer
-- device
-- machine
+- 处理器
+- 计算机
+- 设备
+- 机器
 - ARM
 - HTTP
 - HTTPS
@@ -25,12 +25,11 @@ tags:
 - nc
 - bat
 - vi
-- data
+- 数据
 - AI
 - Mac
-- development
-- software
-slug: osborne-behind-guerrilla-lines
+- 开发
+- 软件
 ---
 
 https://archive.org/details/kilobaudmagazine-1982-07/page/n43/mode/2up?view=theater

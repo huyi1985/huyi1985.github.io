@@ -4,14 +4,12 @@ date: '2026-10-26'
 tags:
 - shell
 - PHP
-- code
-- memory
+- 代码
+- 内存
 - HTTP
 - HTTPS
 - Web
-- website
-draft: true
-slug: bitcoin-bounty-php-vulnerability-19-and-a-half-hours-prize-c
+- 网站
 ---
 
 # 比特币悬赏PHP漏洞：19个半小时奖金被领走

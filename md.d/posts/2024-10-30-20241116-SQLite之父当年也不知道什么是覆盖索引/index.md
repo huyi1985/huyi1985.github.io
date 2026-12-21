@@ -6,20 +6,19 @@ tags:
 - PHP
 - Go
 - main
-- storage
-- internet
+- 存储
+- 互联网
 - HTTP
 - HTTPS
 - IP
 - nc
 - vi
-- database
+- 数据库
 - SQL
 - MySQL
-- data
-- index
+- 数据
+- 索引
 - AI
-slug: sqlite-father-unknown-covering-index
 ---
 
 在今天这个卷得离谱的 IT/互联网职场环境中，“什么是覆盖索引（covering index）？”似乎是一道烂大街的八股面试题，恐怕连应届生都能倒背如流。（实际中用不用得上再单说，我一个`SELECT *`……）

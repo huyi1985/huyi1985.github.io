@@ -5,14 +5,13 @@ tags:
 - PHP
 - IP
 - vi
-- database
+- 数据库
 - SQL
 - MySQL
-- data
-- index
-- development
-- programmer
-slug: sqlite-covering-index-explained
+- 数据
+- 索引
+- 开发
+- 程序员
 ---
 
 %% 

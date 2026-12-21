@@ -4,20 +4,19 @@ date: '2026-08-22'
 tags:
 - man
 - PHP
-- code
-- computer
+- 代码
+- 计算机
 - HTTP
 - HTTPS
 - Web
-- website
+- 网站
 - tac
 - vi
 - AI
-- compilation
-- development
-- software
+- 编译
+- 开发
+- 软件
 draft: true
-slug: php-3-shi-zheng-sheng-de-2-0-dan-wu-zuo-ye-de-gao-fen-le
 ---
 
 # PHP 3是这样诞生的：2.0耽误作业得高分了

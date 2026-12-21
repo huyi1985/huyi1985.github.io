@@ -18,7 +18,6 @@ tags:
 - vi
 - AI
 - Mac
-slug: oxo-video-game
 ---
 
 ![](img1.webp)

@@ -2,14 +2,13 @@
 title: 明治天皇手书敕令Fix Bug
 date: '2025-11-25'
 tags:
-- operating-system
+- 操作系统
 - Go
 - HTTP
 - HTTPS
 - Web
 - HTML
 - Git
-slug: meiji-emperor-handwritten-edict-fix-bug
 ---
 
 # 明治天皇手书敕令Fix Bug

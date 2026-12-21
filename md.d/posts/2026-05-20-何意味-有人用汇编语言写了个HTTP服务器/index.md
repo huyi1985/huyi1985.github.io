@@ -2,25 +2,25 @@
 title: 何意味？有人用汇编语言写了个HTTP服务器
 date: '2026-05-20'
 tags:
-- instruction
-- file
-- output
+- 指令
+- 文件
+- 输出
 - Python
 - Go
 - Java
-- assembly
-- code
-- integer
-- character
-- string
-- memory
-- heap
-- server
-- device
-- machine
-- instruction-set
+- 汇编语言
+- 代码
+- 整数
+- 字符
+- 字符串
+- 内存
+- 堆
+- 服务器
+- 设备
+- 机器
+- 指令集
 - ARM
-- network
+- 网络
 - HTTP
 - HTTPS
 - Web
@@ -29,11 +29,10 @@ tags:
 - head
 - awk
 - curl
-- data
+- 数据
 - AI
 - Apple
 - Git
-slug: what-does-it-mean-someone-wrote-an-http-server-in-assembly-l
 ---
 
 # 何意味？有人用汇编语言写了个HTTP服务器

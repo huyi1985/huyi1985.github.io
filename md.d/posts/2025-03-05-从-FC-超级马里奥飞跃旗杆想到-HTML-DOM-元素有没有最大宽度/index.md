@@ -3,21 +3,20 @@ title: 从 FC 超级马里奥飞跃旗杆想到：HTML DOM 元素有没有最大
 date: '2025-03-05'
 tags:
 - Go
-- source-code
-- code
-- parameter
-- loop
-- storage
+- 源代码
+- 代码
+- 参数
+- 循环
+- 存储
 - HTTP
 - HTTPS
-- browser
+- 浏览器
 - HTML
-- page
+- 页面
 - GitHub
-- data
+- 数据
 - Git
-- development
-slug: html-dom-maximum-width
+- 开发
 ---
 
 # 从 FC 超级马里奥飞跃旗杆想到：HTML DOM 元素有没有最大宽度？

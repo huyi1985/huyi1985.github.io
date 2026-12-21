@@ -2,17 +2,16 @@
 title: 就一行HTML代码，Nginx社区拖了一年多
 date: '2026-08-27'
 tags:
-- code
-- browser
+- 代码
+- 浏览器
 - Web
 - HTML
-- website
-- page
-- open-source
-- community
+- 网站
+- 页面
+- 开源
+- 社区
 - vi
-- development
-slug: just-one-line-html-code-nginx-community-dragged-for-more-tha
+- 开发
 ---
 
 #  就一行HTML代码，Nginx社区拖了一年多

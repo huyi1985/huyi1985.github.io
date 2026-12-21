@@ -3,24 +3,23 @@ title: 一条cURL命令就能领取麦当劳的优惠券
 date: '2026-01-13'
 tags:
 - bash
-- command
+- 命令
 - man
 - PC
 - HTTP
 - HTTPS
-- browser
+- 浏览器
 - Web
 - HTML
 - API
 - URL
-- page
+- 页面
 - cat
 - curl
 - AI
 - LLM
-- software
-- programmer
-slug: curl-command-get-mcdonalds-coupon
+- 软件
+- 程序员
 ---
 
 # 一条cURL命令就能领取麦当劳的优惠券

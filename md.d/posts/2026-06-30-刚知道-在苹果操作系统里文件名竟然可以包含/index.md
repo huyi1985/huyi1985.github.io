@@ -5,25 +5,24 @@ tags:
 - Unix
 - Linux
 - BSD
-- operating-system
-- terminal
+- 操作系统
+- 终端
 - bash
-- file
-- filesystem
-- path
-- bell-labs
-- character
-- machine
+- 文件
+- 文件系统
+- 路径
+- 贝尔实验室
+- 字符
+- 机器
 - Web
 - find
 - nc
 - vi
 - Windows
-- apple
+- 苹果
 - Mac
 - macOS
-- engineer
-slug: gang-zhi-dao-zai-ping-guo-cao-zuo-xi-tong-li-wen-jian-ming-q
+- 工程师
 ---
 
 # 刚知道，在苹果操作系统里文件名竟然可以包含/

@@ -2,17 +2,16 @@
 title: 极客的幽默：fool^H^H^H\^Hgentleman
 date: '2026-01-12'
 tags:
-- terminal
-- command
-- input
+- 终端
+- 命令
+- 输入
 - man
-- programming-language
-- character
+- 编程语言
+- 字符
 - ASCII
-- device
+- 设备
 - HTML
 - vi
-slug: geeks-humor-fool-gentleman
 ---
 
 # 极客的幽默：fool^H^H^H\^Hgentleman

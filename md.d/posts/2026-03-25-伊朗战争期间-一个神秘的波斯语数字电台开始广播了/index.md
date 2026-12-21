@@ -2,13 +2,12 @@
 title: 伊朗战争期间，一个神秘的波斯语数字电台开始广播了
 date: '2026-03-25'
 tags:
-- signal
-- code
-- device
-- internet
-- network
+- 信号
+- 代码
+- 设备
+- 互联网
+- 网络
 - Web
-slug: mysterious-persian-numeric-radio-broadcasts-during-iran-war
 ---
 
 # 伊朗战争期间，一个神秘的波斯语数字电台开始广播了

@@ -3,27 +3,26 @@ title: 1979年 UNIX V7中的一行C代码展现出了面向对象多态的精髓
 date: '2026-02-10'
 tags:
 - Unix
-- kernel
-- terminal
-- file
-- syscall
-- bell-labs
+- 内核
+- 终端
+- 文件
+- 系统调用
+- 贝尔实验室
 - V7
-- cpp
-- code
-- function
-- parameter
-- syntax
-- type
-- pointer
-- device
+- C++
+- 代码
+- 函数
+- 参数
+- 语法
+- 类型
+- 指针
+- 设备
 - nc
 - vi
-- index
+- 索引
 - AI
-- build
-- development
-slug: 1979-unix-v7-c-code-object-oriented-polymorphism
+- 构建
+- 开发
 ---
 
 # 1979年 UNIX V7中的一行C代码展现出了面向对象多态的精髓

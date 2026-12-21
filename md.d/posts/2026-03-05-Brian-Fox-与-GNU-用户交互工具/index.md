@@ -4,23 +4,22 @@ date: '2026-03-05'
 tags:
 - Unix
 - BSD
-- terminal
+- 终端
 - shell
 - bash
-- command
-- command-line
-- input
+- 命令
+- 命令行
+- 输入
 - man
 - Web
-- page
+- 页面
 - nc
 - vi
 - emacs
-- index
+- 索引
 - LLM
 - Mac
 draft: true
-slug: brian-fox-gnu-user-interaction-tool
 ---
 
 # Brian Fox 与 GNU 用户交互工具
