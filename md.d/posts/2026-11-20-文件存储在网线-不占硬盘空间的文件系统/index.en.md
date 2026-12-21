@@ -1,0 +1,3 @@
+# A Filesystem That Stores Files in Network Cables Without Using Any Disk Space
+
+In 2013, Swedish programmer Erik Ekman had a wild idea: he used a quirk of ping packets (ICMP Echo) to build a filesystem that treats the entire internet as a hard drive: pingfs…
