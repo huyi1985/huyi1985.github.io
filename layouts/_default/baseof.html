@@ -113,12 +113,17 @@
   {{ end }}
   <header class="site">
     <div class="wrap site-top">
-      <div class="brand"><a href="{{ "/" | relURL }}">🖥️ {{ .Site.Title }}</a></div>
+      <div class="brand"><a href="{{ .Site.Home.RelPermalink }}">🖥️ {{ .Site.Title }}</a></div>
+      {{/* 首页/标签/RSS 用当前语言站点内的路径（en 站 → /en/、/en/tags/、/en/index.xml），避免经跳转回弹 */}}
       <nav class="links">
-        <a href="{{ "/" | relURL }}">首页</a>
-        <a href="{{ "/tags/" | relURL }}">标签</a>
+        <a href="{{ .Site.Home.RelPermalink }}">首页</a>
+        {{ with .Site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">标签</a>{{ else }}<a href="{{ "/tags/" | relURL }}">标签</a>{{ end }}
         <a href="{{ "/sitemap/" | relURL }}">地图</a>
-        <a href="{{ "/index.xml" | relURL }}">RSS</a>
+        {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ else }}<a href="{{ "/index.xml" | relURL }}">RSS</a>{{ end }}
+        {{/* 全站语言手动切换：zh↔en 首页互链，点击写 lang_pin 防自动跳转覆盖选择 */}}
+        {{ $isEn := eq .Lang "en" }}{{ $pin := "en" }}{{ if $isEn }}{{ $pin = "zh" }}{{ end }}
+        {{ $alt := where .Site.Home.Translations "Lang" $pin }}
+        {{ with $alt }}<a href="{{ (index . 0).Permalink }}" onclick="document.cookie='lang_pin={{ $pin }};path=/;max-age=31536000'">{{ if $isEn }}中文{{ else }}EN{{ end }}</a>{{ end }}
       </nav>
     </div>
   </header>
