@@ -86,7 +86,7 @@ def add_slug_to_frontmatter(file_path: Path, slug: str):
     # 提取 frontmatter
     match = re.match(r'^(---\s*\n)(.*?)(\n---)', content, re.DOTALL)
     if not match:
-        print(f"  ⚠️  No frontmatter found")
+        print("  ⚠️  No frontmatter found")
         return False
 
     before = match.group(1)
@@ -96,7 +96,7 @@ def add_slug_to_frontmatter(file_path: Path, slug: str):
 
     # 检查是否已有 slug
     if re.search(r'^slug:', frontmatter_text, re.MULTILINE):
-        print(f"  ⏭️  Slug already exists")
+        print("  ⏭️  Slug already exists")
         return False
 
     # 在 frontmatter 末尾添加 slug
@@ -186,7 +186,7 @@ def main():
             print(f"  Slug: {slug}")
 
             if add_slug_to_frontmatter(article['file'], slug):
-                print(f"  ✅ Added slug")
+                print("  ✅ Added slug")
                 success += 1
             else:
                 failed += 1

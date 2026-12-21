@@ -29,12 +29,10 @@ download_images.py — 流水线第 2 阶段：图床图片本地化 + WebP 压�
 """
 
 import argparse
-import json
 import re
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -171,8 +169,6 @@ def to_webp(src: Path, dest: Path) -> bool:
     # 透明 PNG 不转 WebP（WebP 会丢 alpha → 黑底）
     if src.suffix.lower() == ".png":
         try:
-            import struct
-
             with open(src, "rb") as f:
                 head = f.read(48)
             # PNG IHDR 第 25 字节：0=灰度 2=RGB 3=索引 4=灰度+alpha 6=RGBA
@@ -282,7 +278,6 @@ def main() -> int:
         return 1
 
     session = requests.Session()
-    plan: list[dict] = []
     stats = {"found": 0, "local": 0, "remote": 0, "downloaded": 0,
              "converted": 0, "kept": 0, "skipped": 0, "failed": 0}
 

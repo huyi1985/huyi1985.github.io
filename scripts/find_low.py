@@ -24,7 +24,6 @@ find_low.py — 检测 md.d/（或 raw_md.d/）中"可能重复的文章"与"混
 
 import argparse
 import json
-import math
 import re
 import sys
 import urllib.request
