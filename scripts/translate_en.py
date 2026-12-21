@@ -94,6 +94,75 @@ def make_slug(cfg: dict, title: str) -> str:
     return re.sub(r"-{2,}", "-", slug)
 
 
+def split_chunks(body: str, limit: int = 9000) -> list[str]:
+    """按段落边界分块，但代码块（``` 围栏）整块不拆。"""
+    units, cur, in_fence, buf = [], "", False, ""
+    for para in body.split("\n\n"):
+        if in_fence:
+            buf += "\n\n" + para
+            if para.count("```") % 2 == 1:
+                in_fence = False
+                units.append(buf)
+                buf = ""
+            continue
+        if para.count("```") % 2 == 1:
+            if cur:
+                units.append(cur)
+                cur = ""
+            in_fence = True
+            buf = para
+            continue
+        # 累加段落直到超过 limit
+        if cur and len(cur) + len(para) + 2 > limit:
+            units.append(cur)
+            cur = para
+        else:
+            cur = (cur + "\n\n" + para) if cur else para
+    if buf:
+        units.append(buf)
+    if cur:
+        units.append(cur)
+    # 把小单元合并成不超过 limit 的块（除非单元本身超长）
+    chunks, cur = [], ""
+    for u in units:
+        if cur and len(cur) + len(u) + 2 > limit:
+            chunks.append(cur)
+            cur = u
+        else:
+            cur = (cur + "\n\n" + u) if cur else u
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def translate_tags(cfg: dict, zh_tags: list[str], vocab_en: list[str]) -> list[str]:
+    """中文标签 → 英文标签（复用既有英文标签词表的大小写）。"""
+    if not zh_tags:
+        return []
+    if all(all(ord(ch) < 128 for ch in t) for t in zh_tags):
+        return zh_tags
+    sys_p = (
+        "Translate Chinese/bilingual tags of a computer-history blog into English tags. "
+        "Prefer an existing tag from the vocabulary when it has the same meaning; otherwise a short English term "
+        "(1-3 words, Title Case for proper nouns/products, lowercase for concepts, consistent with the vocabulary style). "
+        "Reply ONLY with a JSON array of strings, same length and order as input. Vocabulary: "
+        + json.dumps(vocab_en, ensure_ascii=False)
+    )
+    raw = chat(cfg, sys_p, json.dumps(zh_tags, ensure_ascii=False))
+    m = re.search(r"\[.*\]", raw, re.S)
+    if not m:
+        raise RuntimeError(f"标签翻译解析失败: {raw[:120]}")
+    out = json.loads(m.group(0))
+    if not isinstance(out, list) or len(out) != len(zh_tags):
+        raise RuntimeError(f"标签翻译数量不符: {raw[:120]}")
+    return [str(x).strip() for x in out]
+
+
+def clean_title(raw: str) -> str:
+    t = raw.strip().strip("\"'“”").strip()
+    return re.sub(r"\s+", " ", t)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="本次最多翻 N 篇")
@@ -126,6 +195,15 @@ def main() -> int:
         todo = todo[: args.limit]
     print(f"待翻译 {len(todo)} 篇（model={cfg['model']}）")
 
+    # 既有英文标签词表（用于中文标签转英文时保持大小写/用词一致）
+    import sqlite3 as _sq
+    _con = _sq.connect(str(BASE / "data" / "articles.db"))
+    vocab_en = sorted({
+        t for (tg,) in _con.execute("SELECT en_tags FROM articles WHERE en_tags IS NOT NULL UNION SELECT tags FROM articles WHERE tags IS NOT NULL")
+        for t in json.loads(tg) if t.isascii()
+    })
+    _con.close()
+
     done = failed = 0
     for item in todo:
         title = item["title"]
@@ -140,17 +218,9 @@ def main() -> int:
                 slug = make_slug(cfg, title)
             if not slug:
                 raise RuntimeError("空 slug")
-            en_title = chat(cfg, "Translate the following Chinese article title to a natural English title. Reply ONLY with the title.", title)
-            # 长文分块（~9000 字符一块，代码块/图片不跨块简单处理：按段落边界切）
-            chunks, cur = [], ""
-            for para in body.split("\n\n"):
-                if len(cur) + len(para) > 9000 and cur:
-                    chunks.append(cur)
-                    cur = para
-                else:
-                    cur = (cur + "\n\n" + para) if cur else para
-            if cur:
-                chunks.append(cur)
+            en_title = clean_title(chat(cfg, "Translate the following Chinese article title to a natural English title. Reply ONLY with the title.", title))
+            # 长文分块（~9000 字符一块，代码块整块不拆）
+            chunks = split_chunks(body, 9000)
             if len(chunks) > 1:
                 print(f"    （长文 {len(body)} 字，分 {len(chunks)} 块）")
             parts = []
@@ -159,12 +229,15 @@ def main() -> int:
                 if i + 1 < len(chunks):
                     time.sleep(args.sleep)
             en_body = "\n\n".join(parts)
+            # 英文标签：中文标签转英文并复用既有英文词表
+            en_tags = translate_tags(cfg, item.get("tags") or [], vocab_en)
             tmp = Path("/tmp/translate_en_body.md")
             tmp.write_text(en_body, encoding="utf-8")
             r = subprocess.run(
                 [PY, "-I", str(DB_TOOL), "set-page", title,
                  "--slug", slug, "--en-title", en_title,
-                 "--body-file", str(tmp), "--date", item.get("date") or ""],
+                 "--body-file", str(tmp), "--date", item.get("date") or "",
+                 "--en-tags", json.dumps(en_tags, ensure_ascii=False)],
                 capture_output=True, text=True,
             )
             if r.returncode != 0:
