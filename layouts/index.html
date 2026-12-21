@@ -1,7 +1,7 @@
 {{ define "main" }}
   <h1 style="font-size:24px">全部文章 <span style="font-size:14px;color:var(--muted)">（按发布时间倒序）</span></h1>
   {{/* .Paginate 对 .Site.RegularPages 生成分页；首页只显示第 1 页（20 篇） */}}
-  {{ $paginator := .Paginate (where .Site.RegularPages "Type" "!=" "static") }}
+  {{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") }}
   {{ range $paginator.Pages }}
     <article class="posts-list">
       <div class="date">{{ .Date.Format "2006-01-02" }}<span class="views" data-gc-path="{{ .RelPermalink }}"></span></div>
