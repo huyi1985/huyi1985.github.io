@@ -3,5 +3,6 @@
    与 sitemap.xml 范围保持一致（不含分页 URL） */ -}}
 {{ .Permalink }}
 {{ range where .Site.RegularPages "Section" "==" "posts" }}{{ .Permalink }}
+{{ end }}{{ range where .Site.RegularPages "Section" "==" "en" }}{{ .Permalink }}
 {{ end }}{{ range .Site.Taxonomies.tags }}{{ .Page.Permalink }}
 {{ end }}{{ (.Site.GetPage "tags").Permalink }}

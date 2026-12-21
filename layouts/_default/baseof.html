@@ -10,6 +10,9 @@
   <link rel="icon" type="image/png" href="{{ "/static/favicon.png" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "/static/favicon.png" | relURL }}">
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ .Permalink }}">{{ end }}
+  {{/* 中英对照 hreflang（仅互链的文章版） */}}
+  {{ with .Params.url_en }}<link rel="alternate" hreflang="en" href="{{ . }}">{{ end }}
+  {{ with .Params.url_zh }}<link rel="alternate" hreflang="zh" href="{{ . }}">{{ end }}
   <meta name="google-site-verification" content="59IkCkhcLqNVMd1e8PMFAKT7aWqtPoWmCkZkYzOGTaE" />
   <meta name="msvalidate.01" content="055BB0195AE2C3ABE746C8F12B0D9682" />
   <style>
@@ -76,6 +79,30 @@
   {{ partial "analytics.html" . }}
 </head>
 <body>
+  {{/* 语言自动跳转：中文页 + 浏览器 en 偏好 + 有英文版 + 未手动停留中文 → 跳英文
+        （en 页反向：非 en 浏览器 + url_zh → 跳回中文）。cookie lang_pin 记住用户选择，防回跳循环。 */}}
+  {{ if .Params.url_en }}
+  <script>
+    (function(){
+      var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
+      if (c && c[1] === 'zh') return;
+      var nav = (navigator.language || '').toLowerCase();
+      if (nav.indexOf('zh') !== 0 && nav.indexOf('en') === 0) {
+        location.replace('{{ .Params.url_en | htmlUnescape }}');
+      }
+    })();
+  </script>
+  {{ end }}
+  {{ if .Params.url_zh }}
+  <script>
+    (function(){
+      var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
+      if (c && c[1] === 'en') return;
+      var nav = (navigator.language || '').toLowerCase();
+      if (nav.indexOf('zh') === 0) location.replace('{{ .Params.url_zh | htmlUnescape }}');
+    })();
+  </script>
+  {{ end }}
   <header class="site">
     <div class="wrap site-top">
       <div class="brand"><a href="{{ "/" | relURL }}">🖥️ {{ .Site.Title }}</a></div>

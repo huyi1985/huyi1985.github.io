@@ -3,7 +3,7 @@
   {{ if .Params.tags }}
     <p class="tags">当前标签：{{ range .Params.tags }}<a href="{{ "/tags/" }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</p>
   {{ end }}
-  {{ range .Pages.ByDate.Reverse }}
+  {{ range (where .Pages "Section" "!=" "en").ByDate.Reverse }}
     <article class="posts-list">
       <div class="date">{{ .Date.Format "2006-01-02" }}</div>
       <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
