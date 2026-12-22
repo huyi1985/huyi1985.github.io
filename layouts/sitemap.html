@@ -1,9 +1,10 @@
-{{ define "title" }}站点地图 · {{ .Site.Title }}{{ end }}
+{{ define "title" }}{{ i18n "sitemap_title" }} · {{ .Site.Title }}{{ end }}
 {{ define "main" }}
-  <h1 style="font-size:24px">站点地图 <span style="font-size:14px;color:var(--muted)">（{{ len (where .Site.RegularPages "Section" "==" "posts") }} 篇）</span></h1>
+  {{ $n := len (where .Site.RegularPages "Section" "==" "posts") }}
+  <h1 style="font-size:24px">{{ i18n "sitemap_title" }} <span style="font-size:14px;color:var(--muted)">{{ i18n "post_count" (dict "Count" $n) }}</span></h1>
 
   <p style="font-size:14px;color:var(--muted);margin:4px 0 22px">
-    <a href="{{ "/" | relURL }}">← 返回首页</a> · 按发布年份分组
+    <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "back_home" }}</a> · {{ i18n "grouped_by_year" }}
   </p>
 
   <style>
@@ -31,7 +32,7 @@
   {{ end }}
 
   <div class="sm-tags">
-    <h2>标签</h2>
+    <h2>{{ i18n "tags" }}</h2>
     <p class="tag-cloud">
       {{ range .Site.Taxonomies.tags }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<sup>{{ len .Pages }}</sup></a> {{ end }}
     </p>

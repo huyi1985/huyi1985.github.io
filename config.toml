@@ -78,3 +78,5 @@ home = ["html", "rss", "sitemaptxt"]
     languageName = "English"
     title = "Computer History · Stories & References"
     weight = 2
+    [languages.en.params]
+      description = "Computer history stories and references: Unix, Windows, programming languages, vintage software, people and trivia"
