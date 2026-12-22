@@ -25,6 +25,7 @@ update_one.py — 单篇文章更新并发布
 """
 
 import argparse
+import difflib
 import fnmatch
 import json
 import re
@@ -174,8 +175,23 @@ def source_matches_dir(source: str, article_dir: Path, md: Path) -> bool:
     return source.endswith(suffix) or source.endswith(f"{article_dir.name}/{rel}")
 
 
-def pick_main_md(article_dir: Path, forced: str | None) -> tuple[Path, dict | None]:
-    """选目录里的主 md，并尽量匹配已收集的 raw 文件。"""
+def _strip_fm(text: str) -> str:
+    if text.startswith("---\n"):
+        end = text.find("\n---", 4)
+        if end != -1:
+            return text[end + 4:].lstrip("\n")
+    return text
+
+
+def _match_norm(text: str) -> str:
+    """用于正文相似度比较：去掉图片路径与全部空白。"""
+    text = _strip_fm(text)
+    text = re.sub(r"!\[[^\]]*\]\([^)]+\)", "![IMG]", text)
+    return re.sub(r"\s+", "", text)
+
+
+def pick_main_md(article_dir: Path, forced: str | None) -> tuple[Path, str | None]:
+    """选目录里的主 md，并匹配已有文章（优先 DB bundle；兼容目录改名/标题微调）。"""
     mds = sorted(p for p in article_dir.rglob("*.md")
                  if not any(part.startswith(".") or part == "_bak" for part in p.parts))
     if not mds:
@@ -188,16 +204,23 @@ def pick_main_md(article_dir: Path, forced: str | None) -> tuple[Path, dict | No
 
     raws = load_raw_index()
     rows = load_db_rows()
-    db_titles = {r["title"] for r in rows.values()}
-    db_norms = {norm_title(t): t for t in db_titles}
     raw_titles = {r["title"] for r in raws}
     dir_suffix = re.sub(r"^\d{8}\s*", "", article_dir.name).strip()
+    m = re.match(r"^(\d{8})", article_dir.name)
+    dir_date = m.group(1) if m else ""
+    body_cache: dict[str, str] = {}
+
+    def bundle_body(bundle: str) -> str:
+        if bundle not in body_cache:
+            f = POSTS_DIR / bundle / "index.md"
+            body_cache[bundle] = _match_norm(f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else ""
+        return body_cache[bundle]
 
     scored = []
     for md in mds:
         heading = md_heading(md) or md.stem
+        nh = norm_title(heading)
         raw_hits = [r for r in raws if source_matches_dir(r["source"], article_dir, md)]
-        # 多个 raw 匹配时优先库内已登记的文章
         raw_hit = None
         for r in raw_hits:
             if r["stem"] in rows:
@@ -206,20 +229,50 @@ def pick_main_md(article_dir: Path, forced: str | None) -> tuple[Path, dict | No
         if raw_hit is None and raw_hits:
             raw_hit = raw_hits[0]
 
-        score = 0
+        # 候选 DB 文章：raw source 命中 / 标题相关 / 目录日期数字命中
+        cand_bundles = set()
         if raw_hit:
-            score += 50
-            row = rows.get(raw_hit["stem"])
-            if row:
-                score += 60
-                if norm_title(heading) == norm_title(row["title"]):
-                    score += 60
-        if heading in db_titles:
-            score += 100
-        elif norm_title(heading) in db_norms:
-            score += 70
+            cand_bundles.add(raw_hit["stem"])
+        for b, row in rows.items():
+            nb = norm_title(row["title"])
+            if nh and (nh == nb or nh in nb or nb in nh):
+                cand_bundles.add(b)
+            elif dir_date and (dir_date in b or dir_date in row["title"]):
+                cand_bundles.add(b)
+
+        tmp_norm = _match_norm(md.read_text(encoding="utf-8", errors="replace"))
+        best_row = None
+        best_row_score = -1.0
+        for b in cand_bundles:
+            row = rows.get(b)
+            if not row:
+                continue
+            nb = norm_title(row["title"])
+            rs = 0.0
+            bb = bundle_body(b)
+            if tmp_norm and bb:
+                rs += difflib.SequenceMatcher(None, tmp_norm, bb, autojunk=False).ratio() * 100
+            if nh and nb == nh:
+                rs += 100
+            elif nh and (nh in nb or nb in nh):
+                rs += 40
+            if raw_hit and raw_hit["stem"] == b:
+                rs += 50
+            if dir_date and (dir_date in b or dir_date in row["title"]):
+                rs += 60
+            if rs > best_row_score:
+                best_row_score = rs
+                best_row = row
+
+        # 相似度太低视为新文章（避免误配）
+        if best_row is not None and best_row_score < 60:
+            best_row = None
+
+        score = best_row_score if best_row is not None else 0.0
+        if raw_hit:
+            score += 30
         if heading in raw_titles:
-            score += 40
+            score += 20
         if not md_heading(md):
             score -= 50
         if AUX_RE.search(md.stem):
@@ -230,7 +283,8 @@ def pick_main_md(article_dir: Path, forced: str | None) -> tuple[Path, dict | No
             score += 30
         if md.stem == dir_suffix:
             score += 20
-        scored.append((score, md, raw_hit, heading))
+        stem = best_row["bundle"] if best_row is not None else (raw_hit["stem"] if raw_hit else None)
+        scored.append((score, md, stem, heading, best_row))
 
     scored.sort(key=lambda x: (-x[0], str(x[1])))
     best = scored[0]
@@ -241,9 +295,10 @@ def pick_main_md(article_dir: Path, forced: str | None) -> tuple[Path, dict | No
         lines = "\n".join(f"  - {s[1].name}（{s[3] or '无标题'}）" for s in scored)
         raise SystemExit(f"[ERROR] 没有识别出正文 md，请用 --md 指定：\n{lines}")
     log(f"文章目录：{article_dir.relative_to(TMP)}")
-    log(f"主 md：{best[1].name} | 标题：{best[3] or '（无 # 标题）'} | 匹配 raw：{best[2]['stem'] if best[2] else '无（新文章）'}")
+    log(f"主 md：{best[1].name} | 标题：{best[3] or '（无 # 标题）'} | 匹配文章：{best[2] or '无（新文章）'}")
+    if best[4] and best[4].get("locked"):
+        log(f"提示：目标文章在 DB 中 locked=1（{best[4]['title']}）")
     return best[1], best[2]
-
 
 def update_db(stem: str, title: str, date_str: str, raw_fm: dict) -> bool:
     """更新/插入 DB 记录：只改 title/date，保留 tags/slug/英文等既有字段。返回是否有变更。"""
@@ -337,15 +392,14 @@ def main() -> int:
     args = ap.parse_args()
 
     article_dir = find_article_dir(args.target)
-    md, raw_hit = pick_main_md(article_dir, args.md)
+    md, stem = pick_main_md(article_dir, args.md)
     title = md_heading(md) or md.stem
-    stem = raw_hit["stem"] if raw_hit else None
 
     if args.dry_run:
         log(f"[dry-run] 目录={article_dir}")
         log(f"[dry-run] md={md}")
         log(f"[dry-run] 标题={title}")
-        log(f"[dry-run] raw stem={stem or '（新文章，由 collect 生成）'}")
+        log(f"[dry-run] stem={stem or '（新文章，由 collect 生成）'}")
         return 0
 
     # 1) collect（内部先跑 space.py 规范化空格；--stem 沿用既有 raw 文件名/日期）
