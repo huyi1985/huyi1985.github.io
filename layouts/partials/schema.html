@@ -1,0 +1,38 @@
+{{/* JSON-LD 结构化数据（Bing URL 检查建议，2026-12-22）：
+     - 首页 → WebSite；posts 文章页 → BlogPosting；其余页面不输出。
+     - 作者笔名：计算机奇闻逸事 / Computer Stories & Anecdotes。
+     - 用 dict + jsonify 生成，自动处理转义，正文含引号/中文不破 JSON。 */}}
+{{ $authorZh := "计算机奇闻逸事" }}
+{{ $authorEn := "Computer Stories & Anecdotes" }}
+{{ $author := $authorZh }}{{ if eq .Lang "en" }}{{ $author = $authorEn }}{{ end }}
+{{ $lang := "zh-CN" }}{{ if eq .Lang "en" }}{{ $lang = "en" }}{{ end }}
+{{ if eq .Kind "home" }}
+<script type="application/ld+json">
+{{ dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" .Site.Title
+  "url" .Site.Home.Permalink
+  "inLanguage" (slice "zh-CN" "en")
+  "publisher" (dict "@type" "Person" "name" $author)
+  | jsonify | safeJS }}
+</script>
+{{ else if and .IsPage (eq .Section "posts") }}
+{{ $schema := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "url" .Permalink
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "datePublished" (.Date.Format "2006-01-02")
+  "dateModified" ((.Lastmod | default .Date) | time.Format "2006-01-02")
+  "inLanguage" $lang
+  "author" (dict "@type" "Person" "name" $author)
+  "publisher" (dict "@type" "Person" "name" $author) }}
+{{ with .Description }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
+{{ with .Params.tags }}{{ $schema = merge $schema (dict "keywords" (delimit . ", ")) }}{{ end }}
+{{ with .Resources.GetMatch "img1.*" }}{{ $schema = merge $schema (dict "image" .Permalink) }}{{ end }}
+<script type="application/ld+json">
+{{ $schema | jsonify | safeJS }}
+</script>
+{{ end }}

@@ -10,6 +10,11 @@ defaultContentLanguage = "zh"
 enableRobotsTXT = true
 pygmentsCodeFences = true
 
+# 图片保护备份池 md.d/posts/_bak/ 只给脚本用（build_md_d.py restore_pool / collect_posts.py 跳过清单），
+# 必须让 Hugo 忽略：否则 _bak 里下架文章的 index.md 仍会被当文章渲染，
+# 且因无 DB front matter（inject_front.py 只扫 posts/*/）→ 空标题 → permalink 落到站点根，覆盖首页。
+ignoreFiles = ["_bak/.*"]
+
 # 首页/列表分页：每页 20 篇（228 篇 → 约 12 页）
 paginate = 20
 
