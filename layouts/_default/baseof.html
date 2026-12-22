@@ -129,7 +129,7 @@
         {{/* 全站语言手动切换：zh↔en 首页互链，点击写 lang_pin 防自动跳转覆盖选择 */}}
         {{ $isEn := eq .Lang "en" }}{{ $pin := "en" }}{{ if $isEn }}{{ $pin = "zh" }}{{ end }}
         {{ $alt := where .Site.Home.Translations "Lang" $pin }}
-        {{ with $alt }}<a href="{{ (index . 0).Permalink }}" onclick="document.cookie='lang_pin={{ $pin }};path=/;max-age=31536000'">{{ if $isEn }}{{ i18n "switch_to_chinese" }}{{ else }}EN{{ end }}</a>{{ end }}
+        {{ with $alt }}<a href="{{ (index . 0).Permalink }}" onclick="document.cookie='lang_pin={{ $pin }};path=/;max-age=31536000'">{{ if $isEn }}🇨🇳 {{ i18n "switch_to_chinese" }}{{ else }}🇬🇧 EN{{ end }}</a>{{ end }}
       </nav>
     </div>
   </header>
