@@ -121,7 +121,8 @@ def norm_title(s: str) -> str:
 
 
 AUX_RE = re.compile(
-    r"^(?:ref\b|code|bak\b|demo|transcript|history|so retro|简介|背景|资料|草稿|网友评论|英文)"
+    # _?ref → 匹配 Ref.md / ref.md / _ref.md 等参考资料笔记（大小写不敏感）
+    r"^(?:_?ref\b|code|bak\b|demo|transcript|history|so retro|简介|背景|资料|草稿|网友评论|英文)"
     r"|小红书|掘金|公众号|for\s*小红书",
     re.I,
 )

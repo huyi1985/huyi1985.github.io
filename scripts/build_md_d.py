@@ -68,8 +68,8 @@ BLACKLIST_PATH = BASE / "config.d" / "blacklist.yaml"
 FREEZE_PATH = BASE / "config.d" / "freeze.yaml"
 # 关键词词典：正文纯子串匹配命中即作为该篇 tag（打 tag + SEO keywords meta 用）
 KEYWORDS_PATH = BASE / "config.d" / "keywords.yaml"
-# 参考资料笔记过滤：标题为 "Ref" 或以 "Ref " 开头（不区分大小写）→ 注入 draft，不发布
-REF_TITLE = re.compile(r'^\s*ref(?:\s|$)', re.I)
+# 参考资料笔记过滤：标题为 "Ref"/"_ref" 或以 "Ref " 开头（不区分大小写）→ 注入 draft，不发布
+REF_TITLE = re.compile(r'^\s*_?ref(?:\s|$)', re.I)
 
 
 def is_ref_title(title) -> bool:

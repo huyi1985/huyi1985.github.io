@@ -58,10 +58,16 @@ SKIP_DIRS = {
     "docs",      # 若某源把说明文档也收进去可能误伤，可按源调整
 }
 
-# 明确排除的 md（按文件名去扩展名匹配）：README/报告/研究索引等
+# 明确排除的 md（按文件名去扩展名匹配，不区分大小写）：README/报告/研究索引等
+# ref.md / _ref.md 一律不收集（参考资料笔记，不发布到网站；标题大小写不敏感）
 EXCLUDED_FILENAMES = {
-    
+    "ref",
+    "_ref",
 }
+
+def is_excluded_filename(stem: str) -> bool:
+    """文件名不区分大小写地命中排除清单。"""
+    return stem.casefold() in EXCLUDED_FILENAMES
 
 @lru_cache(maxsize=1)
 def get_yaml() -> object:
@@ -195,8 +201,8 @@ def collect_from_dir(src: Path, dry_run: bool, force: bool = False,
         if only and only not in str(md):
             continue
         stem = md.stem
-        if stem in EXCLUDED_FILENAMES:
-            log(f"  [SKIP md ] {stem} (排除清单)")
+        if is_excluded_filename(stem):
+            log(f"  [SKIP md ] {stem} (排除清单：ref 参考资料)")
             continue
         if stem in OFFLINE_STEMS:
             # 已下线文章（data/articles.db offline=1）：不进 raw，残留旧文件删掉
