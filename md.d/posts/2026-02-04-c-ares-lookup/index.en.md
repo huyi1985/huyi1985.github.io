@@ -1,0 +1,1 @@
+LD_LIBRARY_PATH=./src/.libs gdb ./src/.libs/curl --tui -q -ex "set solib-search-path ./src/.libs"
