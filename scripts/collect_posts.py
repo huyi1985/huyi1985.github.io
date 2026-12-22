@@ -35,6 +35,12 @@ from functools import lru_cache
 from datetime import datetime, timezone
 from pathlib import Path
 
+# 复用 space.py 的中英文空格规范化（写 raw_md.d 前先执行）
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from space import normalize_text as space_normalize  # noqa: E402
+
 # ── 可配置清单 ──────────────────────────────────────────────
 # 源目录（绝对路径，避免 cwd 歧义）。每个目录会被递归扫描。
 SOURCE_DIRS = [
@@ -78,6 +84,38 @@ def get_yaml() -> object:
 
 def log(msg: str) -> None:
     print(msg, flush=True)
+
+
+def _load_existing_by_source() -> dict[str, tuple[Path, str]]:
+    """扫描现有 raw_md.d/*.md，建立 source 绝对路径 → (目标 md 路径, date) 映射。
+
+    用于更新已收集过的文章（tmp 里改了标题或 mtime 变了）：复用原 raw 文件名和
+    原 date，避免生成重复 raw / bundle 前缀漂移。source 可能被 YAML 折行，用 yaml 解析。
+    """
+    existing: dict[str, tuple[Path, str]] = {}
+    if not TARGET_DIR.is_dir():
+        return existing
+    yaml = get_yaml()
+    for f in TARGET_DIR.glob("*.md"):
+        try:
+            text = f.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if not text.startswith("---\n"):
+            continue
+        end = text.find("\n---", 4)
+        if end == -1:
+            continue
+        try:
+            fm = yaml.safe_load(text[4:end]) or {}
+        except Exception:
+            continue
+        if not isinstance(fm, dict):
+            continue
+        src = fm.get("source")
+        if isinstance(src, str) and src:
+            existing[src] = (f, str(fm.get("date") or ""))
+    return existing
 
 
 def infer_date(path: Path) -> str:
@@ -137,7 +175,8 @@ def _load_offline_stems() -> set[str]:
 OFFLINE_STEMS = _load_offline_stems()
 
 
-def collect_from_dir(src: Path, dry_run: bool, force: bool = False) -> list[dict]:
+def collect_from_dir(src: Path, dry_run: bool, force: bool = False,
+                     only: str | None = None, stem_override: str | None = None) -> list[dict]:
     """从源目录递归提取文章 md → raw_md.d/（扁平，一篇文章一个 md）。
 
     force=True 时覆盖已存在的目标文件；否则目标已存在则跳过（纯 COPY 语义）。
@@ -145,12 +184,15 @@ def collect_from_dir(src: Path, dry_run: bool, force: bool = False) -> list[dict
     """
     if not dry_run:
         TARGET_DIR.mkdir(parents=True, exist_ok=True)  # 目标目录只建一次，移到循环外
+    existing_by_source = _load_existing_by_source()
     out: list[dict] = []
     for md in sorted(src.rglob("*.md")):
         # 跳过隐藏目录 / 备份与工具目录（任意层级命中即排除）
         rel_parts = md.relative_to(src).parts[:-1]
         if any(p.startswith(".") or p in SKIP_DIRS for p in rel_parts):
             log(f"  [SKIP md ] {md.relative_to(src)} (目录被排除)")
+            continue
+        if only and only not in str(md):
             continue
         stem = md.stem
         if stem in EXCLUDED_FILENAMES:
@@ -168,8 +210,33 @@ def collect_from_dir(src: Path, dry_run: bool, force: bool = False) -> list[dict
         date_str = infer_date(md)
 
         # 文件名 = date + '-' + 标题（标题做文件系统安全化）；不用 aliases
-        fname = sanitize_filename(f"{date_str}-{title}")
-        dest_md = TARGET_DIR / f"{fname}.md"  # 扁平：raw_md.d/<date>-<title>.md
+        src_abs = str(md.resolve())
+        if stem_override:
+            # 显式指定 raw 文件名 stem（update_one 更新既有文章用）：沿用原 date
+            dest_md = TARGET_DIR / f"{stem_override}.md"
+            if dest_md.is_file():
+                try:
+                    old_text = dest_md.read_text(encoding="utf-8", errors="replace")
+                    if old_text.startswith("---\n"):
+                        end = old_text.find("\n---", 4)
+                        if end != -1:
+                            old_fm = get_yaml().safe_load(old_text[4:end]) or {}
+                            if isinstance(old_fm, dict) and old_fm.get("date"):
+                                date_str = str(old_fm["date"])
+                except Exception:
+                    pass
+            fname = stem_override
+        else:
+            reused = existing_by_source.get(src_abs)
+            if reused:
+                # 同一源已收集过：沿用原 raw 文件名与原 date，避免标题/mtime 变化产生重复
+                dest_md, old_date = reused
+                if old_date:
+                    date_str = old_date
+                fname = dest_md.stem
+            else:
+                fname = sanitize_filename(f"{date_str}-{title}")
+                dest_md = TARGET_DIR / f"{fname}.md"  # 扁平：raw_md.d/<date>-<title>.md
         entry = {
             "src_md": str(md),
             "title": title,
@@ -188,9 +255,10 @@ def collect_from_dir(src: Path, dry_run: bool, force: bool = False) -> list[dict
             log(f"  [SKIP md   ] {stem} (目标已存在，--force 可覆盖)")
             continue
 
+        # 写 raw_md.d 前先执行 space.py（规范化中英文/数字/代码间空格；不修改 tmp 源）
+        body = space_normalize(md.read_text(encoding="utf-8", errors="replace"))
         dest_md.write_text(
-            make_frontmatter(title, date_str, str(md))
-            + md.read_text(encoding="utf-8", errors="replace"),
+            make_frontmatter(title, date_str, str(md)) + body,
             encoding="utf-8",
         )
         log(f"  [COPY md   ] {fname} " + ("(force)" if force and dest_md.exists() else ""))
@@ -233,6 +301,10 @@ def main() -> int:
     parser.add_argument("--force", "-f", action="store_true",
                         help="强制覆盖已存在的目标文件（默认：目标已存在则跳过）")
     parser.add_argument("--dry-run", action="store_true", help="只预览，不写入")
+    parser.add_argument("--only", metavar="SUBSTR", default=None,
+                        help="只处理源路径包含 SUBSTR 的 md（配合 --force 可单篇更新）")
+    parser.add_argument("--stem", metavar="STEM", default=None,
+                        help="强制输出 raw 文件名为 <STEM>.md（配合 --only 更新既有文章，沿用原 date）")
     args = parser.parse_args()
 
     all_entries: list[dict] = []
@@ -243,7 +315,8 @@ def main() -> int:
             continue
         log(f"== 处理源目录: {src}")
         all_entries.extend(
-            collect_from_dir(src_path, args.dry_run, force=args.force)
+            collect_from_dir(src_path, args.dry_run, force=args.force,
+                             only=args.only, stem_override=args.stem)
         )
 
     if args.dry_run:
@@ -251,8 +324,23 @@ def main() -> int:
             log(f"  [PLAN     ] {e['title']} | {e['date']}")
         log("dry-run 完成（未写入任何文件）")
     else:
+        manifest_path = TARGET_DIR / "manifest.json"
+        if args.only and manifest_path.is_file():
+            # --only 只处理部分 md：保留旧清单条目，按 dest_md 覆盖更新
+            try:
+                old = json.loads(manifest_path.read_text(encoding="utf-8"))
+                old_articles = old.get("articles", []) if isinstance(old, dict) else []
+            except Exception:
+                old_articles = []
+            # 丢弃已不存在的旧条目（避免历史重命名/重复条目残留）
+            old_articles = [
+                e for e in old_articles
+                if e.get("dest_md") and (TARGET_DIR / e["dest_md"]).is_file()
+            ]
+            new_dests = {e["dest_md"] for e in all_entries}
+            all_entries = [e for e in old_articles if e.get("dest_md") not in new_dests] + all_entries
         all_entries.sort(key=lambda e: e["date"], reverse=True)
-        write_manifest(all_entries, TARGET_DIR / "manifest.json", dry_run=False)
+        write_manifest(all_entries, manifest_path, dry_run=False)
         log("完成：源目录未改动，raw_md.d/ 已就绪（仅 md；图片待后续脚本从图床下载）")
     return 0
 

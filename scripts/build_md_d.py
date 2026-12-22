@@ -306,6 +306,8 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="只预览，不写入")
     ap.add_argument("--limit", type=int, default=0, metavar="N",
                     help="只处理最后 N 篇（按文件名排序取尾 N 个）；默认全部")
+    ap.add_argument("--only", metavar="STEM", default=None,
+                    help="只重建指定 raw md（stem，不含 .md）；增量模式，不清空 posts")
     ap.add_argument("--revert", action="store_true",
                     help="limit 模式：把窗口外的 bundle 恢复为 git HEAD 版本（默认关闭）")
     args = ap.parse_args()
@@ -325,17 +327,25 @@ def main() -> int:
     if not mds:
         log(f"[ERROR] {RAW_DIR} 没有 md")
         return 1
-    window = mds[-args.limit:] if args.limit > 0 else mds
-    if args.limit > 0:
+    if args.only:
+        window = [m for m in mds if m.stem == args.only]
+        if not window:
+            log(f"[ERROR] raw_md.d 中找不到 {args.only}.md")
+            return 1
+        log(f"only={args.only}：只重建 1 篇，其余 {len(mds) - len(window)} 篇不动")
+    elif args.limit > 0:
+        window = mds[-args.limit:]
         log(f"limit={args.limit}：窗口 {len(window)} 篇，另有 {len(mds) - len(window)} 篇不动"
             + ("（--revert 恢复为 git HEAD）" if args.revert else ""))
+    else:
+        window = mds
 
     # ── 全量重建图片保护：池缺失则从现有 bundle 还原，避免清空 posts_dir 后丢图 ──
     # 全量(不带 --limit)会清空 md.d/posts 再从 raw 重建，图片依赖 md.d/assets/ 池；
     # 池在每次 build 后被删除、由 download_images.py 重建。若池不在而 raw 有 /assets/
     # 引用，直接清空 = 静默丢光所有图片。此处先从现有 bundle 的 imgN.ext 还原池，
     # 使全量重建可安全进行。仅当无任何 bundle 可还原（首次构建）才中止。
-    if not args.dry_run and args.limit == 0:
+    if not args.dry_run and args.limit == 0 and not args.only:
         pool_exists = POOL_DIR.is_dir() and any(POOL_DIR.iterdir())
         if not pool_exists:
             n = restore_pool_from_bundles(window, freeze)
@@ -358,7 +368,7 @@ def main() -> int:
     en_sidecars: dict[str, bytes] = {}
     if not args.dry_run:
         # 全量：清空 md.d/posts（保留 static/ 与锁定 bundle——locked=1 不重渲染）
-        if args.limit == 0:
+        if args.limit == 0 and not args.only:
             if posts_dir.exists():
                 # 英文译文是 bundle 内 index.en.md 侧车文件，不来自 raw → 清空前抢救，重建后放回
                 for d in posts_dir.iterdir():
@@ -375,7 +385,7 @@ def main() -> int:
                     shutil.rmtree(posts_dir)
                 if en_sidecars:
                     log(f"英文侧车文件：暂存 {len(en_sidecars)} 个（重建后放回）")
-        elif args.revert:
+        elif args.limit > 0 and args.revert:
             for md in mds:
                 if md.name in (w.name for w in window):
                     continue
@@ -465,7 +475,7 @@ def main() -> int:
             (bundle / "index.en.md").write_bytes(en_sidecars[stem])
         moved += 1
 
-    if not args.dry_run and args.limit == 0 and pool:
+    if not args.dry_run and args.limit == 0 and not args.only and pool:
         # 图片已全部分拣进 bundle，删除临时池（download 阶段可再生成）
         shutil.rmtree(POOL_DIR, ignore_errors=True)
         log(f"图片池已消费并删除：{POOL_DIR}")

@@ -268,10 +268,17 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="只预览，不下载/不改写")
     parser.add_argument("--limit", type=int, default=0, metavar="N",
                         help="只处理最后 N 篇文章（按文件名排序取尾 N 个）；默认全部")
+    parser.add_argument("--only", metavar="STEM", default=None,
+                        help="只处理指定 raw md（stem，不含 .md）")
     args = parser.parse_args()
 
     mds = sorted(CONTENT_DIR.glob("*.md"))
-    if args.limit > 0:
+    if args.only:
+        mds = [m for m in mds if m.stem == args.only]
+        if not mds:
+            log(f"  [ERROR    ] raw_md.d 中找不到 {args.only}.md")
+            return 1
+    elif args.limit > 0:
         mds = mds[-args.limit:]
     if not mds:
         log(f"  [ERROR    ] {CONTENT_DIR} 下没有 md 文件")

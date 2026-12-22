@@ -38,7 +38,7 @@ _niuniu_yiyi/
 ├── layouts/             # 极简主题（首页/列表/单篇/标签/广告位）
 ├── public/              # Hugo 构建产物（本地预览/部署用）
 └── scripts/
-    ├── collect_posts.py   # 阶段①：提取文章 md → raw_md.d/（幂等 + --force）
+    ├── collect_posts.py   # 阶段①：提取文章 md → raw_md.d/（幂等 + --force；写入前跑 space.py）
     ├── download_images.py # 阶段②：图床图本地化 + WebP 压缩 + 改写引用
     └── build_md_d.py      # 阶段③：raw_md.d → md.d（frontmatter 规整 + assets 拷贝）
 ```
@@ -46,10 +46,11 @@ _niuniu_yiyi/
 ## 用法
 
 ```bash
-# 阶段①：提取源目录 md 到 raw_md.d/（只读源目录，不写回）
+# 阶段①：提取源目录 md 到 raw_md.d/（只读源目录，不写回；写入前先执行 space.py 规范化空格）
 python3.11 scripts/collect_posts.py --dry-run   # 预览
 python3.11 scripts/collect_posts.py             # 执行（目标已存在则跳过）
 python3.11 scripts/collect_posts.py --force     # 强制覆盖已存在的目标
+python3.11 scripts/collect_posts.py --force --only "20240725 Linux"  # 只更新源路径匹配的单篇
 
 # 阶段②：图床图片本地化（幂等；--force 重下已存在的图）
 python3.11 scripts/download_images.py --dry-run # 预览
@@ -58,6 +59,11 @@ python3.11 scripts/download_images.py           # 下载 + 转 WebP + 改写 md 
 # 阶段③：重建 md.d/（frontmatter 规整 + 拷贝 assets）
 python3.11 scripts/build_md_d.py --dry-run      # 预览
 python3.11 scripts/build_md_d.py                # 重建
+
+# 单篇更新并发布（tmp 下目录名/相对路径/glob；只重建这一篇 → 更新 DB → strip → commit → push）
+python3.11 scripts/update_one.py "20240725 Linux 中还有哆啦A梦中出现过的蒸汽机车"
+python3.11 scripts/update_one.py "2024/20240725*" --dry-run
+# 可选：--md NAME 指定主 md；--no-commit 不提交；--no-push 只提交不推送
 
 # 构建 & 本地预览
 hugo serve -D        # 本地预览（http://localhost:1313）
