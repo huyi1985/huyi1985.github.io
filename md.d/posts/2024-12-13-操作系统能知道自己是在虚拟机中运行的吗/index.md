@@ -6,7 +6,7 @@
 
 这是电影《黑客帝国1》中的经典场景之一。墨菲斯（Morpheus）邀请尼奥（Neo）做出一个决定，选择红药丸还是蓝药丸——选择追求真相还是沉迷虚假。
 
-![](img1.png)
+![《黑客帝国》中墨菲斯向尼奥摊开双手，展示红蓝药丸](img1.png)
 
 运行在虚拟机中的操作系统与生活（被奴役）在矩阵中的居民面临同样的问题，它们能够感知到自己运行在一个虚幻的环境中吗？或者说，它们能够区分自己是运行在真正的硬件上，还是由 **Oracle** VirtualBox、VMware 等虚拟机软件创建的“矩阵”中呢？
 
@@ -25,7 +25,7 @@ $ systemd-detect-virt
 oracle
 ```
 
-![](img2.png)
+![Ubuntu终端运行systemd-detect-virt，输出oracle](img2.png)
 
 这里输出了“oracle”，证明 **Ubuntu 是知道自己运行在 Oracle VirtualBox 中的**。
 
@@ -47,7 +47,7 @@ oracle
 >
 >DMI 是一种用于在计算机系统中管理硬件的信息接口，提供系统厂商（`sys_vendor`）、主板（`board_vendor`）、BIOS（`bios_vendor`）等详细信息。
 
-![](img3.png)
+![终端显示DMI厂商信息](img3.png)
 
 `systemd-detect-virt` 命令的其他策略还包括探索 `/proc/device-tree/`、`/sys/hypervisor/` 等路径的内容。当无法从这些特殊的文件中找到有价值的信息时，该命令还会执行 x86 架构 CPU 中的一条特殊指令 `CPUID`，以此来获取虚拟环境的信息。
 
@@ -55,11 +55,11 @@ oracle
 
 除了 `systemd-detect-virt` 命令，`hostnamectl` 命令也能输出有关操作系统运行环境的信息。
 
-![](img4.png)
+![终端中hostnamectl输出的虚拟化信息](img4.png)
 
 ---
 
-![](img5.png)
+![终端中 hostnamectl 显示虚拟化信息](img5.png)
 
 尼奥选择了红药丸，随后墨菲斯告知尼奥现在差不多是 2199 年，而不是他以为的 1999 年。这时，墨菲斯提出了一个核心问题，**什么是真实**？
 

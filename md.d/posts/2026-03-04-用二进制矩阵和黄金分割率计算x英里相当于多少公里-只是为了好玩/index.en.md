@@ -8,7 +8,7 @@ For example, how many kilometers is 20 miles?
 
 Now let’s try **a delightfully weird way** to convert 20 miles to kilometers. We’re doing this purely for fun:
 
-![](img1.webp)
+![Three matrix products give boxed values 21, 8, and 3, totaling 32 kilometers](img1.webp)
 
 And what do you know? It’s 32 kilometers again!
 
@@ -41,7 +41,7 @@ So raising the matrix to the 7th, 5th, and 3rd powers gives us three pairs of Fi
 
 Also, as the figure shows:
 
-![](img2.png)
+![Exact and Fibonacci mile-to-kilometer curves nearly overlap, with percentage error falling below](img2.png)
 
 For small distances in miles, this weird little method can be quite a bit off. But as the distances get larger, the error tends to settle around the inherent 0.5% bias.
 
@@ -51,4 +51,4 @@ There’s no real point to it. It’s just for fun.
 
 🧑‍💻 Reference code
 
-![](img3.png)
+![Python code converting miles to kilometers by multiplication and by Fibonacci matrix powers](img3.png)

@@ -4,7 +4,7 @@ Microsoft Edge 是 Windows 上的默认浏览器，而 Bing 又是 Edge 上的�
 
 为了防止用户去竞争对手 Google.com 搜索，近日（2025 年 1 月 6 日左右）微软的 Bing 搜索引擎可真是想出了个挂羊头卖狗肉的“高招”。
 
-![](img1.png)
+![Edge深色无痕浏览页，中央是必应搜索框](img1.png)
 
 用户在 Bing.com 搜索“google”后，Bing 现在​​会显示一个风格与 Google.com 非常相似的页面。
 
@@ -14,6 +14,6 @@ Microsoft Edge 是 Windows 上的默认浏览器，而 Bing 又是 Edge 上的�
 
 Google Chrome 的负责人 Parisa Tabriz 对这一“天才的创举”进行了尖锐的批评。她表示：模仿是最真诚的奉承，但微软仿造谷歌主页的伎俩又一次迷惑了用户并限制了用户的选择。微软在新的一年再创新低。
 
-![](img2.png)
+![塔布里兹在X上引用报道，批评微软仿冒谷歌首页](img2.png)
 
 为了防止用户流失，微软此前也采取了不少骚操作，比如使用 Edge 访问 Chrome 下载网站时，弹窗提示用户继续使用 Edge、在 Microsoft Store 中难以找到 Google 应用等等。

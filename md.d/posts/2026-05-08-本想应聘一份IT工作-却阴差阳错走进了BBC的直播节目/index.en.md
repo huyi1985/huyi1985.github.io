@@ -22,7 +22,7 @@ Suddenly, several monitors in the room lit up at once, and there was Guy Goma’
 
 “**Oh no. I’m in the wrong place.**”
 
-![](img2.png)
+![Guy Goma looks startled in the BBC studio; subtitle reads “The penny’s dropped](img2.png)
 
 Before he could explain, Karen Bowerman had already started the live interview. When he heard her introduce “**today’s guest, Guy Kewney**,” he visibly froze. His lips quivered as if he wanted to say something but couldn’t get a word out. He tried to close his mouth, but the harder he tried, the more flustered he looked. You could even see the **pink tip of his tongue**.
 
@@ -42,7 +42,7 @@ For a moment, he really did sound like an expert, using plain, direct language t
 
 The veteran presenter seemed to sense that something was off, and the interview was soon brought to a polite close.
 
-![](img3.webp)
+![Daily Mail headline on the BBC job interview mix-up, with two photos of Guy Goma](img3.webp)
 
 People still talk about that 80-second clip not just because of the mix-up, but because you can watch Guy Goma go from panic to composure to making a clear point, all **under intense pressure he hadn’t seen coming**.
 

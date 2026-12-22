@@ -2,7 +2,7 @@
 
 Yesterday I came across a post about a math question with a counterintuitive answer.
 
-![](img1.webp)
+![Chinese social media post with an open-book icon asking for the sum of reals in −1,1](img1.webp)
 
 “What do you get if you add up all the real numbers in `[-1, 1]`?”
 
@@ -30,7 +30,7 @@ What about single precision? There are `2³² ≈ 4.3 × 10⁹` patterns in all.
 
 Here’s the code in Rust:
 
-![](img2.png)
+![Rust code scans all bit patterns, collecting and counting f32 values in −1, 1](img2.png)
 
 ```rust
 let mut count: u32 = 0;
@@ -68,7 +68,7 @@ Collect time:    6.041 seconds
 
 Now we can add up the floating-point numbers in `[-1.0, 1.0]` one by one, in the order we collected them:
 
-![](img3.png)
+![Rust summation loop with a comment showing f32=4194304 and f64=0.015625](img3.png)
 
 ```rust
 let mut sum32: f32 = 0.0;
@@ -94,7 +94,7 @@ Still not `0`.
 
 Now that we’ve sorted the numbers, why not take a page from young Gauss and his trick for calculating `1+2+...+100`: pair up the ends? Add the smallest negative number to the largest positive number, then the second smallest to the second largest, and so on. Positive and negative `f32` values are exactly symmetric (`sorted[i]` and `sorted[n-1-i]` are opposites), so every pair adds up to `0`. Surely this time we’ll get `0`.
 
-![](img4.png)
+![Rust code sums pairs from opposite ends, adding the middle element for odd lengths](img4.png)
 
 ```rust
 for i in 0..n / 2 {
@@ -123,7 +123,7 @@ How else could we tweak the algorithm for summing `n` floating-point numbers?
 
 **Kahan summation**: This numerical algorithm is specifically designed to reduce the error that accumulates when you add floating-point numbers. It uses an extra compensation variable, `c`, to track the low-order bits lost in each addition and compensate for them in the next:
 
-![](img5.png)
+![Rust code for compensated floating-point summation with Chinese comments](img5.png)
 
 ```rust
 let mut sum: f32 = 0.0;

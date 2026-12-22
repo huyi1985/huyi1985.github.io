@@ -29,7 +29,7 @@ else if (resource->port == 0)
 
 SSL encryption kicks in only if the scheme is more than four characters long and its fifth character (index `[4]`, counting from zero) is a lowercase `s`. Make it an uppercase `S` and the check fails. Even the default port falls back to good old unencrypted port 80…
 
-![](img2.webp)
+![PHP editor showing three HTTPS capitalization variants with TLS and plaintext annotations](img2.webp)
 
 When Polish developer Łukasz Jachowicz saw this bug—you had to laugh or you’d cry—he remarked that it had gone unnoticed for “20 years,” then added: “I'm tired, boss.”
 

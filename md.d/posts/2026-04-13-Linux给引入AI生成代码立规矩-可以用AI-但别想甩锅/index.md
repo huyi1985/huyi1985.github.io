@@ -2,7 +2,7 @@
 
 经过数月的激烈争论之后，Linus Torvalds 率 Linux 内核维护者终于就 **AI 生成代码的引入方式**达成一致，并正式确定了相关规则。
 
-![](img1.webp)
+![林纳斯戴着耳机和眼镜，字幕写着“林纳斯正在氛围编程](img1.webp)
 
 长期以来，开源社区在“如何看待 AI 生成代码”这个问题上存在明显分歧：一边担心 AI 会带来质量问题和安全风险，主张限制甚至禁止使用；另一边则认为 AI 已经是现实中的开发工具，重点不在“能不能用”，而在“怎么用”。
 
@@ -10,7 +10,7 @@
 
 本周，Linux 内核项目正式发布新政策：允许 AI 辅助生成代码进入内核开发流程，但前提是必须遵守清晰的责任归属规则——说白了，就是**出了问题谁来背锅要先说清楚**。
 
-![](img2.webp)
+![Linux内核AI编程助手文档列出许可与签署要求](img2.webp)
 
 一份新增到 Linux 内核的文档 `Documentation/process/coding-assistants.rst`，对规则做了简单说明。核心要求是：AI 参与生成的代码不能使用具有法律意义的 `Signed-off-by` 标签，而要改用新的 `Assisted-by` 标签，用来标明所使用的 AI Agent、模型版本以及相关辅助工具，例如 `Assisted-by: Claude:claude-3-opus coccinelle sparse`。
 

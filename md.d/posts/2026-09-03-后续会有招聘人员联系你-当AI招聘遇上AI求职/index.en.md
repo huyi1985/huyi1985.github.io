@@ -1,6 +1,6 @@
 # “A Recruiter Will Be in Touch”: When AI Recruiting Meets AI Job Hunting
 
-![](img1.webp)
+![Robots labeled Recruiter and Candidate wear headsets across a desk beneath a “We Are Hiring” sign](img1.webp)
 
 Christopher was already middle-aged when a wave of layoffs hit. Over six months, he sent out around 700 résumés. Most went into the void.
 

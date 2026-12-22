@@ -8,7 +8,7 @@ In 1998, **Brian Kernighan** and **Rob Pike** of Bell Labs were coauthoring *The
 
 Pike went back to his office. Just an hour or two later, he walked out holding a sheet of paper. On it were 30 tidy lines of C. Thirty lines may not sound like much, but they covered the essentials of regular expression matching: `.` to match any character, `^` to anchor a match to the start of a line, `$` to anchor it to the end, and `*` to match zero or more occurrences. With **recursion** and a few simple state transitions, Pike expressed surprisingly intricate matching logic in remarkably little code.
 
-![](https://p.ipic.vip/fk78f8.png)
+![Syntax-highlighted C code for regular expression matching with match, matchhere, and matchstar functions](https://p.ipic.vip/fk78f8.png)
 
 Pike was a major contributor to Unix and a co-designer of the Plan 9 operating system. He later helped design the Go programming language.
 

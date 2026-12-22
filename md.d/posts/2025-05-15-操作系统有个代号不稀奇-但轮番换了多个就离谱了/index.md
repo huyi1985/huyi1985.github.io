@@ -6,7 +6,7 @@
 
 DEC（数字设备公司） 公司的 **TOPS-20** 操作系统代号的更迭正是这样一个有点奇葩的案例。
 
-![](img1.jpg)
+![计算机博物馆展出的DECSYSTEM-20 KL-10机柜](img1.jpg)
 > DECSYSTEM-20 KL-10 (1974) at the Living Computer Museum
 
 ---
@@ -21,7 +21,7 @@ DEC（数字设备公司） 公司的 **TOPS-20** 操作系统代号的更迭正
 
 一通折腾后， **1976 年**这款操作系统终于被正式命名为 **TOPS-20**，作为前一代 **TOPS-10** 的后续版本，名字听起来颇为朴素直白。然而，黑客圈子一看便知它是从 TENEX 改进而来，立马给它起了个更“贴切”的外号：**TWENEX**。
 
-![](img2.webp)
+![远程终端显示TWENEX登录欢迎语和帮助命令](img2.webp)
 
 这其实是个文字游戏。TENEX 是 TEN-EXtended 的缩写，即 **10-EXtended**（扩展），指的是对于 DEC **TOPS-10** 的扩展。
 

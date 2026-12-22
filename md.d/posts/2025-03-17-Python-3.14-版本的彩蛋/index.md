@@ -2,7 +2,7 @@
 
 使用 3.14 版本的 Python **创建一个虚拟环境**，会看到在虚拟环境的 `bin` 目录中，不仅有 `python3`、`python3.14` 等常规文件，竟然还存在一个特殊的文件 `𝜋thon`。
 
-![](img1.png)
+![Stack Overflow提问页红圈标出𝜋thon](img1.png)
 
 
 ```bash
@@ -19,7 +19,7 @@ lrwxr-xr-x  1 user  user    10B Mar  5 10:57 𝜋thon@ -> python.exe
 
 其实，`𝜋thon` 只不过是 `python.exe` 的软链接。这显然是 Python 3.14 的一个彩蛋：**3.14 是 𝜋 的前 3 位，且 Python 中 `Py` 的发音与 𝜋 一样**。
 
-![](img2.png)
+![GitHub代码审查将pythonπ改为πthon并附评论](img2.png)
 
 有意思的是，Python 不是向数学常数 **π** 致敬的唯一软件，另一个把版本号和 𝜋 联系起来的软件是，计算机科学界的传奇人物 Donald Knuth（高纳德）的 **TeX** 排版系统。
 
@@ -27,4 +27,4 @@ TeX 3.0 于 1990 年发布，之后版本号每次更新都会更接近 π，比
 
 这当然也不是 Python 社区第一次搞怪，试试 `import this` 和 `import antigravity` 这些彩蛋吧。
 
-![](img3.png)
+![二维码旁的微信搜索栏显示“计算机奇闻逸事](img3.png)

@@ -16,7 +16,7 @@ PHP Web 服务就跑起来了！
 
 FrankenPHP 由 Symfony 项目核心开发者之一 Kévin Dunglas 打造，是一个基于 **Go 开发的高性能应用服务器**，通过与**下一代 Web 服务器 Caddy** 的紧密集成，在提升运行效率的同时，也简化了部署、运维流程。
 
-![](img1.webp)
+![凯文·邓格拉斯戴着耳麦在台上演讲](img1.webp)
 
 > FrankenPHP 的作者 Kévin Dunglas
 
@@ -24,11 +24,11 @@ FrankenPHP 是将 PHP 解释器（准确来说是 embed SAPI）作为模
 
 这个项目为什么叫“FrankenPHP”呢？“Franken”这个词源自玛丽·雪莱的科幻小说《弗兰肯斯坦》（_Frankenstein_）。故事中的弗兰肯斯坦博士将不同尸体的器官拼装起来，赋予其生命，造出了个“怪物”。FrankenPHP 的构成方式与之如出一辙——PHP、Go 和 Caddy 各取所长，组合成一个全新形态的运行时。正因如此，它的 Logo 是一头脑门上缝着手术线的僵尸大象。
 
-![](img2.png)
+![FrankenPHP标志：额头有缝线的绿色象头](img2.png)
 
 FrankenPHP 最具代表性的功能之一无疑是 **worker 模式**了。
 
-![](img3.png)
+![FrankenPHP循环处理请求并输出累计次数的代码截图](img3.png)
 
 ```php
 // https://github.com/php/frankenphp/blob/v1.7.0/testdata/worker-with-counter.php
@@ -55,7 +55,7 @@ while (frankenphp_handle_request($printNumberOfRequests)) {
 
 目前，FrankenPHP 在 GitHub 上已经收获了超过 8000 颗星，吸引了不少开发者。更值得一提的是，FrankenPHP 已经被多个主流云平台纳入官方支持范围，包括 Upsun、Laravel Cloud、Clever Cloud 等。这意味着，FrankenPHP 已经从一个工程师的兴趣试验，成长为一个可以稳定跑在线上、可信任的正式产品。
 
-![](img4.webp)
+![PHP基金会宣布支持FrankenPHP，两只象鼻拼成爱心](img4.webp)
 
 更大的转折点就发生在不久前：FrankenPHP 正式成为 PHP Foundation 支持的官方项目。这不仅是官方对 FrankenPHP 技术路线的肯定，也释放出一个明确信号——官方正在加速推动 PHP 生态现代化的进程。
 
@@ -73,7 +73,7 @@ FrankenPHP 并不是凭空造出来的“怪物”，其核心构建在现代�
 
 🔚
 
-![](img5.png)
+![二维码旁的微信搜索栏显示“计算机奇闻逸事](img5.png)
 
 ## Ref
 

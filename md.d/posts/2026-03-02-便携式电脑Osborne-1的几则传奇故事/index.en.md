@@ -31,7 +31,7 @@ Adam hired another club member, microcomputer pioneer Lee Felsenstein, as chief 
 
 When the Osborne 1’s success started cutting into Apple II sales, Jobs had little choice but to take Adam seriously as a rival. Yet the two had plenty in common: both were enormously charismatic, both could talk eloquently about computers and pivot smoothly to philosophy, and both were outstanding public speakers.
 
-![](img3.webp)
+![Osborne 1 with a small screen, dual floppy drives, keyboard, and German manual](img3.webp)
 
 ### “Tell Adam He’s an Asshole!”
 
@@ -55,7 +55,7 @@ Afghanistan, 1982. The shelling was fierce.
 
 Freelance journalist David Kline ventured into the war zone for the fourth time. This time, he was lugging an 11-kilogram Osborne 1.
 
-![](img4.webp)
+![A man watches an Osborne computer, with a telephone handset resting on an acoustic coupler](img4.webp)
 
 This might be one of the Osborne 1’s most legendary stories, and it deserves an article of its own.
 

@@ -2,7 +2,7 @@
 
 **In the summer of 1956, ten scholars gathered at Dartmouth College hoping to “solve” machine intelligence in a single summer. Seventy years later, the problem remains open, but what began as an academic proposal on paper has become a driving force reshaping industries around the world.**
 
-![](img1.webp)
+![Black-and-white photograph of Claude Shannon placing a mechanical mouse in a metal maze](img1.webp)
 
 ## Origins and Foundations
 

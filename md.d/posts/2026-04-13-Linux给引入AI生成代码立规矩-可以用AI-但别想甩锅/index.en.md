@@ -2,7 +2,7 @@
 
 After months of heated debate, Linus Torvalds and the Linux kernel maintainers have finally agreed on **how to bring AI-generated code into the kernel** and made the rules official.
 
-![](img1.webp)
+![Linus wearing headphones and glasses, captioned “Linus is now vibe coding](img1.webp)
 
 The open-source community has long been divided over what to make of AI-generated code. One side worries that AI will introduce quality problems and security risks, and wants to restrict or even ban its use. The other argues that AI is already part of the developer’s toolkit, and that the real question isn’t whether to use it, but how.
 
@@ -10,7 +10,7 @@ Linux has clearly sided with the latter camp, taking the more **pragmatic** appr
 
 This week, the Linux kernel project officially announced a new policy: AI-assisted code is welcome in the kernel development process, provided the rules on accountability are followed. In plain English, **before anything goes wrong, make it clear who’s on the hook**.
 
-![](img2.webp)
+![Linux kernel’s AI Coding Assistants document showing licensing and Signed-off-by requirements](img2.webp)
 
 A new document in the Linux kernel tree, `Documentation/process/coding-assistants.rst`, lays out the rules. The main requirement: AI tools can’t use the legally meaningful `Signed-off-by` tag for code they help generate. Instead, a new `Assisted-by` tag identifies the AI agent, model version, and any other tools used. For example: `Assisted-by: Claude:claude-3-opus coccinelle sparse`.
 

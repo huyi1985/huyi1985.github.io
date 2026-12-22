@@ -4,12 +4,12 @@
 # 突发！最大的在线数字图书馆之一 Archive.org 挂了！
 
 2024年10月10日，数字图书馆 Archive.org 突然无法访问了。
-![](img1.png)
+![Archive.org 无法访问的页面截图](img1.png)
 
-![](img2.png)
+![浏览器显示 Archive.org 无法访问](img2.png)
 
 
-![](img3.png)
+![Archive.org 无法访问的浏览器页面](img3.png)
 
 数字图书馆的创建者 **Brewster Kahle** 于 2024 年 10 月 10 日发推表示，archive.org 遭受了 DDOS 攻击，但所幸数据没有损坏，系统正在全力恢复当中。
 

@@ -8,7 +8,7 @@
 
 比如，要想查找**和网络相关的**命令，就可以输入：
 
-![](img1.png)
+![终端显示 apropos network 的三条搜索结果](img1.png)
 
 ```bash
 $ apropos network
@@ -26,7 +26,7 @@ ctstat (8)           - unified linux network statistics
 
 有趣的是，该命令的早期源代码中，有一处单词拼写错误。
 
-![](img2.png)
+![早期apropos的C代码标出apropriate拼写错误](img2.png)
 
 现代版本已经修正了这个错误：
 

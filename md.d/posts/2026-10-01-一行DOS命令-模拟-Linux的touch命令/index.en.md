@@ -6,7 +6,7 @@ On Windows, put this one-line DOS command in a batch file called touch.bat, and 
 type nul > .\"%*"
 ```
 
-![](img1.png)
+![touch.bat window labeled Powershell showing type nul > .\"%*](img1.png)
 
 Just type C:\> touch file.txt to create an empty file called file.txt. But this pretend touch differs from Linux’s touch in two important ways.
 

@@ -6,19 +6,19 @@
 
 在 2020 年产、采用了 Intel i5 处理器的 MacBook 上，使用 Safari 浏览器打开 [https://fff.kidi.ng](https://fff.kidi.ng/)，看到的效果如下（试着截一下图就知道这里为什么不得不贴照片了）：
 
-![](img1.jpg)
+![MacBook上的Safari白底页面显示浅灰色的White](img1.jpg)
 
 ----
 
 **是文字更白，还是背景色更白呢**？我们用 macOS 自带的取色工具 Digital Color Meter 来检测一下。
 
-![](img2.png)
+![macOS 自带的数码测色计](img2.png)
 
-![](img3.png)
+![数码测色计显示浅灰文字的红绿蓝值均为255](img3.png)
 
 文字的颜色为 `RGB(255, 255, 255)` 即白色（虽然看起来是浅灰色），再来看背景色。
 
-![](img4.png)
+![macOS数码测色计显示背景色为RGB 255 255 255](img4.png)
 
 也是一模一样的 `RGB(255, 255, 255)`，**竟然也是白色！可明明背景色看起来更白啊。
 
@@ -32,7 +32,7 @@ https://github.com/kiding/wanna-see-a-whiter-white 上总结了出现这种现�
 
 第 2 个条件是页面中要包含一段 HDR 视频，以使浏览器进入 HDR 模式。注意到图中中心位置明亮的白色小方块了吗？那不是拍照时屏幕的反光，而是一个小视频。查看网页源代码，可以看到对应的 `<video>` 标签：
 
-![](img5.png)
+![网页源代码中的HDR视频标签](img5.png)
 
 最后一个触发条件是一段 CSS 代码：
 

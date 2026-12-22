@@ -2,7 +2,7 @@
 
 **2024 年 11 月 12 日，BASIC 语言的发明者之一 Thomas E. Kurtz 教授与世长辞，享年 96 岁**。
 
-![](img1.jpg)
+![BASIC共同发明者凯梅尼（左）和库尔茨（右）](img1.jpg)
 
 > BASIC 语言的两位发明者：John Kemeny (图左) 和 Thomas Kurtz (图右)
 
@@ -13,7 +13,7 @@
 20 GOTO 10
 ```
 
-![](img2.png)
+![BASIC发明者约翰·凯梅尼（左）和托马斯·库尔茨（右）](img2.png)
 
 本文讲述了 1980 年代初 BASIC 代码与艺术的一次融合——ART.BAS 与 City Pop，以此来深切悼念 Thomas E. Kurtz。
 

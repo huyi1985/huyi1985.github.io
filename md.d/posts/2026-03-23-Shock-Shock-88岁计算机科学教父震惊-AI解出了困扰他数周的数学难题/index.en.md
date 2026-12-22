@@ -5,7 +5,7 @@ On February 28, 2026, 88-year-old Donald Knuth—the legendary figure hailed as 
 > Shock! Shock! I learned yesterday that an open problem I’d been working on for several weeks had just been solved by Claude Opus 4.6 ...
 
 (“Holy crap! I found out yesterday that Claude Opus 4.6 had solved an open problem I’d been working on for weeks…”)
-![](img1.webp)
+![Opening of Don Knuth’s “Claude’s Cycles,” beginning “Shock! Shock!](img1.webp)
 
 In computer science, Donald Knuth is in a league of his own.
 
@@ -16,7 +16,7 @@ In computer science, Donald Knuth is in a league of his own.
 
 A quick aside about _The Art of Computer Programming_: Bill Gates once said, “If you can read the whole thing, send me your résumé.” Su Yunlin, meanwhile, faced no shortage of obstacles when translating the book. As he later recalled: “…They said we were back to fawning over all things foreign, that we were promoting Western civilization and the Western way of life. Somehow, word even got around that the book was promoting a bourgeois lifestyle…”
 
-![](img2.webp)
+![Donald Knuth, in a yellow shirt, reads The Art of Computer Programming beside bookshelves](img2.webp)
 
 For a scholar known for his rigor and his longstanding caution about AI, this kind of reaction was highly unusual. **What exactly did the AI say that got Knuth so excited**?
 

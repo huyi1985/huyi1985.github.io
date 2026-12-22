@@ -15,7 +15,7 @@ slug: subscribe-button-text-strangeness-shoryuken
 
 环绕在红色方框周围的是一排排紧凑排列、循环播放的灰白色动画，短促且重复。与其说是动画，不如说是有规律的连续抽动，给人一种奇妙的感觉。
 
-![](img1.png)
+![Tedium首页红底订阅栏，邮箱框旁是SHORYUKEN!按钮](img1.png)
 
 > https://tedium.co 的首页
 
@@ -25,7 +25,7 @@ slug: subscribe-button-text-strangeness-shoryuken
 
 不过，如果你能读日语的罗马字，或者在街机厅挥洒过青春，那多半已经会心一笑了：**“SHORYUKEN”**，不就是**街霸**里那一记腾空而起的——升！龙！拳！
 
-![](img2.webp)
+![街霸隆的背面插画，白衣红头带，腾空打出升龙拳](img2.webp)
 
 对了，前面文本框里的那个 “**Freaking**” 看着也挺眼生的吧？不妨查一下词典，保证你会再笑一次，坏笑一次。
 
@@ -45,4 +45,4 @@ slug: subscribe-button-text-strangeness-shoryuken
 
 🔚
 
-![](img3.png)
+![二维码旁的微信搜索栏显示“计算机奇闻逸事](img3.png)

@@ -22,7 +22,7 @@ The available `module` options are: `ansible, bootlog, botnet, bruteforce, cargo
 
 It may all be fake, but genact takes its fakery pretty seriously. When **making up package version numbers**, for example, it doesn’t just pick random integers. It uses probability distributions:
 
-![](img3.png)
+![Rust code generating package version numbers using exponential and chi-squared distributions](img3.png)
 
 ```rust
 pub fn gen_package_version(rng: &mut ThreadRng) -> String {
@@ -44,7 +44,7 @@ Most values drawn from the exponential distribution are small, which fits our in
 
 Real web server logs don’t trickle out at a steady rate. They speed up and slow down because traffic itself is uneven: things can be quiet one moment, then a flurry of retries after failures or a visit from a web crawler can set off a sudden burst.
 
-![](img5.png)
+![Rust code with Chinese comments simulating random delays and bursts in log output](img5.png)
 
 ```rust
 // 正常：10–1000ms 间隔

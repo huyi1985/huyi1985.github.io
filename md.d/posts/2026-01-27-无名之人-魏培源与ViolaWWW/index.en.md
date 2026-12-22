@@ -19,13 +19,13 @@ Looking back at the evolution of the Web and its browsers:
 - In 2008, Google launched Chrome. Its lightning-fast engine and spare design reshaped the browser landscape and opened a new chapter in the history of the modern browser.
 - …
 - 
-![](img1.webp)
+![Two-row browser timeline with logos, from WorldWideWeb in 1990 to Microsoft Edge in 2015](img1.webp)
 
 Each breakthrough changed not only what it felt like to browse the Web, but also helped build, step by step, the Internet we know today.
 
 Yet amid all the bustle on the World Wide Web’s stage, one developer of Chinese descent has largely been forgotten: **Pei-Yuan Wei**, a driving force behind early Web technology.
 
-![](img2.webp)
+![Pei-Yuan Wei in a baseball cap and red-and-white striped shirt, with rocky peaks behind him](img2.webp)
 
 **Pei-Yuan Wei** was born in Pingtung County, Taiwan. Inspired by Apple’s HyperCard while studying at the University of California, Berkeley, he independently released **ViolaWWW** in 1992—the world’s first graphical browser to support web scripting, style sheets, and tables.
 
@@ -35,7 +35,7 @@ Under the hood was **Viola**, a visual, interactive programming language Wei had
 
 For all its advanced features, **ViolaWWW** ran only on the X Window System under Unix, and it eventually fell out of the race for widespread adoption. But that wasn’t the end of its story. Years later, a landmark lawsuit gave it an unexpected chance to set the record straight.
 
-![](img3.png)
+![ViolaWWW 3.3 browser window showing its world map logo and beta warning](img3.png)
 
 In 1999, the “patent troll” Eolas Technologies sued Microsoft, claiming that Internet Explorer infringed its patent. In 2003, it won a staggering **$521 million** damages award. The case sent shock waves through the Web industry: if the patent on embedding and running interactive objects in web pages were upheld, nearly all **browsers and websites that supported embedded objects could face infringement claims**.
 

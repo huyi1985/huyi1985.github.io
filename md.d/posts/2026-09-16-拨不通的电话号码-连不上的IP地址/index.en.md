@@ -18,11 +18,11 @@ In film and television, phone numbers are props, too, and they take a little tho
 
 One fun example comes from the 2003 film *Bruce Almighty*. In the theatrical release, the phone number God leaves Bruce is a real one. Once the movie came out, some poor soul started getting flooded with calls from moviegoers. The home video and TV versions changed it to **555-0123**, a number in the **555-0100–555-0199 range reserved for fiction**.
 
-![](img3.webp)
+![A hand holds a black pager with 555 0123 on its green screen](img3.webp)
 
 Some shows, though, aren’t content with made-up numbers. The “Better Call Saul” ad in *Breaking Bad* gives a New Mexico phone number: (505) 503-4455. It’s not a prop; it’s a real, registered number, and if you call it, you’ll supposedly hear a recorded message from Saul. The point wasn’t to spare some unsuspecting stranger. It was an Easter egg, and the show’s creators were hoping viewers would actually call.
 
-![](img4.webp)
+![Saul Goodman points from a “Better Call Saul!” billboard displaying 505 503-4455](img4.webp)
 
 Just like 555 phone numbers, there are “fake” IP addresses set aside for this sort of thing. To keep a public IP address casually dropped into a textbook from pointing to some company’s server, **RFC 5737** reserves three blocks:
 
@@ -34,7 +34,7 @@ RFC 5735 explicitly says these addresses **should not** appear on the public int
 
 Phone numbers and IP addresses aren’t the only ones with fictional counterparts. There are **fictional domain names**, too. RFC 2606 sets aside names like `example.com` and `example.net`, along with entire top-level domains such as `.test`, `.invalid`, and `.localhost`, for use in examples. But unlike a fictional 555 number, `www.example.com` does actually work. There’s just not much to see when you get there.
 
-![](img5.webp)
+![Example Domain page at example.com explains its use in documentation and includes a Learn more link](img5.webp)
 
 What’s funny is that Hollywood made 555 instantly recognizable as a fake number years ago, but fake public IP addresses like `203.0.113.x` still haven’t caught on. Good luck finding a show that uses a TEST-NET address. **Private IP addresses** like `192.168.x.x`, on the other hand, make it onto the screen all the time.
 

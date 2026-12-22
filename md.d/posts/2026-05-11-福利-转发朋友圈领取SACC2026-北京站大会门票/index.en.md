@@ -1,6 +1,6 @@
 # Giveaway: Share This Post on WeChat Moments for a Free Ticket to SACC2026 Beijing
 
-![](img1.webp)
+![SACC 2026 Beijing poster with a glowing wireframe globe above a human figure](img1.webp)
 
 **Giveaway Rules:**
 

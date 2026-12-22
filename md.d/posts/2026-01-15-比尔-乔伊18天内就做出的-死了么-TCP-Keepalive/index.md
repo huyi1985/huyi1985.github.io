@@ -2,7 +2,7 @@
 
 **比尔·乔伊**（Bill Joy）何许人也？
 
-![](img1.webp)
+![比尔·乔伊微笑坐在显像管显示器和键盘旁](img1.webp)
 
 他是 **vi 编辑器**的作者，是 **BSD UNIX** 的设计者之一，还是 **Sun** Microsystems 公司的联合创始人，被《Fortune》杂志誉为**互联网时代的爱迪生**（The Edison of the Internet）。
 
@@ -20,7 +20,7 @@
 
 比尔·乔伊在 TCP 协议的实现代码中，于已有 5 种定时器的基础上，加入了 2 种新的定时器：
 
-![](img2.png)
+![C代码将TCP计时器总数设为7并定义两个保活计时器](img2.png)
 
 ```c
 #define TCPT_NTIMERS 7
@@ -37,7 +37,7 @@
 
 大概 24 小时后，1981 年 11 月 26 日，比尔·乔伊刚完成了对 `mount` 命令功能的扩充，就投入到 TCP Keepalive 的工作中，一上来就推翻了前一天的设计。把 `TCPT_KEEPTTL` 定时器从 `t_timer` 数组挪出，增加了一个空闲时间计数器 `t_idle`。
 
-![](img3.png)
+![C代码定义四个定时器和标有星号的空闲计数器t_idle](img3.png)
 
 ```c
 #define TCPT_NTIMERS 4
@@ -58,7 +58,7 @@ struct tcpcb {
 
 在 11 月 26 日这一天，比尔·乔伊应该还是在设计，只是把处理定时器事件的架子搭好了，并没有实际实现，而是直接 `return`：
 
-![](img4.png)
+![TCP定时器代码用瓢虫标出timertype错误，保活分支直接返回](img4.png)
 
 ```c
 /*
@@ -99,7 +99,7 @@ tcp_timers(tp, timer)
 * 18 天内完成 60 余次的代码提交
 * 实现了一个 RFC 793 中不存在的功能，为后续 40 多年的发展——TCP 是**可靠**的连接——奠定了基础
 
-![](img5.png)
+![带中文注释的TCP保活定时器C代码](img5.png)
 
 🔚
 

@@ -37,15 +37,15 @@ As you can see, *price* and *prime* differ only in their final sound (プライ*
 
 Someone else turned the lyrics into a UML state diagram, reusing the two states for **ス** and **ム**:
 
-![](img1.webp)
+![Japanese lyrics state diagram with branching and looping arrows, katakana boxes, and start/end ovals](img1.webp)
 
 Of course, diagramming song lyrics is nothing new. “Hey Jude” got its own famous “flowchart,” which even made it onto T-shirts.
 
-![](img2.webp)
+![White T-shirt printed with a Hey Jude lyrics flowchart ending in a “na” loop](img2.webp)
 
 
 The technical term for the “Hey Jude” flowchart is **railroad diagram** (more formally, a syntax diagram). The lines fan out like railroad tracks: branches give you choices, loops tell you what you can repeat, and any path that takes you from the entrance all the way to the exit produces a grammatically valid sentence.
 
 The best-known set of railroad diagrams is up on json.org. When Douglas Crockford defined JSON in 2001, he used railroad diagrams to show its syntax at a glance.
 
-![](img3.webp)
+![JSON syntax railroad diagrams with braces around object fields and brackets around array values](img3.webp)

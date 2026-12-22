@@ -23,4 +23,4 @@ Getting online wasn’t easy in those days, so the rates had to be hard-coded. T
 
 Figure 3 shows the `units` command running on a modern Linux system. Today’s GNU `units` comes with a script called `units_cur` that can fetch the latest exchange rates online and update the local currency table. The script, however, threw an error.
 
-![](img3.png)
+![Terminal shows units converting USD to CNY and units_cur returning a 404 error](img3.png)

@@ -14,7 +14,7 @@ This retro “Radio Time Machine” was developed by Japanese advertising and cr
 
 Staff shortages and difficulties communicating with older adults are longstanding challenges in elder care. Whether AI can help ease them remains to be seen. Care homes that tried the Radio Time Machine reported that residents smiled noticeably more and spoke up more often. Some who had struggled to remember even their loved ones’ names were able to recall details about their families and their youth as the familiar sounds of the era brought back memories.
 
-![](img2.png)
+![A gray-haired person faces a vintage-style radio on a wooden table](img2.png)
 
 Choosing a physical radio over an app was no accident. The developers point out that, unlike a screen, a radio doesn’t need anyone to keep looking at it. It can sit in a common room and play in the background, letting several people listen at once and giving conversation a chance to start naturally. In a nursing home, that unobtrusiveness makes it easier for the radio to fit into the rhythms of daily life.
 

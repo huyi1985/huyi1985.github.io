@@ -8,7 +8,7 @@ To most developers, `curl` is just a simple command. Type `curl https://api.exam
 
 **curl was born in 1998**. Swedish programmer **Daniel Stenberg** was tired of copying exchange rates from a web page by hand, so he **whipped up** a script to fetch them. No one expected this “lazy person’s tool” to become a pillar of internet infrastructure 28 years later.
 
-![](img1.webp)
+![Daniel Stenberg reclines barefoot in a blue jacket on a lawn lounger](img1.webp)
 
 On June 15, 2026, Daniel announced that the curl project would stop accepting all security vulnerability reports from July 1 through August 3. The release of curl 8.22.0, originally planned for August, was also pushed back to September 2.
 

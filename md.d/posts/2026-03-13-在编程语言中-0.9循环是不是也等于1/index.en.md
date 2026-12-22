@@ -10,7 +10,7 @@ The other day I thought of another slightly counterintuitive math question, thou
 
 **Does 0.999999… (0.9 repeating) equal 1?**
 
-![](img1.webp)
+![Black 0.999… on white, with the 9s shrinking toward the right](img1.webp)
 **0.9 repeating = 1** is true in mathematics. But what about in programming languages?
 
 Here’s where it gets interesting. **In mainstream programming languages**, a simple arithmetic expression **came out to 1 every time**, while **arbitrary-precision calculators and libraries got it “wrong.”**

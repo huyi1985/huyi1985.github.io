@@ -4,7 +4,7 @@ Would you believe it? A (sort of) playable game of Minesweeper—with an 8×8 gr
 
 Not 247 **lines**. 247 **characters**. Here it is in all its glory:
 
-![](img1.webp)
+![Dark blog screenshot showing a syntax-highlighted block of 247-character JavaScript Minesweeper code](img1.webp)
 
 Believe it or not, you can drop this code straight into a browser and run it.
 
@@ -16,7 +16,7 @@ A few years ago, just for fun, yui, the author of “247-character Minesweeper,�
 
 With a little formatting, you can see that the whole thing defines just two functions:
 
-![](img2.png)
+![Syntax-highlighted Minesweeper JavaScript defining two arrow functions, b and m](img2.png)
 
 - **`b()`** runs the game logic, handling clicks, revealing cells, and placing flags.
 - **`m()`** renders the interface, recursively drawing each cell of the 8×8 grid and putting a counter on the last line to show how many safe cells remain.

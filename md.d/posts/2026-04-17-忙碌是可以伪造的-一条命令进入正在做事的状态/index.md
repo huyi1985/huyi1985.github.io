@@ -22,7 +22,7 @@
 
 别看只是“造假”，genact 在这件事上可还挺认真的呢。比如在**伪造软件包版本号**时，它没有使用简单的随机整数，而是引入了概率分布：
 
-![](img3.png)
+![用指数分布和卡方分布生成包版本号的Rust代码](img3.png)
 
 ```rust
 pub fn gen_package_version(rng: &mut ThreadRng) -> String {
@@ -44,7 +44,7 @@ pub fn gen_package_version(rng: &mut ThreadRng) -> String {
 
 真实的 Web 服务器日志不会匀速输出，而是忽快忽慢；因为流量本身就不是均匀分布的，平时安静，一旦触发事件就突然密集爆发，比如大量失败重试、爬虫抓取等。
 
-![](img5.png)
+![带中文注释的Rust代码，模拟日志随机间隔和突发输出](img5.png)
 
 ```rust
 // 正常：10–1000ms 间隔

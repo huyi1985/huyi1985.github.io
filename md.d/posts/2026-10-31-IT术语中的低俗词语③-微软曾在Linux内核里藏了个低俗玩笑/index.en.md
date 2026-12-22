@@ -8,7 +8,7 @@ Take a look at this line of code. Can you read what it says?
 
 Read `6` as `G`, `5` as `S`, `1` as `I`, and `0` as `O`, and the hexadecimal number `B16B00B5` spells **BIG BOOBS**.
 
-![](img1.webp)
+![Dictionary entry for “boob” with Chinese translations for mistake, breast, and idiot](img1.webp)
 
 In July 2012, a Linux kernel developer spotted this hexadecimal number during a mailing list discussion about the driver code for **Microsoft’s Hyper-V virtualization platform**.
 
@@ -23,7 +23,7 @@ The commit was titled `Drivers: hv: Change the hex constant to a decimal constan
 +#define HV_LINUX_GUEST_ID_HI 2976579765
 ```
 
-![](img2.webp)
+![Kernel commit diff replacing hexadecimal 0xB16B00B5 with its decimal equivalent, 2976579765](img2.webp)
 
 See what they did there? The value didn’t change at all. **They just switched it from hexadecimal to decimal.**
 

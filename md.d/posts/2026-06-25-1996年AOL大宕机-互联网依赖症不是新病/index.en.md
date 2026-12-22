@@ -8,7 +8,7 @@ But news footage from the time tells us **otherwise**.
 
 On August 7, 1996, AOL (America Online), then the world’s largest provider of internet access and online services, went down for a full 19 hours, knocking 6 million users offline.
 
-![](img1.webp)
+![Collage of an AOL login screen, floppy disks, trial CD, dial-up modem, and telephone handset](img1.webp)
 
 News cameras captured the frustration and anxiety of people suddenly cut off from the internet.
 
@@ -18,7 +18,7 @@ Back then, people seemed fond of describing the internet in slightly grandiose t
 
 One moment in the footage is especially striking. The “net junkies” of 30 years ago could order a steak online from an internet café. In 1996, of all years! It was precisely this kind of romantic vision of online commerce that gave us an odd little status code in the early HTTP specifications: **402 Payment Required**.
 
-![](img2.webp)
+![AOL shopping window with a steak photo, four sirloins for $36, and an order button](img2.webp)
 
 The designers were ahead of their time. One day, they imagined, websites and content services might charge for access. A browser that received a 402 response would automatically pay and then carry on loading the resource—as easy as dropping a coin into a vending machine. In practice, though, hardly anyone used 402 for years afterward.
 

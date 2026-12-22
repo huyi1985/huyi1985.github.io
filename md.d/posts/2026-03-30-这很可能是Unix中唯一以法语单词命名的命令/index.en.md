@@ -8,7 +8,7 @@ The name describes what the command does almost exactly: it searches the man pag
 
 For example, to find **network-related** commands, you can type:
 
-![](img1.png)
+![Terminal showing three results for apropos network: s3cmd, byteorder, and ctstat](img1.png)
 
 ```bash
 $ apropos network
@@ -26,7 +26,7 @@ The choice of name feels like a product of its time and place. Berkeley in the 1
 
 Amusingly, there was a typo in the command’s early source code.
 
-![](img2.png)
+![Early apropos C code highlights the misspelling “apropriate” in a printf message](img2.png)
 
 Modern versions have fixed it:
 

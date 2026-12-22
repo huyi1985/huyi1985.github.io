@@ -10,7 +10,7 @@ The 控 here isn’t the one in “lolicon,” where it’s short for “complex
 
 Japan was just catching its first personal computer boom. Computers back then couldn’t do much, were a pain to use, and cost a fortune. For kids in most households, having one of their own was a pipe dream. But if these young **naikon** heard that a department store or electronics shop had a demo unit on display, they’d drop by every few days to tap away at the keyboard. They might have no idea what they were typing, but as long as something showed up on the screen, they were happy.
 
-![](img2.webp)
+![Pencil sketch of a backpacked boy typing at a shop computer beside a frowning clerk](img2.webp)
 
 Other **naikon** weren’t content just to fiddle with the keyboard. They copied program listings out of magazines and even wrote their own programs with pen and paper. Whenever they got a turn on a shop’s demo machine, they’d sneakily type in the code they’d collected and wait eagerly to see what it did—until a clerk caught them and kicked them out.
 

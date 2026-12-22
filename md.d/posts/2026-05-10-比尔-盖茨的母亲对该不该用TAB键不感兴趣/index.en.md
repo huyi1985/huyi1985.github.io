@@ -18,6 +18,6 @@ The Microsoft engineer replied:
 
 “Bill Gates’s mother doesn’t care whether you use the Tab key.”
 
-![](img1.webp)
+![Bill Gates and his mother smile beside a tree, both dressed in white](img1.webp)
 
 The joke settled it: Tab stayed.

@@ -173,4 +173,4 @@ Typed Japanese 完全是基于 TypeScript 的类型系统构建的，利用**泛
 
 🔚
 
-![](img1.png)
+![二维码旁的微信搜索栏显示“计算机奇闻逸事](img1.png)

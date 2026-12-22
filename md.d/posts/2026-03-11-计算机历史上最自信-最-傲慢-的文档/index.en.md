@@ -10,7 +10,7 @@ The man page is unsigned, but `init` was most likely written by **Ken Thompson**
 
 On the PDP-11, all of `init` fit into a few hundred lines of assembly. Ken probably figured: **What could possibly go wrong in a program this short?**
 
-![](img2.webp)
+![Bearded man in a striped shirt rests his head beside a chessboard and clock](img2.webp)
 
 By **Unix V4**, though, that “confidence” had suddenly vanished. Here’s how the `init` man page ended:
 

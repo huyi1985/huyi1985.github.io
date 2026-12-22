@@ -1,4 +1,4 @@
-![](img1.webp)
+![黑底绿点组成的井字棋棋盘，上排为OXO](img1.webp)
 Alexander Douglas writes OXO for EDSAC
 Graphics & Games
 Alexander Douglas was a Cambridge University PhD candidate when he designed one of the earliest computer games, a version of Tic-Tac-Toe (known in Britain as 'Naughts and Crosses’), called OXO. Played on Cambridge's EDSAC computer, OXO allowed a player to choose to start or to allow the machine to make the first move. Using a rotary telephone dial to enter their moves, the EDSAC would display the game board on a 35 x 15 dot cathode ray tube. Few outside of Cambridge ever played OXO.
@@ -7,7 +7,7 @@ Alexander Douglas was a Cambridge University PhD candidate when he designed one 
 
 |OXO|   |
 |---|---|
-|[![](img2.webp)](https://en.wikipedia.org/wiki/File:OXO_emulated_screenshot.png)<br><br>_OXO_ played in an [EDSAC](https://en.wikipedia.org/wiki/EDSAC "EDSAC") simulator for the [Classic Mac OS](https://en.wikipedia.org/wiki/Classic_Mac_OS "Classic Mac OS")|   |
+|[![EDSAC模拟器中的OXO棋盘、文本输出和旋转拨号盘](img2.webp)](https://en.wikipedia.org/wiki/File:OXO_emulated_screenshot.png)<br><br>_OXO_ played in an [EDSAC](https://en.wikipedia.org/wiki/EDSAC "EDSAC") simulator for the [Classic Mac OS](https://en.wikipedia.org/wiki/Classic_Mac_OS "Classic Mac OS")|   |
 |[Designer](https://en.wikipedia.org/wiki/Video_game_designer "Video game designer")|[A S Douglas](https://en.wikipedia.org/wiki/A_S_Douglas "A S Douglas")|
 |[Platform](https://en.wikipedia.org/wiki/Computing_platform "Computing platform")|[EDSAC](https://en.wikipedia.org/wiki/EDSAC "EDSAC")|
 |Release|- [UK](https://en.wikipedia.org/wiki/United_Kingdom "United Kingdom"): 1952|
@@ -22,7 +22,7 @@ _OXO_, along with a [checkers](https://en.wikipedia.org/wiki/Checkers_\(1952_vi
 
 ## History
 
-[![](img3.webp)](https://en.wikipedia.org/wiki/File:EDSAC_\(19\).jpg)
+[![黑白照片中成排的EDSAC计算机机架](img3.webp)](https://en.wikipedia.org/wiki/File:EDSAC_\(19\).jpg)
 
 The [Electronic Delay Storage Automatic Calculator](https://en.wikipedia.org/wiki/Electronic_Delay_Storage_Automatic_Calculator "Electronic Delay Storage Automatic Calculator") in 1948
 

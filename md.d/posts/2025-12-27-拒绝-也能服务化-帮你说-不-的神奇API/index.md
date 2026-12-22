@@ -20,7 +20,7 @@
 
 > 项目地址：https://github.com/hotheadhacker/no-as-a-service
 
-![](img1.png)
+![兔八哥说NO，下方标题注明API随机返回拒绝理由](img1.png)
 
 现在，一个 GET 请求释放了一切说”不“时的心理负担，只需要
 
@@ -30,7 +30,7 @@ GET /no
 
 就会随机得到一个理由：
 
-![](img2.png)
+![五次 curl 请求各返回一条拒绝理由](img2.png)
 
 * "I accidentally glued myself to the couch."（我不小心把自己粘在沙发上了）
 * "My goldfish is getting married that day, I have to attend."（我的金鱼那天要结婚，我必须参加婚礼）

@@ -6,7 +6,7 @@ The Nginx community has spent **over a year debating whether its error pages sho
 
 In March 2025, a developer submitted a patch to Nginx with a cheeky title: **"🌙 Saving Millions of Eyes: Dark Mode Support for Nginx Error Pages"**. The PR description had an even better pun: **💡 Dark error pages – a bright future for Nginx!**
 
-![](img1.webp)
+![Closed Nginx dark mode pull request featuring a “MY EYES” cartoon with smoking eyes](img1.webp)
 
 Adding dark mode isn’t exactly complicated. It takes one line of HTML:
 
@@ -22,15 +22,15 @@ But the patch was quickly rejected. On March 17, a maintainer closed the PR with
 
 That’s when things got more interesting. On March 20, F5, the company behind Nginx, ran a public poll asking whether people wanted dark mode support. The result: **598 thumbs up, 60 thumbs down**. More than 90% voted in favor. It was a landslide.
 
-![](img2.webp)
+![Nginx error page dark mode poll with 598 thumbs up and 60 thumbs down](img2.webp)
 
 But the poll didn’t change anything. Two and a half months later, on June 5, someone finally asked: Did anything come of that poll?
 
-![](img3.webp)
+![GitHub discussion #722 asks whether the Nginx dark mode vote changed anything](img3.webp)
 
 No response. Zero replies. Three weeks later, on June 27, the developer who’d submitted the original PR opened a Discussion and asked again: What’s next for dark mode?
 
-![](img4.webp)
+![GitHub discussion asking whether to merge PR #567 for dark mode on Nginx error pages](img4.webp)
 
 Still no response. Still zero replies.
 

@@ -25,7 +25,7 @@ So here is what the line means:
 4. The file size is always 0 and created time is the same as boot time.
 5. You can use it with the redirection operation ‘>’ as follows:
 
-![](img1.png)
+![终端显示日期，将date重定向到/dev/null后无输出](img1.png)
 
 Example Code
 
@@ -33,7 +33,7 @@ So that’s it folks, hope it helps you to understand all future /dev/null jokes
 
 Press enter or click to view image in full size
 
-![](img2.webp)
+![漫画中外星人看着虫洞把发往/dev/null的比特吐成一堆](img2.webp)
 
 ## Wikipedia
 

@@ -14,7 +14,7 @@ Recently, on a street in Macao, China, an elderly woman was looking down at her 
 
 Badly startled, the woman began shouting at the robot. Police arrived shortly afterward and “took it away.”
 
-![](img2.webp)
+![Humanoid robot raises an arm beside a woman, then walks away with two people](img2.webp)
 
 People online joked that this might be the first “robot arrest” in human history.
 
@@ -28,7 +28,7 @@ If the robot in Macao merely “scared someone,” this one in Shaanxi actually 
 
 In the video, a dancing robot is giving it everything it has in a street performance, swinging its limbs in big, vigorous moves. A child in the front row leans in for a better look. The robot spins around and delivers a “spinning slap,” landing squarely on the child’s cheek.
 
-![](img3.webp)
+![A robot in a red scarf reaches near a child’s face as onlookers watch](img3.webp)
 
 Stunned, the child instinctively covers their cheek and freezes in place.
 
@@ -42,7 +42,7 @@ With robots repeatedly “stepping out of line,” humans are finally starting t
 
 Recently, a startup called Memvid posted a job listing:
 
-![](img4.png)
+![Dark recruitment poster reads “Get Paid To Bully AI,” offering $800 for eight hours](img4.png)
 
 * Position: Professional AI “Bully”  
 * Pay: $100 an hour for 8 hours, $800 total  

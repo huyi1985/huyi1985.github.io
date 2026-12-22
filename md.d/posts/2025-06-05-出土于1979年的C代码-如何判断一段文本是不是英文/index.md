@@ -5,7 +5,7 @@
 // https://www.tuhs.org/cgi-bin/utree.pl?file=V7/usr/src/cmd/file.c
 ```
 
-![](img1.png)
+![早期file命令的C代码，统计字母和标点以识别英文](img1.png)
 
 这个函数使用了一些简单的统计启发规则，基于以下几个语言统计特征来判断文本是否为英语：
 

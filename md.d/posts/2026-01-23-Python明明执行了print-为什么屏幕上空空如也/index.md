@@ -37,7 +37,7 @@ $ python3 hello.py | tee
 
 可以通过如下代码查看缓冲模式：
 
-![](img1.png)
+![Python代码对比直接运行与管道运行的输出延迟](img1.png)
 
 ```python
 import sys

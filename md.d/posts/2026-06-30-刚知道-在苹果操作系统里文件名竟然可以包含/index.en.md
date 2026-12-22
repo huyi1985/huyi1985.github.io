@@ -32,7 +32,7 @@ And it worked.
 
 Back in Finder, `e:f.txt` showed up as a file named `e/f.txt`. The colon `:` had turned back into a slash `/`.
 
-![](img2.webp)
+![Finder shows three names with slashes; Terminal lists the same names with colons](img2.webp)
 
 ## “User-visible schizophrenia”
 
@@ -50,7 +50,7 @@ That same year, Steve Jobs left Apple after a falling-out with the board and fou
 
 Few people could have guessed that this Unix-like system, originally built for NeXT computers, would change Apple’s fortunes a decade later when Jobs returned.
 
-![](img3.webp)
+![Magazine spread titled “Steve Jobs Comes Back,” with Jobs in front of the NeXT logo](img3.webp)
 
 The turning point came in 1996. Apple was struggling with both its product lineup and the direction of its operating system, and talks to acquire Be Inc. fell apart at the last minute over the price. That December, Apple announced it would buy NeXT for about $400 million. **The king was back.**
 
@@ -58,6 +58,6 @@ Once the deal closed, **two diametrically opposed path conventions** had to coex
 
 The engineers’ solution was to **add a translation layer between the two**, swapping `/` and `:` whenever a filename crossed from one layer to the other. Simple enough, but it came at a cost: files were stuck with a permanent “double identity.” The very same file was called `a/b` in Finder and `a:b` in Terminal.
 
-![](img4.webp)
+![Apple’s Unix–Mac OS integration paper with “user-visible schizophrenia” highlighted](img4.webp)
 
 At the **2000 USENIX Annual Technical Conference**, Apple engineers called this “**user-visible schizophrenia**” in their paper “The Challenges of Integrating the Unix and Mac OS Environments.” When your own engineers roast a design in a formal academic paper, you know it’s awkward.

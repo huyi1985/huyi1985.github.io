@@ -4,8 +4,8 @@
 
 但 **guthib.com** 这个山寨了 github.com 的域名没有广告，没有自动跳转，仅仅就是为了说一句“You spelled it wrong.”——你错了。
 
-![](img1.png)
-![](img2.png)
+![guthib.com网页以黑色大字提示「你拼错了」](img1.png)
+![谷歌搜索guthib建议github，首条结果说拼错了](img2.png)
 
 据说这个山寨域名是 github.com 为了防止相似域名被滥用而注册的，但无从考证。
 

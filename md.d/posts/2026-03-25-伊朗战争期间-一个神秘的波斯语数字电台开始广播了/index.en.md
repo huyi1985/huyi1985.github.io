@@ -10,7 +10,7 @@ By monitoring the signal from multiple locations and triangulating its source, P
 
 The broadcast’s technical features closely match those of a form of communication widespread during the **Cold War**: the **numbers station**. These stations transmit strings of seemingly random numbers or codes over shortwave to convey encrypted messages. As researchers have noted, such broadcasts typically serve intelligence agencies and are one piece of a larger intelligence operation.
 
-![](img1.webp)
+![Black-and-white antenna tower beside two rows of pixelated digits reading 02588](img1.webp)
 
 Numbers stations date back to World War I, but their heyday came during the Cold War between the United States and the Soviet Union. As espionage grew more sophisticated, countries began using automated voice systems to send encoded numbers over shortwave to agents around the world.
 

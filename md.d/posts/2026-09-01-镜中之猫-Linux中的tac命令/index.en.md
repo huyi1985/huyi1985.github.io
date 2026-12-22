@@ -2,7 +2,7 @@
 
 There’s a lesser-known “cat” in the Linux world called tac. Run tac file.txt, and the last line of the file comes out first, followed by the second-to-last. The whole file is printed backward, one line at a time (Figure 2).
 
-![](img1.webp)
+![Linux penguin beside terminal panels showing cat printing five lines and tac reversing their order](img1.webp)
 
 Unlike tail, which only shows the last few lines of a file, tac reverses the order of the entire file. It can come in handy alongside commands like head and grep when you want the newest log entries at the top, where they’re a little easier to read.
 

@@ -2,7 +2,7 @@
 
 Around 1987, while the Computer Systems Research Group at UC Berkeley was developing BSD Unix, one programmer gave a function a decidedly impolite name: `die_you_gravy_sucking_pig_dog()`. In plain English: “Die, you gravy-sucking pig dog!”
 
-![](img1.png)
+![Syntax-highlighted BSD shutdown function named die_you_gravy_sucking_pig_dog, with reboot and halt branches](img1.png)
 
 The name sounds like an insult, but the function has a perfectly respectable job: shutting down or rebooting the system. Once the shutdown countdown hits zero, it writes to the system log, recording who initiated the shutdown or reboot. Then it rings the terminal bell twice with two ASCII bell characters (`\007`) to announce that the system’s time is up. Finally, it carries out the shutdown or reboot.
 

@@ -6,7 +6,7 @@
 type nul > .\"%*"
 ```
 
-![](img1.png)
+![touch.bat 窗口显示命令 type nul > .\"%*](img1.png)
 
 只需 C:\> touch file.txt，就能新建一个空文件 file.txt。不过这个伪 touch 命令有两个和 Linux 的 touch 很不一样的地方。
 

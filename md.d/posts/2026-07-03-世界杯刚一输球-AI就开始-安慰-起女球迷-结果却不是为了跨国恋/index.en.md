@@ -6,7 +6,7 @@ You’d be forgiven for thinking this clumsy pickup line was just some pent-up, 
 
 In fact, it comes from a case study shared by entrepreneur Ben Guez. He showed how an AI agent could string together **trend monitoring, content generation, targeted distribution, and user acquisition** into one fully automated growth pipeline.
 
-![](img1.webp)
+![Ben Guez’s LinkedIn profile with a smiling headshot and childhood photo banner](img1.webp)
 
 Guez built his pipeline around that brief, emotionally charged window after a World Cup match. He used **OpenClaw** to monitor fixtures and scores in real time. The moment a team lost, the system generated a video for that country from a preset template and uploaded it through Instagram’s publishing API. No human had to lift a finger.
 
@@ -14,7 +14,7 @@ Guez built his pipeline around that brief, emotionally charged window after a Wo
 
 More than a dozen countries, more than a dozen nearly identical videos—all churned out the same way.
 
-![](img2.webp)
+![Twelve thumbnails show the same man by a train window, inviting different female fans to DM](img2.webp)
 
 The clever bit was how Guez used Instagram’s **Trial Reels** feature. Instagram designed Trial Reels to let creators test the waters: the videos are shown to non-followers first so creators can see how they perform, and they don’t appear on the creator’s profile.
 

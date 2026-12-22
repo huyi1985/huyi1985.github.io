@@ -6,7 +6,7 @@ Meanwhile, college freshmen cracking open Tan Haoqiang’s textbook to learn C a
 
 And yet the following C code will **most likely** compile just fine:
 
-![](img1.png)
+![C code sets integer $foo to 10 and prints it with printf](img1.png)
 
 ```c
 #include <stdio.h>
@@ -29,7 +29,7 @@ In the world of assemblers and linkers, symbols like `foo$bar` aren’t unusual,
 
 In the GCC source code, you can see the lexer stepping through the input one character at a time. When it hits a `$`, it checks the `dollars_in_ident` flag. If the flag is true, the lexer adds `$` to the identifier it’s building. If it’s false, the lexer treats `$` as an unrecognized character and immediately hits `return false`, which leads to an error.
 
-![](img2.webp)
+![GCC’s lex.cc with the dollars_in_ident check highlighted](img2.webp)
 
 Incidentally, the `$` at the start of a PHP variable name (though some would argue it isn’t part of the name itself) has a special name in programming languages: a **sigil**. The word originally meant a symbol imbued with magical power.
 

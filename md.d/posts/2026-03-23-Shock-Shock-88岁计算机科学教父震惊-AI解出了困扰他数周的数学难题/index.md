@@ -5,7 +5,7 @@
 > Shock! Shock! I learned yesterday that an open problem I’d been working on for several weeks had just been solved by Claude Opus 4.6 ...
 
 （“卧槽！一个我已经研究了数周的未解问题，昨天竟然被 Claude Opus 4.6 解决了……”）
-![](img1.webp)
+![高德纳《克劳德的环》开篇，首句连呼两次震惊](img1.webp)
 
 在计算机科学领域，Donald Knuth 的地位无人能及。
 
@@ -16,7 +16,7 @@
 
 关于《计算机程序设计艺术》这本书，说点题外话。比尔·盖茨曾说过：“如果你能把这本书全部读完，就把简历寄给我吧。”而苏运霖老师在翻译这本书的过程中，可谓困难重重，他曾回忆道：……说我们又在搞崇洋媚外的一套，说我们宣扬西方的文明，宣扬西方的生活方式，不知怎么回事，当时竟传出，这本书是宣扬资产阶级生活方式的……
 
-![](img2.webp)
+![穿黄衬衫的克努特在书架旁翻阅《计算机程序设计艺术》](img2.webp)
 
 对于一位以严谨著称、向来对 AI 持谨慎态度的学者来说，这种表达方式极为罕见。**AI 到底说了什么，让 Knuth 如此兴奋**？
 

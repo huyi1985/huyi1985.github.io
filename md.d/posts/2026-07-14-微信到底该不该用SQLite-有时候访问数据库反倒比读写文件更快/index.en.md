@@ -2,7 +2,7 @@
 
 A debate over **how WeChat should store chat messages** recently got developers talking.
 
-![](img1.webp)
+![Yunfeng’s post recommending text files over SQLite for WeChat chat logs](img1.webp)
 
 It started when Yunfeng (@cloudwu), a former engine architect at NetEase, quipped:
 

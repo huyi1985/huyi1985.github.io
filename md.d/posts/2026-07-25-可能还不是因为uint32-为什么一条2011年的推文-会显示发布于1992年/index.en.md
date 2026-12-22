@@ -2,11 +2,11 @@
 
 Japanese comedian Eiko Kano once published a post on X (Twitter) with a rather surprising date: **September 2, 1992**. Twitter didn’t launch until 2006, so Kano, who was only 10 in 1992 and hadn’t yet made his showbiz debut, clearly couldn’t have posted it then.
 
-![](img1.webp)
+![Eiko Kano’s tweet with “10:07 pm · 2 Sep 1992” boxed in red](img1.webp)
 
 Decoding the **Snowflake ID** in the post’s URL (`145669840114425857`, whose top 41 bits store a timestamp in milliseconds) puts the actual posting date at **December 11, 2011**.
 
-![](img2.webp)
+![Twitter ID decoder showing December 11, 2011 and a color-coded bit breakdown](img2.webp)
 
 One of the more convincing explanations so far is that the system mistakenly treated the millisecond timestamp `1323565370000` as a **32-bit unsigned integer**, causing an integer overflow:
 
@@ -23,4 +23,4 @@ But there may be another twist!
 
 I just noticed that the post’s date **changes depending on where you view it from**: in Singapore, it’s the version that time-traveled back to **1992**; in the US, it shows the correct year, **2011**.
 
-![](img3.png)
+![Same tweet in two screenshots: 2 Sep 1992 in Singapore, 11 Dec 2011 in US](img3.png)

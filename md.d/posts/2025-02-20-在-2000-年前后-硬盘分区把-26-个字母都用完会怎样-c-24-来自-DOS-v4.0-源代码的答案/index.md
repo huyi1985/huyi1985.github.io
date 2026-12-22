@@ -4,7 +4,7 @@
 
 如下图所示，**fdisk**命令仅有黑底白字的交互式文本界面，用户需要根据一系列提示，通过输入作为选项的数字来完成磁盘分区的管理。
 
-![](img1.webp)
+![MS-DOS 6的FDISK黑底白字分区菜单](img1.webp)
 
 那时的硬盘不但贵，而且容量还很小（几 G 到小几十 G），自然也就没有必要创建过多的磁盘分区了，一般 3～5 个分区足以。
 
@@ -12,13 +12,13 @@
 
 好在现在利用虚拟机软件就可以轻松进行这个试验。
 
-![](img2.png)
+![FDISK列出D至Y逻辑盘，剩余673MB](img2.png)
 
 如图所示，我们一口气创建了 D～Y 共 22 个分区，还有最多 673MB 空闲空间可以分配给 Z 盘。
 
 若将 100MB 作为 Z 盘的大小。尽管此时还有 500 多 MB 的空闲空间，但 **fdisk** 报错了：Maximum number of Logical DOS Drives installed.
 
-![](img3.png)
+![FDISK列出D至Z盘，提示逻辑驱动器已达上限](img3.png)
 
 可见，使用 **fdisk** 最多只能创建 1 个主分区 C 加上 D～Z 23 个逻辑分区。
 
@@ -26,13 +26,13 @@
 
 2024 年 4 月 25 日，微软开源了 MS-DOS 4.0 的源代码（🔗 [https://github.com/microsoft/MS-DOS/tree/main/v4.0](https://github.com/microsoft/MS-DOS/tree/main/v4.0)）。以“Maximum number of Logical DOS Drives installed.”这个错误信息为线索，就可以跟踪到是哪里限制了最多只能创建 24 个分区（1 个主分区+23 个逻辑分区）。
 
-![](img4.png)
+![微软宣布开源 MS-DOS 4.0 的博客截图](img4.png)
 
 > https://opensource.microsoft.com/blog/2024/04/25/open-sourcing-ms-dos-4-0/
 
 这条错误信息存储在一个叫作 `error_27` 的变量中，而使用了这个变量的地方是
 
-![](img5.png)
+![FDISK源码高亮第1058行：显示error_27](img5.png)
 
 > https://github.com/microsoft/MS-DOS/blob/main/v4.0/src/CMD/FDISK/C_MENUS.C#L1058
 
@@ -40,7 +40,7 @@
 
 那这个 `else` 分支对应的 `if` 判断条件是什么呢？
 
-![](img6.png)
+![FDISK源码高亮第943行：defined_drives < c24](img6.png)
 > https://github.com/microsoft/MS-DOS/blob/main/v4.0/src/CMD/FDISK/C_MENUS.C#L943
 
 请看 943 行。没想到啊，堂堂微软的高级工程师也直接写死（hard code）了一个`24`啊。说好的“常量是编写健壮、可维护和可读代码的重要实践”呢？这里 `c()` 的作用是类型转换，`#define c(c) ((char)(c))`，即将 `24` 转换成 8 位无符号整数。
@@ -51,9 +51,9 @@
 
 真这样做的话就会发现，系统启动时会出现“*Warning: Logical drives past Z exist and will be ignored.*”的警告信息。并且会优先为每块硬盘中的主分区分配盘符。例如，这里第 1 块硬盘单独使用时有 C～Z 共 24 个分区；第 2 块硬盘单独使用时有 C、D 这两个分区。同时安装这两块硬盘后，D 被分配给了第 2 块硬盘的主分区，第 1 块硬盘原本 D～Y 的各个盘符分别变为 E～Z；原本的 Z 盘不再分配盘符。
 
-![](img7.png)
+![DOS硬盘状态：第一块为C及E至Z，第二块为D](img7.png)
 
-![](img8.bmp)
+![带老式电脑图标的二维码，微信搜一搜“计算机奇闻逸事](img8.bmp)
 
 ---
 
@@ -68,7 +68,7 @@
 ./v4.0/src/CMD/FDISK/FDISK.MSG:1089: char far *error_27 =
 
 ```
-![](img9.png)
+![DOS 4.0 FDISK源码红框标出盘符数量判断](img9.png)
 
 ## 多块硬盘
 

@@ -2,7 +2,7 @@
 
 2024 年 8 月， Python 软件基金会出大事了。Tim Peters，一位为 Python 贡献了 20 余年聪明才智的核心开发者竟被判罚停职 3 个月。
 
-![](img1.png)
+![Python核心开发者蒂姆·彼得斯的肖像](img1.png)
 
 Peters 荣获过 Python 软件基金会 2017 年杰出服务奖。自上世纪 90 年代初期就开始从事 Python pre-release 0.9.1 版本的开发。截至 2024 年，他的贡献量仍排名第 11 位。
 
@@ -10,7 +10,7 @@ Peters 荣获过 Python 软件基金会 2017 年杰出服务奖。自上世纪 9
 
 Peters 还撰写过《Python 之禅》(The Zen of Python)，旨在阐述 Python 的设计哲学。我们只需要输入 `import this` 这样 1 行代码就可以静心“参禅”了：
 
-![](img2.png)
+![Python 终端运行 import this 后显示《Python 之禅》](img2.png)
 
 从 2001 年到 2014 年，Peters 积极参与 Python 邮件列表的讨论，更是 Stack Overflow 上排名数一数二的贡献者。
 
@@ -19,7 +19,7 @@ Peters 还撰写过《Python 之禅》(The Zen of Python)，旨在阐述 Python 
 那就很难想象为什么 Python 软件基金会要暂停他的职务了。
 
 Python 软件基金会列举了 Peters 的十大“罪状”。
-![](img3.png)
+![列出十项停职理由的Python论坛截图](img3.png)
 
 “罪状”之一是，
 
@@ -33,7 +33,7 @@ Python 软件基金会列举了 Peters 的十大“罪状”。
 
 这个短剧是 1979 年由丹·艾克罗伊德 (Dan Aykroyd) 和简·科廷 (Jane Curtin) 主演的“Point, Counter-Point”，里面有这样一句台词，
 
-![](img4.png)
+![《周六夜现场》短剧台词：Jane, you ignorant slut](img4.png)
 
 “slut”确实是不文明用语，但 Peters 为什么“明知故犯”还要提及这一段呢。据说是因为有一个名为“slut”的 Python 包（因其名称已被审查），而 Peters 不想说出作为包名的这个词，故而引用了这段短剧暗指这个包。
 
@@ -43,8 +43,8 @@ Python 软件基金会列举了 Peters 的十大“罪状”。
 
 > nsfw，Not Safe For Work，泛指不适合在公众场所中浏览的内容
 
-![](img5.png)
+![PyPI 上的 pythonmommy 包页面](img5.png)
 
 https://pypi.org/ 里感觉少说有几十上百个包封装了各种低俗的 Restful API，有的还用上了 asyncio，体现了在技术上的追求。RESTful API 本来是为 Programmatic Web（通过程序自动化与网络资源交互）服务的，这么一看，最终“惠及”的还是人。我 `nsfw.download()` 可以，但你不能三俗。
 
-![](img6.png)
+![二维码旁的微信搜索栏显示“计算机奇闻逸事](img6.png)

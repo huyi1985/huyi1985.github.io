@@ -12,7 +12,7 @@ In the print, the morning sun turns Mount Fuji red. A sea of trees stretches bel
 
 In Japanese, Haru (ハル) means “spring,” but it can also evoke *hare* (晴れ), meaning “clear skies,” and *haruka* (遥か), meaning “far away.”
 
-![](img3.png)
+![Kubernetes v1.36 Haru logo with two cats and red Fuji beside Hokusai’s print](img3.png)
 
 The two cats at the foot of Mount Fuji wear Kubernetes ship’s-wheel emblems around their necks. Like the **komainu** (lion-like stone guardians) at Japanese shrines, they flank the mountain, one on either side, symbolizing protection and balance.
 

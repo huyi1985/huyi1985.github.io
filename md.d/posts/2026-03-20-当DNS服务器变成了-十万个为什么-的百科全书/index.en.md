@@ -10,7 +10,7 @@ When you type *example.com* into your browser, it automatically sends a query to
 
 The DNS server then returns the answer: the IP address for *example.com* is *104.18.27.120*.
 
-![](img1.webp)
+![Orange DNS diagram with dashed arrows linking a laptop and server via domain.com and IP address](img1.webp)
 
 Looked at this way, DNS is basically an address lookup system. It (seemingly) only answers one kind of question: “What’s the IP address for this domain?”
 
@@ -72,11 +72,11 @@ Here’s the whole process:
 
 If you capture the packets with Wireshark, here’s what you’ll see:
 
-![](img2.webp)
+![Wireshark capture highlighting the DNS TXT query name what-is-llm.pieter.com](img2.webp)
 
 In the DNS packet (wrapped in a UDP packet), the `Name` field, which would normally contain a domain name, now contains a question.
 
-![](img3.webp)
+![Wireshark shows a DNS TXT query for what-is-llm.pieter.com and its highlighted text response](img3.webp)
 
 And the `Answers` field, where you might expect an IP address, now contains a string of text.
 
