@@ -92,6 +92,9 @@
   {{ if and (eq .Lang "zh") $en }}
   <script>
     (function(){
+      /* 爬虫豁免：bot 渲染 JS 时若被 location.replace 带走，
+         Bing/Google 会把来源 URL 判成"替代版本"而拒绝单独收录（双语并存必须各自可达）。 */
+      if (/(bot|crawl|spider|slurp|mediapartners|preview|lighthouse)/i.test(navigator.userAgent || '')) return;
       var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
       if (c && c[1] === 'zh') return;
       var nav = (navigator.language || '').toLowerCase();
@@ -104,6 +107,8 @@
   {{ if and (eq .Lang "en") $zh }}
   <script>
     (function(){
+      /* 爬虫豁免：同上，en→zh 反向跳转同样会让爬虫把英文 URL 判成替代版本 */
+      if (/(bot|crawl|spider|slurp|mediapartners|preview|lighthouse)/i.test(navigator.userAgent || '')) return;
       var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
       if (c && c[1] === 'en') return;
       var nav = (navigator.language || '').toLowerCase();
