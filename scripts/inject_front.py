@@ -94,6 +94,19 @@ def build_fm(row, sidecar: bool) -> str:
         lines.append("draft: true")
     if slug and slug != row["bundle"]:
         lines.append(f"slug: {yq(slug)}")
+    # 旧地址跳转（改 slug 后保留旧 URL）：DB aliases 列存站点根路径 JSON 数组，
+    # "/en/" 开头的归英文侧车（去掉语言前缀，由 Hugo 按语言补回），其余归中文页
+    aliases = json.loads(row["aliases"] or "[]") if "aliases" in row.keys() else []
+    mine = []
+    for a in aliases:
+        if a.startswith("/en/"):
+            if sidecar:
+                mine.append(a[4:])
+        elif not sidecar:
+            mine.append(a)
+    if mine:
+        lines.append("aliases:")
+        lines += [f"- {yq(a)}" for a in mine]
     return "---\n" + "\n".join(lines) + "\n---\n\n"
 
 

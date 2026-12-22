@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS articles (
     en_needs_translate INTEGER NOT NULL DEFAULT 1, -- 0=跳过后续全量机翻
     zh_desc            TEXT,                       -- 中文页 meta description（gen_desc.py 生成）
     en_desc            TEXT,                       -- 英文页 meta description
+    aliases            TEXT,                       -- 旧地址跳转 JSON 数组（站点根路径；/en/ 前缀=英文页别名，其余=中文页别名）
     updated_at         TEXT
 );
 
@@ -90,7 +91,7 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_ins AFTER INSERT ON articles BEGIN
             json_object('title',NEW.title,'bundle',NEW.bundle,'date',NEW.date,'zh_url',NEW.zh_url,
                         'zh_html',NEW.zh_html,'tags',NEW.tags,'slug',NEW.slug,'locked',NEW.locked,'offline',NEW.offline,'draft',NEW.draft,'en_title',NEW.en_title,
                         'en_slug',NEW.en_slug,'en_tags',NEW.en_tags,'en_url',NEW.en_url,'en_html',NEW.en_html,
-                        'en_needs_translate',NEW.en_needs_translate,'zh_desc',NEW.zh_desc,'en_desc',NEW.en_desc,'updated_at',NEW.updated_at),
+                        'en_needs_translate',NEW.en_needs_translate,'zh_desc',NEW.zh_desc,'en_desc',NEW.en_desc,'aliases',NEW.aliases,'updated_at',NEW.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
 END;
 
@@ -103,7 +104,7 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_upd AFTER UPDATE ON articles BEGIN
             json_object('title',OLD.title,'bundle',OLD.bundle,'date',OLD.date,'zh_url',OLD.zh_url,
                         'zh_html',OLD.zh_html,'tags',OLD.tags,'slug',OLD.slug,'locked',OLD.locked,'offline',OLD.offline,'draft',OLD.draft,'en_title',OLD.en_title,
                         'en_slug',OLD.en_slug,'en_tags',OLD.en_tags,'en_url',OLD.en_url,'en_html',OLD.en_html,
-                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,'updated_at',OLD.updated_at),
+                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,'aliases',OLD.aliases,'updated_at',OLD.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
 END;
 
@@ -116,7 +117,7 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_del AFTER DELETE ON articles BEGIN
                         'zh_html',OLD.zh_html,'tags',OLD.tags,'slug',OLD.slug,'locked',OLD.locked,'offline',OLD.offline,
                         'draft',OLD.draft,'en_title',OLD.en_title,
                         'en_slug',OLD.en_slug,'en_tags',OLD.en_tags,'en_url',OLD.en_url,'en_html',OLD.en_html,
-                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,'updated_at',OLD.updated_at),
+                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,'aliases',OLD.aliases,'updated_at',OLD.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
 END;
 """
@@ -173,7 +174,7 @@ def migrate(conn: sqlite3.Connection) -> None:
     trig_sql = "".join(r["sql"] or "" for r in conn.execute(
         "SELECT sql FROM sqlite_master WHERE type='trigger' AND name LIKE 'trg_articles_%'"))
     need_rebuild = ("'draft',NEW.draft" not in trig_sql or trig_sql.count("'draft',OLD.draft") < 2
-                    or "'offline',OLD.offline" not in trig_sql or "'slug',NEW.slug" not in trig_sql or "'en_tags',NEW.en_tags" not in trig_sql or "'zh_desc',NEW.zh_desc" not in trig_sql)
+                    or "'offline',OLD.offline" not in trig_sql or "'slug',NEW.slug" not in trig_sql or "'en_tags',NEW.en_tags" not in trig_sql or "'zh_desc',NEW.zh_desc" not in trig_sql or "'aliases',NEW.aliases" not in trig_sql)
     if need_rebuild:
         for name in ("trg_articles_ins", "trg_articles_upd", "trg_articles_del"):
             conn.execute(f"DROP TRIGGER IF EXISTS {name}")
@@ -562,7 +563,8 @@ def cmd_rollback(conn, args):
     # 快照里的 title 可能与查询参数不同（改名发生在其后）；主键用快照值
     target = s["title"]
     cols = ["bundle", "date", "zh_url", "zh_html", "tags", "slug", "locked", "offline", "draft", "en_title",
-            "en_slug", "en_tags", "en_url", "en_html", "en_needs_translate", "zh_desc", "en_desc"]
+            "en_slug", "en_tags", "en_url", "en_html", "en_needs_translate", "zh_desc", "en_desc",
+               "aliases"]
     # 迁移前旧快照可能缺列（offline 等）→ 给 NOT NULL 列兜底默认值
     defaults = {"locked": 0, "offline": 0, "draft": 0, "en_needs_translate": 1}
     vals = [s.get(c) if s.get(c) is not None else defaults.get(c) for c in cols]
