@@ -1,0 +1,2 @@
+Supermachine Revival #1 — DEC TOPS-20: An Intellectual Adventure in the World of Retro OSes, in Search of the Wisdom of Computing Pioneers. A Supermachine on a Raspberry Pi (Tricks of the Computing Trade)
+https://www.amazon.co.jp/dp/B07XTDH32V
