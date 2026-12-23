@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Sitemap: {{ "/sitemap.xml" | absURL }}
+Sitemap: {{ "/zh/sitemap.xml" | absURL }}
+Sitemap: {{ "/en/sitemap.xml" | absURL }}
 Sitemap: {{ "/sitemap.txt" | absURL }}
