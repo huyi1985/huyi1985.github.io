@@ -15,21 +15,21 @@ panels:
   - n: 1
     src: /comics/library_quicksort/en/p1.webp
     w: 1024
-    h: 1176
+    h: 1298
     alt: The Librarian Knows Quicksort — panel 1
   - n: 2
     src: /comics/library_quicksort/en/p2.webp
     w: 1024
-    h: 1220
+    h: 1383
     alt: The Librarian Knows Quicksort — panel 2
   - n: 3
     src: /comics/library_quicksort/en/p3.webp
     w: 1024
-    h: 1176
+    h: 1383
     alt: The Librarian Knows Quicksort — panel 3
   - n: 4
     src: /comics/library_quicksort/en/p4.webp
     w: 1024
-    h: 1176
+    h: 1383
     alt: The Librarian Knows Quicksort — panel 4
 ---

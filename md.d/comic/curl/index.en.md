@@ -15,36 +15,36 @@ panels:
   - n: 1
     src: /comics/curl/en/p1.webp
     w: 1024
-    h: 1557
+    h: 1552
     alt: 'He Just Wanted Exchange Rates: 30 Years of curl — panel 1'
   - n: 2
     src: /comics/curl/en/p2.webp
     w: 1024
-    h: 1557
+    h: 1552
     alt: 'He Just Wanted Exchange Rates: 30 Years of curl — panel 2'
   - n: 3
     src: /comics/curl/en/p3.webp
     w: 1024
-    h: 1557
+    h: 1359
     alt: 'He Just Wanted Exchange Rates: 30 Years of curl — panel 3'
   - n: 4
     src: /comics/curl/en/p4.webp
     w: 1024
-    h: 1617
+    h: 1412
     alt: 'He Just Wanted Exchange Rates: 30 Years of curl — panel 4'
   - n: 5
     src: /comics/curl/en/p5.webp
     w: 1024
-    h: 1557
+    h: 1412
     alt: 'He Just Wanted Exchange Rates: 30 Years of curl — panel 5'
   - n: 6
     src: /comics/curl/en/p6.webp
     w: 1024
-    h: 1617
+    h: 1552
     alt: 'He Just Wanted Exchange Rates: 30 Years of curl — panel 6'
   - n: 7
     src: /comics/curl/en/p7.webp
     w: 1024
-    h: 1317
+    h: 1482
     alt: 'He Just Wanted Exchange Rates: 30 Years of curl — panel 7'
 ---

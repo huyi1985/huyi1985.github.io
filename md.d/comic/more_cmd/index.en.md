@@ -15,26 +15,26 @@ panels:
   - n: 1
     src: /comics/more_cmd/en/p1.webp
     w: 1024
-    h: 1349
+    h: 1515
     alt: 'How more Got Its Name: The Terminals That Lost Their Bells — panel 1'
   - n: 2
     src: /comics/more_cmd/en/p2.webp
     w: 1024
-    h: 1459
+    h: 1592
     alt: 'How more Got Its Name: The Terminals That Lost Their Bells — panel 2'
   - n: 3
     src: /comics/more_cmd/en/p3.webp
     w: 1024
-    h: 1349
+    h: 1438
     alt: 'How more Got Its Name: The Terminals That Lost Their Bells — panel 3'
   - n: 4
     src: /comics/more_cmd/en/p4.webp
     w: 1024
-    h: 1404
+    h: 1592
     alt: 'How more Got Its Name: The Terminals That Lost Their Bells — panel 4'
   - n: 5
     src: /comics/more_cmd/en/p5.webp
     w: 1024
-    h: 1349
+    h: 1515
     alt: 'How more Got Its Name: The Terminals That Lost Their Bells — panel 5'
 ---

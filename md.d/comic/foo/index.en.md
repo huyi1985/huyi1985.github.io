@@ -15,27 +15,27 @@ panels:
   - n: 1
     src: /comics/foo/en/p1.webp
     w: 1024
-    h: 1473
+    h: 1468
     alt: 'foo and bar: A Jade Carving and a WWII Acronym — panel 1'
   - n: 2
     src: /comics/foo/en/p2.webp
     w: 1024
-    h: 1404
+    h: 1468
     alt: 'foo and bar: A Jade Carving and a WWII Acronym — panel 2'
   - n: 3
     src: /comics/foo/en/p3.webp
     w: 1024
-    h: 1542
+    h: 1553
     alt: 'foo and bar: A Jade Carving and a WWII Acronym — panel 3'
   - n: 4
     src: /comics/foo/en/p4.webp
     w: 1024
-    h: 1611
+    h: 1638
     alt: 'foo and bar: A Jade Carving and a WWII Acronym — panel 4'
   - n: 5
     src: /comics/foo/en/p5.webp
     w: 1024
-    h: 1404
+    h: 1468
     alt: 'foo and bar: A Jade Carving and a WWII Acronym — panel 5'
 related_url: /en/foo-yuan-yu-han-yu/
 related_title: Does the Computing Term “Foo” Come from Chinese?

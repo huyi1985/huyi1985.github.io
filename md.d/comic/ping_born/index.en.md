@@ -15,26 +15,26 @@ panels:
   - n: 1
     src: /comics/ping_born/en/p1.webp
     w: 1024
-    h: 1308
+    h: 1553
     alt: ping Was Born Overnight — panel 1
   - n: 2
     src: /comics/ping_born/en/p2.webp
     w: 1024
-    h: 1308
+    h: 1553
     alt: ping Was Born Overnight — panel 2
   - n: 3
     src: /comics/ping_born/en/p3.webp
     w: 1024
-    h: 1220
+    h: 1468
     alt: ping Was Born Overnight — panel 3
   - n: 4
     src: /comics/ping_born/en/p4.webp
     w: 1024
-    h: 1176
+    h: 1298
     alt: ping Was Born Overnight — panel 4
   - n: 5
     src: /comics/ping_born/en/p5.webp
     w: 1024
-    h: 1308
+    h: 1638
     alt: ping Was Born Overnight — panel 5
 ---

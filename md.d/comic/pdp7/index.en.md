@@ -15,42 +15,42 @@ panels:
   - n: 1
     src: /comics/pdp7/en/p1.webp
     w: 1024
-    h: 1220
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 1
   - n: 2
     src: /comics/pdp7/en/p2.webp
     w: 1024
-    h: 1220
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 2
   - n: 3
     src: /comics/pdp7/en/p3.webp
     w: 1024
-    h: 1176
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 3
   - n: 4
     src: /comics/pdp7/en/p4.webp
     w: 1024
-    h: 1176
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 4
   - n: 5
     src: /comics/pdp7/en/p5.webp
     w: 1024
-    h: 1176
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 5
   - n: 6
     src: /comics/pdp7/en/p6.webp
     w: 1024
-    h: 1220
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 6
   - n: 7
     src: /comics/pdp7/en/p7.webp
     w: 1024
-    h: 1220
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 7
   - n: 8
     src: /comics/pdp7/en/p8.webp
     w: 1024
-    h: 1220
+    h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 8
 related_url: /en/unix-catalyst-game-space-travel-code-snippet-appreciation-1-/
 related_title: 'The Game That Sparked Unix: Why Space Travel Wrote 1.0 as “1;0200000;0'

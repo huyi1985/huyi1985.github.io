@@ -15,36 +15,36 @@ panels:
   - n: 1
     src: /comics/spam/en/p1.webp
     w: 1024
-    h: 1525
+    h: 1496
     alt: How Did a Can of Lunch Meat Become Spam Email? — panel 1
   - n: 2
     src: /comics/spam/en/p2.webp
     w: 1024
-    h: 1591
+    h: 1569
     alt: How Did a Can of Lunch Meat Become Spam Email? — panel 2
   - n: 3
     src: /comics/spam/en/p3.webp
     w: 1024
-    h: 1525
+    h: 1496
     alt: How Did a Can of Lunch Meat Become Spam Email? — panel 3
   - n: 4
     src: /comics/spam/en/p4.webp
     w: 1024
-    h: 1591
+    h: 1569
     alt: How Did a Can of Lunch Meat Become Spam Email? — panel 4
   - n: 5
     src: /comics/spam/en/p5.webp
     w: 1024
-    h: 1393
+    h: 1350
     alt: How Did a Can of Lunch Meat Become Spam Email? — panel 5
   - n: 6
     src: /comics/spam/en/p6.webp
     w: 1024
-    h: 1591
+    h: 1569
     alt: How Did a Can of Lunch Meat Become Spam Email? — panel 6
   - n: 7
     src: /comics/spam/en/p7.webp
     w: 1024
-    h: 1591
+    h: 1569
     alt: How Did a Can of Lunch Meat Become Spam Email? — panel 7
 ---

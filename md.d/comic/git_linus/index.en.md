@@ -15,21 +15,21 @@ panels:
   - n: 1
     src: /comics/git_linus/en/p1.webp
     w: 1024
-    h: 1308
+    h: 1534
     alt: I Name My Projects After Myself — panel 1
   - n: 2
     src: /comics/git_linus/en/p2.webp
     w: 1024
-    h: 1352
+    h: 1615
     alt: I Name My Projects After Myself — panel 2
   - n: 3
     src: /comics/git_linus/en/p3.webp
     w: 1024
-    h: 1264
+    h: 1453
     alt: I Name My Projects After Myself — panel 3
   - n: 4
     src: /comics/git_linus/en/p4.webp
     w: 1024
-    h: 1352
+    h: 1615
     alt: I Name My Projects After Myself — panel 4
 ---
