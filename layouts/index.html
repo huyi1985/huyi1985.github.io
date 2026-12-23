@@ -1,4 +1,28 @@
 {{ define "main" }}
+  {{/* 首页置顶漫画区块：当前语言最新的 4 篇 */}}
+  {{ $comics := (where .Site.RegularPages "Section" "comic").ByDate.Reverse }}
+  {{ if $comics }}
+  <section class="home-comics" aria-label="{{ i18n "comics" }}">
+    <div class="home-comics-head">
+      <h2>{{ i18n "comics" }}</h2>
+      {{ with .Site.GetPage "/comic" }}<a href="{{ .RelPermalink }}">{{ i18n "all_comics" }} →</a>{{ end }}
+    </div>
+    <div class="comic-grid">
+      {{ range first 4 $comics }}
+        {{ $c := .Params.cover }}
+        <article class="comic-card">
+          <a class="comic-card-link" href="{{ .RelPermalink }}">
+            <div class="comic-thumb"><img src="{{ $c.thumb | relURL }}" width="{{ $c.thumb_w }}" height="{{ $c.thumb_h }}" alt="{{ $c.alt }}" loading="lazy" decoding="async"></div>
+            <div class="comic-card-body">
+              <h2>{{ .Title }}</h2>
+              <div class="comic-meta">{{ .Date.Format "2006-01-02" }}</div>
+            </div>
+          </a>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
   <h1 style="font-size:24px">{{ i18n "all_posts" }} <span style="font-size:14px;color:var(--muted)">{{ i18n "sorted_by_date_desc" }}</span></h1>
   {{/* .Paginate 对 .Site.RegularPages 生成分页；首页只显示第 1 页（20 篇） */}}
   {{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") }}

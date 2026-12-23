@@ -31,6 +31,20 @@
     </ul>
   {{ end }}
 
+  {{/* 漫画（按日期倒序） */}}
+  {{ $comics := where .Site.RegularPages "Section" "==" "comic" }}
+  {{ if $comics }}
+    <div class="sm-year">{{ i18n "comics" }}</div>
+    <ul class="sm-list">
+      {{ range $comics.ByDate.Reverse }}
+        <li>
+          <span class="d">{{ .Date.Format "01-02" }}</span>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+
   <div class="sm-tags">
     <h2>{{ i18n "tags" }}</h2>
     <p class="tag-cloud">

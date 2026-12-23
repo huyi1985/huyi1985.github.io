@@ -1,0 +1,44 @@
+{{ define "title" }}{{ i18n "comics" }} · {{ site.Title }}{{ end }}
+{{ define "main" }}
+  <h1 style="font-size:24px">{{ i18n "comics" }} <span style="font-size:14px;color:var(--muted)">{{ i18n "sorted_by_date_desc" }}</span></h1>
+  {{ $paginator := .Paginate .RegularPages.ByDate.Reverse }}
+  {{ if $paginator.Pages }}
+    <div class="comic-grid">
+      {{ range $paginator.Pages }}
+        {{ $c := .Params.cover }}
+        <article class="comic-card">
+          <a class="comic-card-link" href="{{ .RelPermalink }}">
+            <div class="comic-thumb"><img src="{{ $c.thumb | relURL }}" width="{{ $c.thumb_w }}" height="{{ $c.thumb_h }}" alt="{{ $c.alt }}" loading="lazy" decoding="async"></div>
+            <div class="comic-card-body">
+              <h2>{{ .Title }}</h2>
+              <div class="comic-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> · {{ i18n "comic_panels" (dict "Count" (len .Params.panels)) }}</div>
+            </div>
+          </a>
+        </article>
+      {{ end }}
+    </div>
+    {{ if gt $paginator.TotalPages 1 }}
+      <nav class="pagination" aria-label="{{ i18n "pagination_aria" }}">
+        {{ if $paginator.HasPrev }}
+          <a class="page-link prev" href="{{ $paginator.Prev.URL }}">{{ i18n "prev_page" }}</a>
+        {{ else }}
+          <span class="page-link disabled">{{ i18n "prev_page" }}</span>
+        {{ end }}
+        {{ range $p := $paginator.Pagers }}
+          {{ if eq $p.URL $paginator.URL }}
+            <span class="page-num current" aria-current="page">{{ $p.PageNumber }}</span>
+          {{ else }}
+            <a class="page-num" href="{{ $p.URL }}">{{ $p.PageNumber }}</a>
+          {{ end }}
+        {{ end }}
+        {{ if $paginator.HasNext }}
+          <a class="page-link next" href="{{ $paginator.Next.URL }}">{{ i18n "next_page" }}</a>
+        {{ else }}
+          <span class="page-link disabled">{{ i18n "next_page" }}</span>
+        {{ end }}
+      </nav>
+    {{ end }}
+  {{ else }}
+    <p>{{ i18n "comic_empty" }}</p>
+  {{ end }}
+{{ end }}

@@ -70,6 +70,24 @@ hugo serve -D        # 本地预览（http://localhost:1313）
 hugo                 # 构建到 public/
 ```
 
+## 漫画频道（/comic/、/en/comic/）
+
+数据源：`/Users/huyi/Projects/_comic.d/output/_done/`（只读；CI 不访问，站点所需图片与页面全部由同步脚本生成进本站仓库）。
+
+```bash
+python3.11 scripts/sync_comics.py --dry-run   # 预览变更（不写文件）
+python3.11 scripts/sync_comics.py             # 同步（幂等，重复运行无差异）
+```
+
+- 产出：
+  - `static/comics/<slug>/<zh|en>/cover.webp`（1024 宽）、`cover-thumb.webp`（480 宽，列表/首页用）、`p<N>.webp`（正文格）
+  - `md.d/comic/<slug>/index.md`、`index.en.md`（front matter 含标题、日期、描述、封面/分格清单与尺寸、alt、关联文章）
+  - 列表页与详情页模板：`layouts/comic/list.html`、`layouts/comic/single.html`；首页置顶区块在 `layouts/index.html`
+- 规则：slug = 源目录名去掉 `YYYYMMDD_` 前缀（`altair_magazine` 等）；`meta.title` 空回退分镜 `title.zh`；`timestamp` 空回退目录日期；英文标题取分镜 `title.en`，英文成图不完整则不进英文频道；只取 `<lang>/fin_p<数字>.png`（忽略 webp/avif/jp/ 等）；源目录删除漫画本期只提示不清理。
+- 关联文字文章：自动匹配（标题/标签 idf 加权，拿不准不关联）+ 手工覆盖 `data/comic_related.yaml`（`漫画slug: 文章slug|URL|null`），改完重新同步。英文页仅在该文章有英文版时显示链接。
+- 新增一篇漫画的流程：在 `_comic.d` 跑完流水线 → `python3.11 scripts/sync_comics.py` → `hugo serve` 本地预览 → 提交 `md.d/comic/`、`static/comics/` → push 自动部署。
+- 体积：当前 17 篇 × 中英 = 306 个 WebP，约 25 MB。
+
 ## 图片本地化说明（阶段②行为）
 
 - 图床图下载到 `raw_md.d/assets/`，统一转 WebP（`cwebp -q 80`；透明 PNG 保持原格式；无 cwebp 时回退 sips/Pillow）

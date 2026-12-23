@@ -35,4 +35,22 @@
 <script type="application/ld+json">
 {{ $schema | jsonify | safeJS }}
 </script>
+{{ else if and .IsPage (eq .Section "comic") }}
+{{ $cover := .Params.cover }}
+{{ $schema := dict
+  "@context" "https://schema.org"
+  "@type" "ComicStory"
+  "name" .Title
+  "url" .Permalink
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "datePublished" (.Date.Format "2006-01-02")
+  "dateModified" ((.Lastmod | default .Date) | time.Format "2006-01-02")
+  "inLanguage" $lang
+  "description" .Description
+  "author" (dict "@type" "Person" "name" $author)
+  "publisher" (dict "@type" "Person" "name" $author)
+  "image" ($cover.src | absURL) }}
+<script type="application/ld+json">
+{{ $schema | jsonify | safeJS }}
+</script>
 {{ end }}

@@ -1,0 +1,11 @@
+# 漫画 ↔ 站内文字文章 关联（手工覆盖，优先级高于自动匹配）
+# 键：漫画 slug（如 curl）；值：文章 slug 或 URL；写 null 表示禁用自动关联
+# 改完重新运行：python3.11 scripts/sync_comics.py
+# 自动匹配结果会写进 md.d/comic/<slug>/index.md 的 related_url / related_title 字段，可对照审阅。
+#
+# 示例：
+#   curl: curl-author-announces-lay-flat-for-a-month-an-ai-induced-ope
+#   spam: null
+
+# curl 自动匹配到《藏在Unix源代码里的两张汇率表》（只共享"汇率"关键词，主题不直接）→ 先关闭
+curl: null
