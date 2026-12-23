@@ -53,9 +53,10 @@
       text-align:center;color:var(--muted);font-size:13px}
     .ad-slot.on{display:block}
     footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0 40px}
-    footer.site .footer-qrs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}
+    footer.site .footer-qrs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:16px;margin-top:16px}
     footer.site .footer-qr{display:flex;flex-direction:column;align-items:center;gap:6px}
     footer.site img.qr{display:block;width:220px;max-width:42vw;height:auto;opacity:.9}
+    footer.site img.qr.qr-follow{width:300px;max-width:56vw}
     footer.site .qr-label{margin:0;font-size:12px;color:var(--muted)}
     .tag-cloud a{display:inline-block;margin:0 10px 10px 0;padding:3px 12px;background:var(--card);
       border:1px solid var(--line);border-radius:20px;color:var(--accent);text-decoration:none;font-size:14px}
@@ -187,7 +188,7 @@
     <p>© {{ now.Year }}</p>
     <div class="footer-qrs">
       <div class="footer-qr">
-        <img class="qr" alt="{{ i18n "qr_alt" }}" src="{{ "/static/my_qr.opt.png" | relURL }}" width="220" height="220">
+        <img class="qr qr-follow" alt="{{ i18n "qr_alt" }}" src="{{ "/static/my_qr.opt.png" | relURL }}" width="300" height="300">
         <p class="qr-label">{{ i18n "qr_label" }}</p>
       </div>
       <div class="footer-qr">
