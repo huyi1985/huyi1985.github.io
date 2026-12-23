@@ -99,7 +99,9 @@
     .comic-back a:hover{text-decoration:underline}
     .comic-entry{max-width:820px}
     .comic-entry .comic-cover,.comic-entry .comic-panel{margin:0 0 14px}
-    .comic-entry .comic-cover img,.comic-entry .comic-panel img{display:block;width:100%;height:auto;
+    /* 桌面端按视口高度缩放：一幅画不超出屏幕高度，窄屏仍按列宽铺满 */
+    .comic-entry .comic-cover img,.comic-entry .comic-panel img{display:block;width:auto;max-width:100%;
+      height:auto;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);margin:0 auto;
       border-radius:4px;background:#fff}
     .comic-entry .comic-panels{margin-top:18px}
     .comic-related{margin:28px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);
@@ -114,7 +116,7 @@
     .comic-nav .next{text-align:right;margin-left:auto}
     @media (max-width:600px){
       .comic-entry .comic-cover,.comic-entry .comic-panel{margin-left:-20px;margin-right:-20px}
-      .comic-entry .comic-cover img,.comic-entry .comic-panel img{border-radius:0}
+      .comic-entry .comic-cover img,.comic-entry .comic-panel img{border-radius:0;width:100%;max-height:none}
     }
     @media (prefers-color-scheme:dark){
       :root{--bg:#171614;--fg:#e8e5df;--muted:#9a968e;--line:#2c2a26;
