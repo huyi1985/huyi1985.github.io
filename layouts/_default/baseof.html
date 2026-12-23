@@ -53,6 +53,8 @@
       text-align:center;color:var(--muted);font-size:13px}
     .ad-slot.on{display:block}
     footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0 40px}
+    footer.site .footer-links a{color:var(--muted);text-decoration:none}
+    footer.site .footer-links a:hover{color:var(--accent);text-decoration:underline}
     footer.site .footer-qrs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:16px;margin-top:16px}
     footer.site .footer-qr{display:flex;flex-direction:column;align-items:center;gap:6px}
     footer.site img.qr{display:block;width:220px;max-width:42vw;height:auto;opacity:.9}
@@ -131,6 +133,7 @@
   </style>
   {{ partial "analytics.html" . }}
   {{ partial "schema.html" . }}
+  {{ partial "open-graph.html" . }}
 </head>
 <body>
   {{/* 语言自动跳转（i18n Translations）：zh 页 + 浏览器 en 偏好 + 未手动停留中文 → 跳英文；
@@ -172,6 +175,7 @@
         {{ with .Site.GetPage "/comic" }}<a href="{{ .RelPermalink }}">{{ i18n "comics" }}</a>{{ else }}<a href="{{ "/comic/" | relLangURL }}">{{ i18n "comics" }}</a>{{ end }}
         {{ with .Site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">{{ i18n "tags" }}</a>{{ else }}<a href="{{ "/tags/" | relLangURL }}">{{ i18n "tags" }}</a>{{ end }}
         {{ with .Site.GetPage "/sitemap" }}<a href="{{ .RelPermalink }}">{{ i18n "sitemap_nav" }}</a>{{ else }}<a href="{{ "/sitemap/" | relLangURL }}">{{ i18n "sitemap_nav" }}</a>{{ end }}
+        {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ i18n "nav_about" }}</a>{{ end }}
         {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ else }}<a href="{{ "/index.xml" | relLangURL }}">RSS</a>{{ end }}
         {{/* 全站语言手动切换：zh↔en 首页互链，点击写 lang_pin 防自动跳转覆盖选择 */}}
         {{ $isEn := eq .Lang "en" }}{{ $pin := "en" }}{{ if $isEn }}{{ $pin = "zh" }}{{ end }}
@@ -185,6 +189,10 @@
   </main>
   <footer class="site wrap footer">
     <p>{{ .Site.Title }} · {{ .Site.Params.description }}</p>
+    <p class="footer-links">
+      {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ i18n "about_title" }}</a> · {{ end }}
+      {{ with .Site.GetPage "/privacy" }}<a href="{{ .RelPermalink }}">{{ i18n "privacy_title" }}</a>{{ end }}
+    </p>
     <p>© {{ now.Year }}</p>
     {{/* 公众号与微信赞赏码仅中文页展示（英文读者无法使用微信） */}}
     {{ if eq .Lang "zh" }}

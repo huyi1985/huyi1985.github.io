@@ -1,0 +1,10 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+  <article class="entry static-page">
+    <h1>{{ .Title }}</h1>
+    {{ $en := where .Translations "Lang" "en" }}{{ $zh := where .Translations "Lang" "zh" }}
+    {{ if and (eq .Lang "zh") $en }}<p class="lang-switch"><a href="{{ (index $en 0).Permalink }}" rel="alternate" hreflang="en" onclick="document.cookie='lang_pin=en;path=/;max-age=31536000'">{{ i18n "read_in_english" }}</a></p>{{ end }}
+    {{ if and (eq .Lang "en") $zh }}<p class="lang-switch"><a href="{{ (index $zh 0).Permalink }}" rel="alternate" hreflang="zh" onclick="document.cookie='lang_pin=zh;path=/;max-age=31536000'">{{ i18n "read_in_chinese" }}</a></p>{{ end }}
+    <div class="post-body">{{ .Content }}</div>
+  </article>
+{{ end }}

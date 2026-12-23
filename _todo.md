@@ -16,7 +16,7 @@
 - **统计**：GoatCounter 已开；文章页、漫画详情/列表/首页漫画卡片都显示浏览量（`data-gc-path`）。
 - **漫画频道**：`/comic/`、`/en/comic/` 已上线；3:4 统一画框（一屏一格）；相关文章关联；JSON-LD；浏览数；sitemap 收录。
 - **其他**：中文页页脚已挂「关注公众号」二维码（计算机奇闻逸事，300px）+ 微信赞赏码「请我喝杯咖啡」（220px）；英文页不显示二维码（微信对海外读者无用）；`ad-slot.html` 广告位占位已留（`enabled=false`）。
-- **缺口**：独立域名（仍 huyi1985.github.io）、OG/Twitter Card meta、About/联系/隐私政策页、爱发电入口、AdSense、Cloudflare、备案。
+- **缺口**：独立域名（仍 huyi1985.github.io）、爱发电入口、AdSense、Cloudflare、备案。
 
 ## P0 现在（地基 / 门槛）
 
@@ -30,8 +30,8 @@
 
 ## P1 流量与传播前置
 
-- [ ] `baseof.html` 加 Open Graph + Twitter Card meta（当前没有；分享到微信/X/微博无预览卡）
-- [ ] 补 About / 联系 / 隐私政策 页（AdSense 与联盟申请常要）
+- [x] Open Graph + Twitter Card meta（`partials/open-graph.html`；文章首图/漫画封面/默认 `static/og-cover.png`；12-23 本地构建 766 页 og:image 校验通过，待提交推送）
+- [x] 补 About / 联系 / 隐私政策 页（`md.d/about*.md`、`privacy*.md` 中英 4 页，URL `/about/`、`/privacy/`、`/en/about/`、`/en/privacy/`；已进导航、页脚、hreflang 与 sitemap.txt；12-23 待提交推送）
 - [x] 微信赞赏码挂页脚（`static/Weixin_Buy_me_Coffee.jpg`，仅中文页，12-23 上线）
 - [ ] 爱发电入口挂 footer 或文末（主力打赏入口，待注册）
 - [ ] 公众号 ↔ 站点互导：页脚二维码已有；考虑文末加关注引导、公众号文章「阅读原文」放站内链接
@@ -101,7 +101,7 @@
 
 ### 一、推广前的 3 个前置动作（不做等于白发）
 
-1. **补 Open Graph / Twitter Card meta**：现在分享到微信/微博/X 没有预览卡，点击率会明显偏低（P1 待办第一项）。
+1. ~~补 Open Graph / Twitter Card meta~~（✅ 已完成，推送上线后分享链接即带预览卡）。
 2. **所有外链带 UTM 参数**：如 `https://huyi1985.github.io/xxx/?utm_source=v2ex&utm_medium=post`，GoatCounter 可区分各渠道带来的点击；别用短链掩盖域名。
 3. **先买独立域名**：`github.io` 在社区里信任度低、AdSense 不过审，推广积累的权重最终要迁到自己的域上，越早换越好。
 

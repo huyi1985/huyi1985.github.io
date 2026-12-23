@@ -7,3 +7,5 @@
 {{ range .RegularPages.ByDate.Reverse }}{{ .Permalink }}
 {{ end }}{{ end }}{{ range .Site.Taxonomies.tags }}{{ .Page.Permalink }}
 {{ end }}{{ (.Site.GetPage "tags").Permalink }}
+{{ range slice "/about" "/privacy" }}{{ with $.Site.GetPage . }}{{ .Permalink }}
+{{ end }}{{ end }}
