@@ -186,6 +186,8 @@
   <footer class="site wrap footer">
     <p>{{ .Site.Title }} · {{ .Site.Params.description }}</p>
     <p>© {{ now.Year }}</p>
+    {{/* 公众号与微信赞赏码仅中文页展示（英文读者无法使用微信） */}}
+    {{ if eq .Lang "zh" }}
     <div class="footer-qrs">
       <div class="footer-qr">
         <img class="qr qr-follow" alt="{{ i18n "qr_alt" }}" src="{{ "/static/my_qr.opt.png" | relURL }}" width="300" height="300">
@@ -196,6 +198,7 @@
         <p class="qr-label">{{ i18n "reward_label" }}</p>
       </div>
     </div>
+    {{ end }}
   </footer>
   {{/* GoatCounter 阅读量：纯文本数字。走 /counter/<path>.json 端点（支持 CORS），
         visit_count 只能输出 iframe/img 不适合纯文本。
