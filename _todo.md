@@ -15,8 +15,8 @@
   - Bing：WMT 已验证 + 提交 sitemap；IndexNow 已上线（12-23 成功提交 736 条，脚本现同时拉 zh/en sitemap.txt）。
 - **统计**：GoatCounter 已开；文章页、漫画详情/列表/首页漫画卡片都显示浏览量（`data-gc-path`）。
 - **漫画频道**：`/comic/`、`/en/comic/` 已上线；3:4 统一画框（一屏一格）；相关文章关联；JSON-LD；浏览数；sitemap 收录。
-- **其他**：页脚已挂微信公众号二维码「计算机奇闻逸事」；`ad-slot.html` 广告位占位已留（`enabled=false`）。
-- **缺口**：独立域名（仍 huyi1985.github.io）、OG/Twitter Card meta、About/联系/隐私政策页、打赏入口、AdSense、Cloudflare、备案。
+- **其他**：页脚已挂「关注公众号」二维码（计算机奇闻逸事，300px）+ 微信赞赏码「请我喝杯咖啡」（220px），中英文均有标签；`ad-slot.html` 广告位占位已留（`enabled=false`）。
+- **缺口**：独立域名（仍 huyi1985.github.io）、OG/Twitter Card meta、About/联系/隐私政策页、爱发电入口、AdSense、Cloudflare、备案。
 
 ## P0 现在（地基 / 门槛）
 
@@ -32,7 +32,8 @@
 
 - [ ] `baseof.html` 加 Open Graph + Twitter Card meta（当前没有；分享到微信/X/微博无预览卡）
 - [ ] 补 About / 联系 / 隐私政策 页（AdSense 与联盟申请常要）
-- [ ] 打赏入口挂 footer 或文末（见下方「中国大陆可行变现途径」）
+- [x] 微信赞赏码挂页脚（`static/Weixin_Buy_me_Coffee.jpg`，中英文标签，12-23 上线）
+- [ ] 爱发电入口挂 footer 或文末（主力打赏入口，待注册）
 - [ ] 公众号 ↔ 站点互导：页脚二维码已有；考虑文末加关注引导、公众号文章「阅读原文」放站内链接
 - [ ] 外链分发：V2EX / 掘金 / 少数派 / 知乎 / HN / Reddit，帮 Bing/Google 发现新页
 
@@ -102,4 +103,5 @@
 - ✅ 漫画频道：`/comic/`、`/en/comic/`，统一 3:4 画框，相关文章，浏览数
 - ✅ 广告位 partial `ad-slot.html` 已留位（`enabled=false`）
 - ✅ IndexNow 已上线（12-23 提交 736 条成功）
-- ✅ 页脚公众号二维码「计算机奇闻逸事」
+- ✅ 页脚公众号二维码「计算机奇闻逸事」（300px）+ 微信赞赏码「请我喝杯咖啡」
+- ✅ 待办/盈利路线文档更新 + 中国大陆变现途径调研
