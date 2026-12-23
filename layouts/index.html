@@ -15,7 +15,7 @@
             <div class="comic-thumb"><img src="{{ $c.thumb | relURL }}" width="{{ $c.thumb_w }}" height="{{ $c.thumb_h }}" alt="{{ $c.alt }}" loading="lazy" decoding="async"></div>
             <div class="comic-card-body">
               <h2>{{ .Title }}</h2>
-              <div class="comic-meta">{{ .Date.Format "2006-01-02" }}</div>
+              <div class="comic-meta">{{ .Date.Format "2006-01-02" }}<span class="views" data-gc-path="{{ .RelPermalink }}"></span></div>
             </div>
           </a>
         </article>

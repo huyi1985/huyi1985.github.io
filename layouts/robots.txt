@@ -4,3 +4,4 @@ Sitemap: {{ "/sitemap.xml" | absURL }}
 Sitemap: {{ "/zh/sitemap.xml" | absURL }}
 Sitemap: {{ "/en/sitemap.xml" | absURL }}
 Sitemap: {{ "/sitemap.txt" | absURL }}
+Sitemap: {{ "/en/sitemap.txt" | absURL }}

@@ -3,7 +3,7 @@
   {{ $section := .CurrentSection }}
   <article class="entry comic-entry">
     {{ with $section }}<p class="comic-back"><a href="{{ .RelPermalink }}">← {{ i18n "comics" }}</a></p>{{ end }}
-    <div class="date">{{ .Date.Format "2006-01-02" }}</div>
+    <div class="date">{{ .Date.Format "2006-01-02" }}<span class="views" data-gc-path="{{ .RelPermalink }}"></span></div>
     <h1>{{ .Title }}</h1>
     {{ $en := where .Translations "Lang" "en" }}{{ $zh := where .Translations "Lang" "zh" }}
     {{ if and (eq .Lang "zh") $en }}<p class="lang-switch"><a href="{{ (index $en 0).Permalink }}" rel="alternate" hreflang="en" onclick="document.cookie='lang_pin=en;path=/;max-age=31536000'">{{ i18n "read_in_english" }}</a></p>{{ end }}

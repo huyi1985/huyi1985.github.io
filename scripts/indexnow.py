@@ -34,7 +34,10 @@ DB_PATH = BASE / "data" / "articles.db"
 HOST = "huyi1985.github.io"
 KEY = "c856cddcd94c4aca975e8332f83915c5"
 KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
-SITEMAP = f"https://{HOST}/sitemap.txt"  # 纯文本每行一个 URL（sitemap.xml 现为 sitemapindex）
+SITEMAPS = [
+    f"https://{HOST}/sitemap.txt",     # 中文（默认语言）
+    f"https://{HOST}/en/sitemap.txt",  # 英文
+]  # 纯文本每行一个 URL（sitemap.xml 现为 sitemapindex）
 ENDPOINT = "https://api.indexnow.org/indexnow"
 BATCH = 10000  # IndexNow 单次提交上限
 UA = {"User-Agent": "IndexNowSubmit/1.0"}
@@ -60,10 +63,13 @@ def db_urls():
 
 
 def sitemap_urls():
-    req = urllib.request.Request(SITEMAP, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        text = r.read().decode("utf-8", "replace")
-    return [line.strip() for line in text.splitlines() if line.strip().startswith("http")]
+    urls = []
+    for sm in SITEMAPS:
+        req = urllib.request.Request(sm, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            text = r.read().decode("utf-8", "replace")
+        urls += [line.strip() for line in text.splitlines() if line.strip().startswith("http")]
+    return urls
 
 
 def key_live_ok():
