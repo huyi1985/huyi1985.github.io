@@ -2,8 +2,8 @@
 {{ define "main" }}
   {{ $section := .CurrentSection }}
   <article class="entry comic-entry">
-    <div class="date">{{ .Date.Format "2006-01-02" }}<span class="views" data-gc-path="{{ .RelPermalink }}"></span></div>
     <h1>{{ .Title }}</h1>
+    <div class="date">{{ .Date.Format "2006-01-02" }}<span class="views" data-gc-path="{{ .RelPermalink }}"></span></div>
     {{ if .Translations }}<p class="lang-switch">{{ range .Translations }}{{ $l := .Lang }}{{ $label := i18n "read_in_english" }}{{ if eq $l "zh" }}{{ $label = i18n "read_in_chinese" }}{{ else if eq $l "ja" }}{{ $label = i18n "read_in_japanese" }}{{ end }}<a href="{{ .Permalink }}" rel="alternate" hreflang="{{ $l }}" onclick="document.cookie='lang_pin={{ $l }};path=/;max-age=31536000'">{{ $label }}</a> {{ end }}</p>{{ end }}
     {{ with $section }}<p class="comic-back"><a href="{{ .RelPermalink }}">← {{ i18n "comics" }}</a></p>{{ end }}
     {{ $cover := .Params.cover }}
