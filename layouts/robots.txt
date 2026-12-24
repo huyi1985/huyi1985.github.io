@@ -3,5 +3,7 @@ Allow: /
 Sitemap: {{ "/sitemap.xml" | absURL }}
 Sitemap: {{ "/zh/sitemap.xml" | absURL }}
 Sitemap: {{ "/en/sitemap.xml" | absURL }}
+Sitemap: {{ "/ja/sitemap.xml" | absURL }}
 Sitemap: {{ "/zh/sitemap.txt" | absURL }}
 Sitemap: {{ "/en/sitemap.txt" | absURL }}
+Sitemap: {{ "/ja/sitemap.txt" | absURL }}

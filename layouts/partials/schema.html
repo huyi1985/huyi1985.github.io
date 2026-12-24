@@ -4,8 +4,9 @@
      - 用 dict + jsonify 生成，自动处理转义，正文含引号/中文不破 JSON。 */}}
 {{ $authorZh := "计算机奇闻逸事" }}
 {{ $authorEn := "Computer Stories & Anecdotes" }}
-{{ $author := $authorZh }}{{ if eq .Lang "en" }}{{ $author = $authorEn }}{{ end }}
-{{ $lang := "zh-CN" }}{{ if eq .Lang "en" }}{{ $lang = "en" }}{{ end }}
+{{ $authorJa := "コンピュータ史の逸話" }}
+{{ $author := $authorZh }}{{ if eq .Lang "en" }}{{ $author = $authorEn }}{{ else if eq .Lang "ja" }}{{ $author = $authorJa }}{{ end }}
+{{ $lang := "zh-CN" }}{{ if eq .Lang "en" }}{{ $lang = "en" }}{{ else if eq .Lang "ja" }}{{ $lang = "ja" }}{{ end }}
 {{ if eq .Kind "home" }}
 <script type="application/ld+json">
 {{ dict
@@ -13,7 +14,7 @@
   "@type" "WebSite"
   "name" .Site.Title
   "url" .Site.Home.Permalink
-  "inLanguage" (slice "zh-CN" "en")
+  "inLanguage" (slice "zh-CN" "en" "ja")
   "publisher" (dict "@type" "Person" "name" $author)
   | jsonify | safeJS }}
 </script>

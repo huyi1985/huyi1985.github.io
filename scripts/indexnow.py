@@ -9,7 +9,7 @@ indexnow.py — 向 IndexNow (api.indexnow.org) 推送站点 URL，加速 Bing/C
   2. 只推送"已上线"的 URL —— 必须在 git push 且 Pages 部署完成之后运行，
      否则 IndexNow 验证失败。脚本默认会先校验线上密钥文件，不通即中止。
 
-URL 来源（默认）：data/articles.db 的 zh_url + 已生成的 en_url（仅已发布非草稿），
+URL 来源（默认）：data/articles.db 的 zh_url + 已生成的 en_url/ja_url（仅已发布非草稿），
 再从线上 sitemap.txt 补充非文章 URL（首页/标签页等），去重后一并提交。
 
 用法：
@@ -37,6 +37,7 @@ KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
 SITEMAPS = [
     f"https://{HOST}/zh/sitemap.txt",   # 中文（默认语言，/zh/ 子目录）
     f"https://{HOST}/en/sitemap.txt",   # 英文
+    f"https://{HOST}/ja/sitemap.txt",   # 日文
 ]  # 纯文本每行一个 URL（sitemap.xml 现为 sitemapindex）
 ENDPOINT = "https://api.indexnow.org/indexnow"
 BATCH = 10000  # IndexNow 单次提交上限
@@ -47,15 +48,15 @@ ORIGIN = f"https://{HOST}"
 
 
 def db_urls():
-    """DB 里 zh_url/en_url 仅存路径（/…/），此处拼回绝对 URL。"""
+    """DB 里 zh_url/en_url/ja_url 仅存路径（/…/），此处拼回绝对 URL。"""
     if not DB_PATH.exists():
         sys.exit(f"找不到数据库：{DB_PATH}（先跑 python3.11 scripts/articles_db.py sync）")
     con = sqlite3.connect(str(DB_PATH))
-    rows = con.execute("SELECT zh_url, en_url, offline FROM articles WHERE offline=0 AND draft=0").fetchall()
+    rows = con.execute("SELECT zh_url, en_url, ja_url, offline FROM articles WHERE offline=0 AND draft=0").fetchall()
     con.close()
     urls = []
-    for zh, en, _off in rows:
-        for u in (zh, en):
+    for zh, en, ja, _off in rows:
+        for u in (zh, en, ja):
             if u and u.strip():
                 u = u.strip()
                 urls.append(u if u.startswith("http") else ORIGIN + u)

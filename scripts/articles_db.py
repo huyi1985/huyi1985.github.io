@@ -4,7 +4,8 @@
 articles_db.py — 文章元数据 SQLite 数据库（data/articles.db）
 
 中文标题为主键，记录：bundle 目录、date、zh_url、zh_html、tags、locked；
-英文侧：en_title、en_slug、en_url、en_html、en_needs_translate。
+英文侧：en_title、en_slug、en_url、en_html、en_needs_translate；
+日文侧：ja_title、ja_slug、ja_url、ja_html、ja_needs_translate（与英文侧对称）。
 
 locked=1 的语义（由 build_md_d.py / 本脚本 sync 强制执行）：
   - 不重新渲染其 HTML（bundle 内容冻结）
@@ -17,9 +18,10 @@ locked=1 的语义（由 build_md_d.py / 本脚本 sync 强制执行）：
                           offline=1 的 bundle 自动注入 draft）
   lock / unlock <title>   锁定/解锁（URL、标签、渲染冻结）
   offline / online <title> 下线=删 posts/raw 中文件（DB 留档），上线=重跑流水线
-  needs-translate         列出 en_needs_translate=1 且未下线的文章 JSON（供翻译脚本消费）
+  needs-translate         列出待翻译文章 JSON（默认 en；--lang ja 列出日文待翻译）
   set-page <title>        翻译完成后写 bundle 内 index.en.md（Hugo i18n，/en/<slug>/）
-  skip-en <title>         标记英文已处理但无需翻译（flag=0，不生成 en_url）
+  set-page-ja <title>     翻译完成后写 bundle 内 index.ja.md（Hugo i18n，/ja/<slug>/）
+  skip-en / skip-ja <title> 标记对应语言已处理但无需翻译（flag=0，不生成 url）
   list / show / stats     查看
   history / rollback      版本链查看 / 回滚
 
@@ -68,7 +70,14 @@ CREATE TABLE IF NOT EXISTS articles (
     en_needs_translate INTEGER NOT NULL DEFAULT 1, -- 0=跳过后续全量机翻
     zh_desc            TEXT,                       -- 中文页 meta description（gen_desc.py 生成）
     en_desc            TEXT,                       -- 英文页 meta description
-    aliases            TEXT,                       -- 旧地址跳转 JSON 数组（站点根路径；/en/ 前缀=英文页别名，其余=中文页别名）
+    aliases            TEXT,                       -- 旧地址跳转 JSON 数组（站点根路径；/en/、/ja/ 前缀=对应语言页别名，其余=中文页别名）
+    ja_title           TEXT,
+    ja_slug            TEXT,
+    ja_tags            TEXT,                       -- JSON 数组（日文页标签，NULL 时回退中文 tags）
+    ja_url             TEXT,                       -- /ja/<ja_slug>/（仅路径，不含域名）
+    ja_html            TEXT,                       -- md.d/posts/<bundle>/index.ja.md
+    ja_needs_translate INTEGER NOT NULL DEFAULT 1, -- 0=跳过后续全量机翻
+    ja_desc            TEXT,                       -- 日文页 meta description
     updated_at         TEXT
 );
 
@@ -91,7 +100,10 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_ins AFTER INSERT ON articles BEGIN
             json_object('title',NEW.title,'bundle',NEW.bundle,'date',NEW.date,'zh_url',NEW.zh_url,
                         'zh_html',NEW.zh_html,'tags',NEW.tags,'slug',NEW.slug,'locked',NEW.locked,'offline',NEW.offline,'draft',NEW.draft,'en_title',NEW.en_title,
                         'en_slug',NEW.en_slug,'en_tags',NEW.en_tags,'en_url',NEW.en_url,'en_html',NEW.en_html,
-                        'en_needs_translate',NEW.en_needs_translate,'zh_desc',NEW.zh_desc,'en_desc',NEW.en_desc,'aliases',NEW.aliases,'updated_at',NEW.updated_at),
+                        'en_needs_translate',NEW.en_needs_translate,'zh_desc',NEW.zh_desc,'en_desc',NEW.en_desc,
+                        'aliases',NEW.aliases,'ja_title',NEW.ja_title,'ja_slug',NEW.ja_slug,'ja_tags',NEW.ja_tags,
+                        'ja_url',NEW.ja_url,'ja_html',NEW.ja_html,'ja_needs_translate',NEW.ja_needs_translate,
+                        'ja_desc',NEW.ja_desc,'updated_at',NEW.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
 END;
 
@@ -104,7 +116,10 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_upd AFTER UPDATE ON articles BEGIN
             json_object('title',OLD.title,'bundle',OLD.bundle,'date',OLD.date,'zh_url',OLD.zh_url,
                         'zh_html',OLD.zh_html,'tags',OLD.tags,'slug',OLD.slug,'locked',OLD.locked,'offline',OLD.offline,'draft',OLD.draft,'en_title',OLD.en_title,
                         'en_slug',OLD.en_slug,'en_tags',OLD.en_tags,'en_url',OLD.en_url,'en_html',OLD.en_html,
-                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,'aliases',OLD.aliases,'updated_at',OLD.updated_at),
+                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,
+                        'aliases',OLD.aliases,'ja_title',OLD.ja_title,'ja_slug',OLD.ja_slug,'ja_tags',OLD.ja_tags,
+                        'ja_url',OLD.ja_url,'ja_html',OLD.ja_html,'ja_needs_translate',OLD.ja_needs_translate,
+                        'ja_desc',OLD.ja_desc,'updated_at',OLD.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
 END;
 
@@ -117,7 +132,10 @@ CREATE TRIGGER IF NOT EXISTS trg_articles_del AFTER DELETE ON articles BEGIN
                         'zh_html',OLD.zh_html,'tags',OLD.tags,'slug',OLD.slug,'locked',OLD.locked,'offline',OLD.offline,
                         'draft',OLD.draft,'en_title',OLD.en_title,
                         'en_slug',OLD.en_slug,'en_tags',OLD.en_tags,'en_url',OLD.en_url,'en_html',OLD.en_html,
-                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,'aliases',OLD.aliases,'updated_at',OLD.updated_at),
+                        'en_needs_translate',OLD.en_needs_translate,'zh_desc',OLD.zh_desc,'en_desc',OLD.en_desc,
+                        'aliases',OLD.aliases,'ja_title',OLD.ja_title,'ja_slug',OLD.ja_slug,'ja_tags',OLD.ja_tags,
+                        'ja_url',OLD.ja_url,'ja_html',OLD.ja_html,'ja_needs_translate',OLD.ja_needs_translate,
+                        'ja_desc',OLD.ja_desc,'updated_at',OLD.updated_at),
             strftime('%Y-%m-%dT%H:%M:%SZ','now'));
 END;
 """
@@ -170,11 +188,20 @@ def migrate(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE articles ADD COLUMN en_tags TEXT")
         conn.execute("UPDATE articles SET en_tags=tags WHERE en_title IS NOT NULL AND en_tags IS NULL")
         conn.commit()
-    # 旧触发器快照缺列（offline/draft/en_tags）→ 重建（IF NOT EXISTS 不更新已存在的触发器）
+    # 日文侧列（与英文侧对称；老库逐列补齐）
+    for col, ddl in (
+        ("ja_title", "TEXT"), ("ja_slug", "TEXT"), ("ja_tags", "TEXT"), ("ja_url", "TEXT"),
+        ("ja_html", "TEXT"), ("ja_needs_translate", "INTEGER NOT NULL DEFAULT 1"), ("ja_desc", "TEXT"),
+    ):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE articles ADD COLUMN {col} {ddl}")
+            conn.commit()
+    # 旧触发器快照缺列（offline/draft/en_tags/ja_*）→ 重建（IF NOT EXISTS 不更新已存在的触发器）
     trig_sql = "".join(r["sql"] or "" for r in conn.execute(
         "SELECT sql FROM sqlite_master WHERE type='trigger' AND name LIKE 'trg_articles_%'"))
     need_rebuild = ("'draft',NEW.draft" not in trig_sql or trig_sql.count("'draft',OLD.draft") < 2
-                    or "'offline',OLD.offline" not in trig_sql or "'slug',NEW.slug" not in trig_sql or "'en_tags',NEW.en_tags" not in trig_sql or "'zh_desc',NEW.zh_desc" not in trig_sql or "'aliases',NEW.aliases" not in trig_sql)
+                    or "'offline',OLD.offline" not in trig_sql or "'slug',NEW.slug" not in trig_sql or "'en_tags',NEW.en_tags" not in trig_sql or "'zh_desc',NEW.zh_desc" not in trig_sql or "'aliases',NEW.aliases" not in trig_sql
+                    or "'ja_title',NEW.ja_title" not in trig_sql or "'ja_title',OLD.ja_title" not in trig_sql)
     if need_rebuild:
         for name in ("trg_articles_ins", "trg_articles_upd", "trg_articles_del"):
             conn.execute(f"DROP TRIGGER IF EXISTS {name}")
@@ -185,7 +212,7 @@ def migrate(conn: sqlite3.Connection) -> None:
     root = base_url().rstrip("/")
     if root:
         migrated = 0
-        for col in ("zh_url", "en_url"):
+        for col in ("zh_url", "en_url", "ja_url"):
             rows = conn.execute(f"SELECT title, {col} FROM articles WHERE {col} LIKE ?", (root + "/%",)).fetchall()
             for r in rows:
                 conn.execute(f"UPDATE articles SET {col}=? WHERE title=?",
@@ -341,7 +368,7 @@ def cmd_set_desc(conn, args):
     if r is None:
         print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
         return 1
-    col = "en_desc" if args.lang == "en" else "zh_desc"
+    col = {"zh": "zh_desc", "en": "en_desc", "ja": "ja_desc"}[args.lang]
     conn.execute(f"UPDATE articles SET {col}=?, updated_at=? WHERE title=?",
                  (args.text.strip(), now_iso(), args.title))
     conn.commit()
@@ -375,8 +402,9 @@ def cmd_unlock(conn, args):
 
 
 def cmd_needs_translate(conn, args):
+    lang = getattr(args, "lang", "en") or "en"
     rows = conn.execute(
-        "SELECT * FROM articles WHERE en_needs_translate=1 AND offline=0 AND draft=0 ORDER BY date DESC"
+        f"SELECT * FROM articles WHERE {lang}_needs_translate=1 AND offline=0 AND draft=0 ORDER BY date DESC"
     ).fetchall()
     out = []
     for r in rows:
@@ -404,42 +432,53 @@ def cmd_needs_translate(conn, args):
     return 0
 
 
-def cmd_set_page(conn, args):
-    """翻译完成后：把英文正文写成 bundle 内 index.en.md（Hugo i18n 同名配对），
-    自动发布到 /en/<zh-slug>/（slug 与中文页一致），并与中文页互认 Translations。
+def _write_sidecar_page(conn, title: str, lang: str, slug_arg: str, trans_title: str,
+                        body_file: str, trans_tags: str | None) -> int:
+    """翻译完成后：把译文正文写成 bundle 内 index.<lang>.md（Hugo i18n 同名配对），
+    自动发布到 /<lang>/<zh-slug>/（slug 与中文页一致），并与中文页互认 Translations。
     图片相对引用（imgN.ext）与中文页同 bundle，天然有效，无需改写。"""
-    r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
+    r = conn.execute("SELECT * FROM articles WHERE title=?", (title,)).fetchone()
     if r is None:
-        print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
+        print(f"[ERROR] 库中无此文：{title!r}", file=sys.stderr)
         return 1
     bundle_dir = POSTS_DIR / r["bundle"]
     if not bundle_dir.is_dir():
         print(f"[ERROR] bundle 不存在：{bundle_dir}", file=sys.stderr)
         return 1
-    body = Path(args.body_file).read_text(encoding="utf-8")
-    # en 页 slug = 中文页 slug（URL 即 /en/<slug>/）；元数据只活在 DB，侧车写纯正文
-    slug = (r["slug"] or "").strip() or args.slug.strip().strip("/")
-    if args.en_tags:
+    body = Path(body_file).read_text(encoding="utf-8")
+    # 译文页 slug = 中文页 slug（URL 即 /<lang>/<slug>/）；元数据只活在 DB，侧车写纯正文
+    slug = (r["slug"] or "").strip() or slug_arg.strip().strip("/")
+    tags_col = f"{lang}_tags"
+    if trans_tags:
         try:
-            et = json.loads(args.en_tags)
-            assert isinstance(et, list) and all(isinstance(x, str) for x in et)
+            tt = json.loads(trans_tags)
+            assert isinstance(tt, list) and all(isinstance(x, str) for x in tt)
         except (ValueError, AssertionError):
-            print("[ERROR] --en-tags 需为 JSON 字符串数组，如 '[\"SQLite\",\"Database\"]'", file=sys.stderr)
+            print(f"[ERROR] --{lang}-tags 需为 JSON 字符串数组，如 '[\"SQLite\",\"Database\"]'", file=sys.stderr)
             return 1
-        en_tags = json.dumps(et, ensure_ascii=False)
+        tags_val = json.dumps(tt, ensure_ascii=False)
     else:
-        en_tags = r["en_tags"] or r["tags"]  # 缺省沿用现有英文标签/中文标签
-    page = bundle_dir / "index.en.md"
+        tags_val = r[tags_col] or r["tags"]  # 缺省沿用现有译文标签/中文标签
+    fname = "index.en.md" if lang == "en" else f"index.{lang}.md"
+    page = bundle_dir / fname
     page.write_text(body.lstrip("\n"), encoding="utf-8")
-    en_url = "/en/" + slug + "/"
+    url = f"/{lang}/{slug}/"
     conn.execute(
-        "UPDATE articles SET en_title=?, en_slug=?, en_tags=?, en_url=?, en_html=?, en_needs_translate=0, updated_at=?"
-        " WHERE title=?",
-        (args.en_title, slug, en_tags, en_url, f"md.d/posts/{r['bundle']}/index.en.md", now_iso(), args.title),
+        f"UPDATE articles SET {lang}_title=?, {lang}_slug=?, {lang}_tags=?, {lang}_url=?, {lang}_html=?, "
+        f"{lang}_needs_translate=0, updated_at=? WHERE title=?",
+        (trans_title, slug, tags_val, url, f"md.d/posts/{r['bundle']}/{fname}", now_iso(), title),
     )
     conn.commit()
-    print(f"  EN 页面就绪：{page} → {en_url}")
+    print(f"  {lang.upper()} 页面就绪：{page} → {url}")
     return 0
+
+
+def cmd_set_page(conn, args):
+    return _write_sidecar_page(conn, args.title, "en", args.slug, args.en_title, args.body_file, args.en_tags)
+
+
+def cmd_set_page_ja(conn, args):
+    return _write_sidecar_page(conn, args.title, "ja", args.slug, args.ja_title, args.body_file, args.ja_tags)
 
 
 def _set_offline(conn, titles, val, verb):
@@ -493,15 +532,23 @@ def cmd_online(conn, args):
     return rc
 
 
-def cmd_skip_en(conn, args):
+def _skip_translate(conn, args, lang: str):
     r = conn.execute("SELECT * FROM articles WHERE title=?", (args.title,)).fetchone()
     if r is None:
         print(f"[ERROR] 库中无此文：{args.title!r}", file=sys.stderr)
         return 1
-    conn.execute("UPDATE articles SET en_needs_translate=0, updated_at=? WHERE title=?", (now_iso(), args.title))
+    conn.execute(f"UPDATE articles SET {lang}_needs_translate=0, updated_at=? WHERE title=?", (now_iso(), args.title))
     conn.commit()
-    print(f"  已标记跳过翻译：{args.title}")
+    print(f"  已标记跳过翻译（{lang}）：{args.title}")
     return 0
+
+
+def cmd_skip_en(conn, args):
+    return _skip_translate(conn, args, "en")
+
+
+def cmd_skip_ja(conn, args):
+    return _skip_translate(conn, args, "ja")
 
 
 def cmd_list(conn, args):
@@ -512,8 +559,9 @@ def cmd_list(conn, args):
     n = conn.execute("SELECT COUNT(*) c FROM articles").fetchone()["c"]
     locked = conn.execute("SELECT COUNT(*) c FROM articles WHERE locked=1").fetchone()["c"]
     need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1").fetchone()["c"]
+    need_ja = conn.execute("SELECT COUNT(*) c FROM articles WHERE ja_needs_translate=1").fetchone()["c"]
     off = conn.execute("SELECT COUNT(*) c FROM articles WHERE offline=1").fetchone()["c"]
-    print(f"文章 {n} 篇（锁定 {locked}，下线 {off}，待翻译 {need}）→ {DB_PATH}")
+    print(f"文章 {n} 篇（锁定 {locked}，下线 {off}，待翻译 en {need} / ja {need_ja}）→ {DB_PATH}")
     return 0
 
 
@@ -539,7 +587,8 @@ def cmd_history(conn, args):
         s = json.loads(r["snapshot"])
         out.append({"version": r["version"], "event": r["event"], "changed_at": r["changed_at"],
                     "zh_url": s.get("zh_url"), "tags": json.loads(s.get("tags") or "[]"),
-                    "en_needs_translate": s.get("en_needs_translate")})
+                    "en_needs_translate": s.get("en_needs_translate"),
+                    "ja_needs_translate": s.get("ja_needs_translate")})
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0
 
@@ -564,9 +613,9 @@ def cmd_rollback(conn, args):
     target = s["title"]
     cols = ["bundle", "date", "zh_url", "zh_html", "tags", "slug", "locked", "offline", "draft", "en_title",
             "en_slug", "en_tags", "en_url", "en_html", "en_needs_translate", "zh_desc", "en_desc",
-               "aliases"]
-    # 迁移前旧快照可能缺列（offline 等）→ 给 NOT NULL 列兜底默认值
-    defaults = {"locked": 0, "offline": 0, "draft": 0, "en_needs_translate": 1}
+            "aliases", "ja_title", "ja_slug", "ja_tags", "ja_url", "ja_html", "ja_needs_translate", "ja_desc"]
+    # 迁移前旧快照可能缺列（offline / ja_* 等）→ 给 NOT NULL 列兜底默认值
+    defaults = {"locked": 0, "offline": 0, "draft": 0, "en_needs_translate": 1, "ja_needs_translate": 1}
     vals = [s.get(c) if s.get(c) is not None else defaults.get(c) for c in cols]
     exists = conn.execute("SELECT 1 FROM articles WHERE title=?", (target,)).fetchone()
     if exists:
@@ -590,9 +639,12 @@ def cmd_stats(conn, args):
     locked = conn.execute("SELECT COUNT(*) c FROM articles WHERE locked=1").fetchone()["c"]
     translated = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_url IS NOT NULL").fetchone()["c"]
     need = conn.execute("SELECT COUNT(*) c FROM articles WHERE en_needs_translate=1 AND offline=0 AND draft=0").fetchone()["c"]
+    ja_translated = conn.execute("SELECT COUNT(*) c FROM articles WHERE ja_url IS NOT NULL").fetchone()["c"]
+    ja_need = conn.execute("SELECT COUNT(*) c FROM articles WHERE ja_needs_translate=1 AND offline=0 AND draft=0").fetchone()["c"]
     off = conn.execute("SELECT COUNT(*) c FROM articles WHERE offline=1").fetchone()["c"]
     print(json.dumps({"total": total, "locked": locked, "offline": off, "translated": translated,
-                      "needs_translate": need}, ensure_ascii=False))
+                      "needs_translate": need, "ja_translated": ja_translated,
+                      "ja_needs_translate": ja_need}, ensure_ascii=False))
     return 0
 
 
@@ -603,14 +655,16 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("init")
     sub.add_parser("sync")
-    p = sub.add_parser("set-desc"); p.add_argument("title"); p.add_argument("--lang", choices=["zh","en"], default="zh"); p.add_argument("--text", required=True)
+    p = sub.add_parser("set-desc"); p.add_argument("title"); p.add_argument("--lang", choices=["zh","en","ja"], default="zh"); p.add_argument("--text", required=True)
     p = sub.add_parser("lock"); p.add_argument("titles", nargs="+")
     p = sub.add_parser("unlock"); p.add_argument("titles", nargs="+")
-    p = sub.add_parser("needs-translate"); p.add_argument("--out")
+    p = sub.add_parser("needs-translate"); p.add_argument("--lang", choices=["en","ja"], default="en"); p.add_argument("--out")
     p = sub.add_parser("set-page"); p.add_argument("title"); p.add_argument("--slug", required=True); p.add_argument("--en-title", dest="en_title", required=True); p.add_argument("--body-file", dest="body_file", required=True); p.add_argument("--date"); p.add_argument("--en-tags", dest="en_tags", help='英文标签 JSON 数组，如 ["SQLite","Database"]')
+    p = sub.add_parser("set-page-ja"); p.add_argument("title"); p.add_argument("--slug", required=True); p.add_argument("--ja-title", dest="ja_title", required=True); p.add_argument("--body-file", dest="body_file", required=True); p.add_argument("--date"); p.add_argument("--ja-tags", dest="ja_tags", help='日文标签 JSON 数组，如 ["SQLite","データベース"]')
     p = sub.add_parser("offline"); p.add_argument("titles", nargs="+")
     p = sub.add_parser("online"); p.add_argument("titles", nargs="+")
     p = sub.add_parser("skip-en"); p.add_argument("title")
+    p = sub.add_parser("skip-ja"); p.add_argument("title")
     p = sub.add_parser("list"); p.add_argument("--all", action="store_true")
     p = sub.add_parser("show"); p.add_argument("title")
     p = sub.add_parser("history"); p.add_argument("title")

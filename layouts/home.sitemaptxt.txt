@@ -1,5 +1,5 @@
 {{- /* 纯文本 sitemap：每行一个绝对 URL（Google 接受的 .txt 格式）
-   顺序：首页 → 文章（按日期倒序）→ 标签页 → 标签聚合页（i18n 后每语言各出一份：/ 与 /en/）
+   顺序：首页 → 文章（按日期倒序）→ 标签页 → 标签聚合页（i18n 后每语言各出一份：/zh/、/en/、/ja/）
    与 sitemap.xml 范围保持一致（不含分页 URL） */ -}}
 {{ .Permalink }}
 {{ range where .Site.RegularPages "Section" "==" "posts" }}{{ .Permalink }}

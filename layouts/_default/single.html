@@ -3,9 +3,7 @@
   <article class="entry">
     <div class="date">{{ .Date.Format "2006-01-02" }}<span class="views" data-gc-path="{{ .RelPermalink }}"></span></div>
     <h1>{{ .Title }}</h1>
-    {{ $en := where .Translations "Lang" "en" }}{{ $zh := where .Translations "Lang" "zh" }}
-    {{ if and (eq .Lang "zh") $en }}<p class="lang-switch"><a href="{{ (index $en 0).Permalink }}" rel="alternate" hreflang="en" onclick="document.cookie='lang_pin=en;path=/;max-age=31536000'">{{ i18n "read_in_english" }}</a></p>{{ end }}
-    {{ if and (eq .Lang "en") $zh }}<p class="lang-switch"><a href="{{ (index $zh 0).Permalink }}" rel="alternate" hreflang="zh" onclick="document.cookie='lang_pin=zh;path=/;max-age=31536000'">{{ i18n "read_in_chinese" }}</a></p>{{ end }}
+    {{ if .Translations }}<p class="lang-switch">{{ range .Translations }}{{ $l := .Lang }}{{ $label := i18n "read_in_english" }}{{ if eq $l "zh" }}{{ $label = i18n "read_in_chinese" }}{{ else if eq $l "ja" }}{{ $label = i18n "read_in_japanese" }}{{ end }}<a href="{{ .Permalink }}" rel="alternate" hreflang="{{ $l }}" onclick="document.cookie='lang_pin={{ $l }};path=/;max-age=31536000'">{{ $label }}</a> {{ end }}</p>{{ end }}
     {{ with .Params.tags }}<div class="tags">{{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}</div>{{ end }}
     <div class="post-body">
       {{/* 正文首行常有与页面标题重复的 <h1>，删掉它，保持单个 h1；其余 <h1> 降为 <h2> */}}

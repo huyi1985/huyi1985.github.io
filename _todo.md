@@ -1,22 +1,22 @@
-# 站点待办 & 盈利路线（更新 2026-12-23）
+# 站点待办 & 盈利路线（更新 2026-12-24）
 
 > 详细策略见 `claudedocs/monetization-roadmap.md`。
 > 顺序不变：**域名 → 索引 → 流量 → 变现**（跳步 = 空转）。
 
-## 现状快照（2026-12-23）
+## 现状快照（2026-12-24）
 
-- **内容**：204 篇已发布文章（中英双语 204/204）+ 17 篇漫画（中英 17/17）+ 35 篇草稿；另有 7 篇下线归档。
+- **内容**：204 篇已发布文章（中英日三语 204/204/204）+ 17 篇漫画（中英 17/17）+ 35 篇草稿；另有 7 篇下线归档。
 - **SEO**：
-  - sitemap 全套（12-24 中文迁入 `/zh/` 后）：`/sitemap.xml`（zh/en 子 sitemap index）、`/zh/sitemap.xml`、`/en/sitemap.xml`、`/zh/sitemap.txt`（zh）、`/en/sitemap.txt`（en）、HTML `/zh/sitemap/`，漫画 URL 已全部纳入。
-  - `robots.txt` 声明 5 个 sitemap（根 xml、zh/en xml、zh/en sitemap.txt）。
+  - sitemap 全套（12-24 增 `/ja/` 后）：`/sitemap.xml`（zh/en/ja 子 sitemap index）、`/zh|en|ja/sitemap.xml`、`/zh|en|ja/sitemap.txt`、HTML `/zh/sitemap/`（及 en/ja），漫画 URL 已全部纳入。
+  - `robots.txt` 声明 7 个 sitemap（根 xml、zh/en/ja xml、zh/en/ja sitemap.txt）。
   - 旧无前缀中文 URL：不做静态兜底页（根目录保持干净）；需在 Cloudflare 开橙云 + Redirect Rule 做 302 → `/zh/`。
   - 结构化数据：文章 BlogPosting、首页 WebSite、漫画 ComicStory（`layouts/partials/schema.html`）。
-  - 双语：hreflang 互链 + 语言自动跳转（带爬虫豁免，别删）+ 手动切换按钮。
+  - 三语（zh/en/ja）：hreflang 互链 + 语言自动跳转（带爬虫豁免，别删）+ 手动切换按钮；面包屑/语言菜单统一在标题下方。
   - Google：GSC 已验证，9/11 起有 impressions；sitemap 偶尔报 "Couldn't fetch"，需复查。
-  - Bing：WMT 已验证 + 提交 sitemap；IndexNow 已上线（12-23 成功提交 736 条，脚本现同时拉 zh/en sitemap.txt）。
+  - Bing：WMT 已验证 + 提交 sitemap；IndexNow 已上线（12-23 成功提交 736 条，脚本现同时拉 zh/en/ja sitemap.txt）。
 - **统计**：GoatCounter 已开；文章页、漫画详情/列表/首页漫画卡片都显示浏览量（`data-gc-path`）。
 - **漫画频道**：`/comic/`、`/en/comic/` 已上线；3:4 统一画框（一屏一格）；相关文章关联；JSON-LD；浏览数；sitemap 收录。
-- **其他**：中文页页脚已挂「关注公众号」二维码（计算机奇闻逸事，300px）+ 微信赞赏码「请我喝杯咖啡」（220px）；英文页不显示二维码（微信对海外读者无用）；`ad-slot.html` 广告位占位已留（`enabled=false`）。
+- **其他**：中文页页脚已挂「关注公众号」二维码（计算机奇闻逸事，300px）+ 微信赞赏码「请我喝杯咖啡」（220px）；英文/日文页不显示二维码（微信对海外读者无用）；`ad-slot.html` 广告位占位已留（`enabled=false`）。
 - **缺口**：爱发电入口、AdSense、Cloudflare 代理、备案（独立域名 `qiwen.dev` 已注册，配置已切换，迁移收尾中）
 
 ## P0 现在（地基 / 门槛）
@@ -160,8 +160,8 @@
 
 历史：
 - ✅ 统计：GoatCounter（免费层、商用许可）已接，文章/漫画阅读量已显示
-- ✅ SEO：sitemap.xml（zh/en）、sitemap.txt（zh/en）、HTML sitemap、robots 声明、canonical、keywords、tag 聚合页、JSON-LD、hreflang
-- ✅ 双语：文章 204/204、漫画 17/17 中英齐全
+- ✅ SEO：sitemap.xml（zh/en/ja）、sitemap.txt（zh/en/ja）、HTML sitemap、robots 声明、canonical、keywords、tag 聚合页、JSON-LD、hreflang
+- ✅ 三语：文章 204/204/204（中英日）、漫画 17/17 中英齐全；DB 已扩 `ja_*` 列与 `set-page-ja`/`skip-ja` 命令
 - ✅ 漫画频道：`/comic/`、`/en/comic/`，统一 3:4 画框，相关文章，浏览数
 - ✅ 广告位 partial `ad-slot.html` 已留位（`enabled=false`）
 - ✅ IndexNow 已上线（12-23 提交 736 条成功）

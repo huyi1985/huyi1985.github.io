@@ -219,6 +219,8 @@ def main() -> int:
         zh_title = r["title"] if r is not None else d.name
         en_title = (r["en_title"] if r is not None else None) or zh_title
         for f in sorted(d.glob("index*.md")):
+            if f.name not in ("index.md", "index.en.md"):
+                continue  # 日文侧车 alt 来自翻译正文，本脚本只管 zh/en
             sidecar = f.name != "index.md"
             text = f.read_text(encoding="utf-8")
             title = en_title if sidecar else zh_title
@@ -313,6 +315,8 @@ def main() -> int:
         if not d.is_dir() or d.name == "_bak":
             continue
         for f in sorted(d.glob("index*.md")):
+            if f.name not in ("index.md", "index.en.md"):
+                continue  # 日文侧车 alt 来自翻译正文，本脚本只管 zh/en
             sidecar = f.name != "index.md"
             lang = "en" if sidecar else "zh"
             text = f.read_text(encoding="utf-8")

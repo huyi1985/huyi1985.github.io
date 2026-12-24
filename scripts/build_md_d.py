@@ -365,16 +365,19 @@ def main() -> int:
                     return 1
 
     posts_dir = MD_DIR / "posts"
-    en_sidecars: dict[str, bytes] = {}
+    sidecars: dict[str, dict[str, bytes]] = {}  # bundle → {index.en.md/index.ja.md: bytes}
     if not args.dry_run:
         # 全量：清空 md.d/posts（保留 static/ 与锁定 bundle——locked=1 不重渲染）
         if args.limit == 0 and not args.only:
             if posts_dir.exists():
-                # 英文译文是 bundle 内 index.en.md 侧车文件，不来自 raw → 清空前抢救，重建后放回
+                # 译文是 bundle 内 index.en.md / index.ja.md 侧车文件，不来自 raw → 清空前抢救，重建后放回
                 for d in posts_dir.iterdir():
-                    f = d / "index.en.md" if d.is_dir() else None
-                    if f and f.is_file():
-                        en_sidecars[d.name] = f.read_bytes()
+                    if not d.is_dir():
+                        continue
+                    for name in ("index.en.md", "index.ja.md"):
+                        f = d / name
+                        if f.is_file():
+                            sidecars.setdefault(d.name, {})[name] = f.read_bytes()
                 keep = locked  # offline 不保留：全量清空时一并删除
                 if keep:
                     for d in posts_dir.iterdir():
@@ -383,8 +386,8 @@ def main() -> int:
                     log(f"全量清空：保留锁定/下线 bundle {len([d for d in posts_dir.iterdir() if d.is_dir()])} 个")
                 else:
                     shutil.rmtree(posts_dir)
-                if en_sidecars:
-                    log(f"英文侧车文件：暂存 {len(en_sidecars)} 个（重建后放回）")
+                if sidecars:
+                    log(f"译文侧车文件：暂存 {sum(len(v) for v in sidecars.values())} 个（重建后放回）")
         elif args.limit > 0 and args.revert:
             for md in mds:
                 if md.name in (w.name for w in window):
@@ -470,9 +473,9 @@ def main() -> int:
                     shutil.copy2(src, bundle / fname)
                     img_copied += 1
         (bundle / "index.md").write_text(dump_front(fm) + new_body.lstrip("\n"), encoding="utf-8")
-        if stem in en_sidecars:
-            # 放回翻译产物 index.en.md（不来自 raw，重建会丢）
-            (bundle / "index.en.md").write_bytes(en_sidecars[stem])
+        for name, data in sidecars.get(stem, {}).items():
+            # 放回翻译产物 index.en.md / index.ja.md（不来自 raw，重建会丢）
+            (bundle / name).write_bytes(data)
         moved += 1
 
     if not args.dry_run and args.limit == 0 and not args.only and pool:

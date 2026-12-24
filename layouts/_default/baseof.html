@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="{{ "/favicon.png" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "/favicon.png" | relURL }}">
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ .Permalink }}">{{ end }}
-  {{/* 中英对照 hreflang（i18n Translations 自动互认，bundle 内 index.en.md） */}}
+  {{/* 多语言对照 hreflang（i18n Translations 自动互认，bundle 内 index.en.md / index.ja.md） */}}
   {{ if .IsTranslated }}
   <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
   {{ range .Translations }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
@@ -78,7 +78,7 @@
     /* 文章阅读量（GoatCounter visit_count 注入；后台开关未开则为空） */
     .views{margin-left:12px;color:var(--muted);font-size:13px}
     .views:empty{display:none}
-    /* 详情页语言切换按钮（仅中英对照齐全的页面出现） */
+    /* 详情页语言切换按钮（有其它语言译文的页面出现） */
     .lang-switch{margin:10px 0 0}
     .lang-switch a{display:inline-block;padding:5px 16px;border:1px solid var(--line);border-radius:20px;
       background:var(--card);color:var(--accent);text-decoration:none;font-size:14px}
@@ -136,33 +136,21 @@
   {{ partial "open-graph.html" . }}
 </head>
 <body>
-  {{/* 语言自动跳转（i18n Translations）：zh 页 + 浏览器 en 偏好 + 未手动停留中文 → 跳英文；
-        en 页 + 浏览器 zh 偏好 + 未手动停留英文 → 跳回中文。cookie lang_pin 记住选择，防回跳循环。 */}}
-  {{ $en := where .Translations "Lang" "en" }}{{ $zh := where .Translations "Lang" "zh" }}
-  {{ if and (eq .Lang "zh") $en }}
+  {{/* 语言自动跳转（i18n Translations）：浏览器语言偏好命中其它语言译文时跳过去；
+       cookie lang_pin 记住的手动选择优先（防回跳循环）；当前语言页本身不受影响。 */}}
+  {{ if .Translations }}
+  {{ $tr := dict }}
+  {{ range .Translations }}{{ $tr = merge $tr (dict .Lang .Permalink) }}{{ end }}
   <script>
     (function(){
       /* 爬虫豁免：bot 渲染 JS 时若被 location.replace 带走，
-         Bing/Google 会把来源 URL 判成"替代版本"而拒绝单独收录（双语并存必须各自可达）。 */
+         Bing/Google 会把来源 URL 判成"替代版本"而拒绝单独收录（多语言并存必须各自可达）。 */
       if (/(bot|crawl|spider|slurp|mediapartners|preview|lighthouse)/i.test(navigator.userAgent || '')) return;
       var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
-      if (c && c[1] === 'zh') return;
-      var nav = (navigator.language || '').toLowerCase();
-      if (nav.indexOf('zh') !== 0 && nav.indexOf('en') === 0) {
-        location.replace('{{ (index $en 0).Permalink | htmlUnescape }}');
-      }
-    })();
-  </script>
-  {{ end }}
-  {{ if and (eq .Lang "en") $zh }}
-  <script>
-    (function(){
-      /* 爬虫豁免：同上，en→zh 反向跳转同样会让爬虫把英文 URL 判成替代版本 */
-      if (/(bot|crawl|spider|slurp|mediapartners|preview|lighthouse)/i.test(navigator.userAgent || '')) return;
-      var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
-      if (c && c[1] === 'en') return;
-      var nav = (navigator.language || '').toLowerCase();
-      if (nav.indexOf('zh') === 0) location.replace('{{ (index $zh 0).Permalink | htmlUnescape }}');
+      if (c && c[1] === '{{ .Lang }}') return;
+      var tr = {{ $tr | jsonify | safeJS }};
+      var pref = (navigator.language || '').toLowerCase().split('-')[0];
+      if (pref !== '{{ .Lang }}' && tr[pref]) location.replace(tr[pref]);
     })();
   </script>
   {{ end }}
@@ -177,10 +165,13 @@
         {{ with .Site.GetPage "/sitemap" }}<a href="{{ .RelPermalink }}">{{ i18n "sitemap_nav" }}</a>{{ else }}<a href="{{ "/sitemap/" | relLangURL }}">{{ i18n "sitemap_nav" }}</a>{{ end }}
         {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ i18n "nav_about" }}</a>{{ end }}
         {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ else }}<a href="{{ "/index.xml" | relLangURL }}">RSS</a>{{ end }}
-        {{/* 全站语言手动切换：zh↔en 首页互链，点击写 lang_pin 防自动跳转覆盖选择 */}}
-        {{ $isEn := eq .Lang "en" }}{{ $pin := "en" }}{{ if $isEn }}{{ $pin = "zh" }}{{ end }}
-        {{ $alt := where .Site.Home.Translations "Lang" $pin }}
-        {{ with $alt }}<a href="{{ (index . 0).Permalink }}" onclick="document.cookie='lang_pin={{ $pin }};path=/;max-age=31536000'">{{ if $isEn }}🇨🇳 {{ i18n "switch_to_chinese" }}{{ else }}🇬🇧 EN{{ end }}</a>{{ end }}
+        {{/* 全站语言手动切换：列出其它语言首页（zh/en/ja），点击写 lang_pin 防自动跳转覆盖选择 */}}
+        {{ range .Site.Home.Translations }}
+          {{ $pin := .Lang }}{{ $href := .Permalink }}
+          {{ if eq $pin "zh" }}<a href="{{ $href }}" onclick="document.cookie='lang_pin=zh;path=/;max-age=31536000'">🇨🇳 {{ i18n "switch_to_chinese" }}</a>
+          {{ else if eq $pin "en" }}<a href="{{ $href }}" onclick="document.cookie='lang_pin=en;path=/;max-age=31536000'">🇬🇧 {{ i18n "switch_to_english" }}</a>
+          {{ else if eq $pin "ja" }}<a href="{{ $href }}" onclick="document.cookie='lang_pin=ja;path=/;max-age=31536000'">🇯🇵 {{ i18n "switch_to_japanese" }}</a>{{ end }}
+        {{ end }}
       </nav>
     </div>
   </header>
@@ -194,7 +185,7 @@
       {{ with .Site.GetPage "/privacy" }}<a href="{{ .RelPermalink }}">{{ i18n "privacy_title" }}</a>{{ end }}
     </p>
     <p>© {{ now.Year }}</p>
-    {{/* 公众号与微信赞赏码仅中文页展示（英文读者无法使用微信） */}}
+    {{/* 公众号与微信赞赏码仅中文页展示（英文/日文读者无法使用微信） */}}
     {{ if eq .Lang "zh" }}
     <div class="footer-qrs">
       <div class="footer-qr">

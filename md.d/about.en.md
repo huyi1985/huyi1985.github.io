@@ -6,16 +6,16 @@ aliases:
   - /about/
 layout: static-page
 date: 2026-12-23
-description: "About Computer History · Stories & References — an independent bilingual site on computing history, trivia, and vintage tech, and how to reach us for corrections or copyright inquiries."
+description: "About Computer History · Stories & References — an independent multilingual site on computing history, trivia, and vintage tech, and how to reach us for corrections or copyright inquiries."
 ---
 
-**Computer History · Stories & References** (Chinese: 计算机历史 · 奇闻与资料库, official WeChat account *计算机奇闻逸事*) is an independent, individually maintained bilingual website about computing history — the people, machines, code, and oddities behind Unix, Windows, TCP/IP, programming languages, forgotten software, and classic computer trivia.
+**Computer History · Stories & References** (Chinese: 计算机历史 · 奇闻与资料库, official WeChat account *计算机奇闻逸事*) is an independent, individually maintained multilingual website about computing history — the people, machines, code, and oddities behind Unix, Windows, TCP/IP, programming languages, forgotten software, and classic computer trivia.
 
 ## What you'll find here
 
 - **Stories and historical deep dives**: 200+ articles on operating systems, programming languages, databases, networking protocols, computing pioneers, and the origins of technical terms.
 - **Comics**: Short comic strips retelling famous moments and lesser-known stories from computing history (see our [Comics](/en/comic/) section).
-- **Bilingual content**: Most articles and comics are published in both English and Chinese.
+- **Multilingual content**: Most articles are published in Chinese, English, and Japanese; comics are available in English and Chinese.
 
 ## Sources, attribution & copyright
 

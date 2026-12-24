@@ -28,7 +28,7 @@ You can block GoatCounter using a browser extension or content blocker; doing so
 
 The Site itself sets only **one functional cookie**:
 
-- `lang_pin`: Set when you manually click the language switcher ("EN / 中文") so your choice is remembered on subsequent visits. Its value is simply `zh` or `en`, with a one-year expiry. It contains no personally identifiable information, is not shared with advertisers, and is used purely for client-side language preference.
+- `lang_pin`: Set when you manually click the language switcher in the header (🇨🇳 中文 / 🇬🇧 EN / 🇯🇵 日本語) so your choice is remembered on subsequent visits. Its value is simply `zh`, `en`, or `ja`, with a one-year expiry. It contains no personally identifiable information, is not shared with advertisers, and is used purely for client-side language preference.
 
 ## 4. Third-party advertising (not currently enabled)
 

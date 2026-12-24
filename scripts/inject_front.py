@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 inject_front.py — 部署前置钩子：从 data/articles.db 把 frontmatter 注入
-md.d/posts/*/index.md 与 index.en.md（git 里只存纯正文，元数据只活在 DB）。
+md.d/posts/*/index.md、index.en.md、index.ja.md（git 里只存纯正文，元数据只活在 DB）。
 
 设计：
   - 只用标准库（GitHub Actions 裸 python3 直接可跑，无需 PyYAML）。
@@ -67,18 +67,21 @@ def yq(s) -> str:
     return s
 
 
-def build_fm(row, sidecar: bool) -> str:
-    """按 DB 行重建 frontmatter 块（含结尾换行）。sidecar=True → 英文侧字段。"""
-    title = row["en_title"] if sidecar else row["title"]
-    date = row["date"]
-    if sidecar:
-        tags = json.loads(row["en_tags"] or row["tags"] or "[]") if "en_tags" in row.keys() else json.loads(row["tags"] or "[]")
-    else:
+def build_fm(row, lang: str) -> str:
+    """按 DB 行重建 frontmatter 块（含结尾换行）。lang: zh / en / ja。"""
+    keys = row.keys()
+    if lang == "zh":
+        title = row["title"]
         tags = json.loads(row["tags"] or "[]")
-    slug = (row["en_slug"] or "") if sidecar else (row["slug"] or "")
-    desc = ""
-    if "zh_desc" in row.keys():
-        desc = (row["en_desc"] if sidecar else row["zh_desc"]) or ""
+        slug = row["slug"] or ""
+        desc = (row["zh_desc"] if "zh_desc" in keys else "") or ""
+    else:
+        title = row[f"{lang}_title"]
+        raw_tags = row[f"{lang}_tags"] if f"{lang}_tags" in keys else None
+        tags = json.loads(raw_tags or row["tags"] or "[]")
+        slug = (row[f"{lang}_slug"] if f"{lang}_slug" in keys else "") or ""
+        desc = (row[f"{lang}_desc"] if f"{lang}_desc" in keys else "") or ""
+    date = row["date"]
     lines = [f"title: {yq(title)}"]
     if date:
         lines.append(f"date: '{date}'")
@@ -95,14 +98,14 @@ def build_fm(row, sidecar: bool) -> str:
     if slug and slug != row["bundle"]:
         lines.append(f"slug: {yq(slug)}")
     # 旧地址跳转（改 slug 后保留旧 URL）：DB aliases 列存站点根路径 JSON 数组，
-    # "/en/" 开头的归英文侧车（去掉语言前缀，由 Hugo 按语言补回），其余归中文页
+    # "/en/"、"/ja/" 开头的归对应语言侧车（去掉语言前缀，由 Hugo 按语言补回），其余归中文页
     aliases = json.loads(row["aliases"] or "[]") if "aliases" in row.keys() else []
     mine = []
     for a in aliases:
-        if a.startswith("/en/"):
-            if sidecar:
-                mine.append(a[4:])
-        elif not sidecar:
+        if a.startswith("/en/") or a.startswith("/ja/"):
+            if lang != "zh" and a.startswith(f"/{lang}/"):
+                mine.append(a[len(f"/{lang}/"):])
+        elif lang == "zh":
             mine.append(a)
     if mine:
         lines.append("aliases:")
@@ -158,7 +161,13 @@ def main() -> int:
         if not d.is_dir():
             continue
         for f in sorted(d.glob("index*.md")):
-            sidecar = f.name != "index.md"
+            if f.name == "index.md":
+                lang = "zh"
+            else:
+                lm = re.match(r"^index\.([a-z]{2})\.md$", f.name)
+                if not lm:
+                    continue
+                lang = lm.group(1)
             text = f.read_text(encoding="utf-8")
             m = FM_RE.match(text)
             body = text[m.end():] if m else text
@@ -172,8 +181,8 @@ def main() -> int:
                     pass  # 不剥离
                 kept += 1
                 continue
-            if sidecar and not row["en_title"]:
-                skipped += 1  # 无英文标题的侧车理论不存在；保险跳过
+            if lang != "zh" and not row[f"{lang}_title"]:
+                skipped += 1  # 无译文标题的侧车理论不存在；保险跳过
                 continue
 
             if args.strip:
@@ -182,7 +191,7 @@ def main() -> int:
                     touched += 1
                 continue
 
-            new_block = build_fm(row, sidecar)
+            new_block = build_fm(row, lang)
             if args.check:
                 if old_block is None:
                     print(f"[DIFF] {d.name}/{f.name}：文件无 frontmatter")
