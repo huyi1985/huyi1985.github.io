@@ -1,6 +1,9 @@
 ---
 title: About & Contact
 slug: about
+url: /about/en/
+aliases:
+  - /about/
 layout: static-page
 date: 2026-12-23
 description: "About Computer History · Stories & References — an independent bilingual site on computing history, trivia, and vintage tech, and how to reach us for corrections or copyright inquiries."
@@ -25,7 +28,7 @@ Historical photographs, magazine scans, and vintage software screenshots are use
 We welcome factual corrections, source suggestions, copyright or takedown requests, reprint permissions, and collaboration inquiries. The site is maintained by an individual in their spare time, so replies may take a few days.
 
 - **GitHub Issues (preferred, trackable)**：[github.com/huyi1985/huyi1985.github.io/issues](https://github.com/huyi1985/huyi1985.github.io/issues) — best for factual corrections, broken links, and copyright or removal requests. Please note that issues and comments are **publicly visible**, so do not post personal contact details there.
-- **WeChat Official Account**: Search for 「**计算机奇闻逸事**」 on WeChat (QR code available in the footer of [Chinese pages](/)). For urgent copyright or removal requests, please also file a GitHub issue so we can track it reliably.
+- **WeChat Official Account**: Search for 「**计算机奇闻逸事**」 on WeChat (QR code available in the footer of [Chinese pages](/zh/)). For urgent copyright or removal requests, please also file a GitHub issue so we can track it reliably.
 
 ## RSS, reprints & privacy
 

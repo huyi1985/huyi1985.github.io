@@ -54,4 +54,4 @@ We do not build individual user profiles and do not sell or rent visitor data. Y
 
 If we add new services (such as a custom domain, Cloudflare, or ad networks), we will update this page and revise the effective date.
 
-For questions about this policy, or to request correction or deletion of information you shared with us, please use the contact channels listed on our [About & Contact](/en/about/) page (GitHub Issues or our WeChat official account 「计算机奇闻逸事」).
+For questions about this policy, or to request correction or deletion of information you shared with us, please use the contact channels listed on our [About & Contact](/about/en/) page (GitHub Issues or our WeChat official account 「计算机奇闻逸事」).

@@ -1,5 +1,5 @@
 {{/* Open Graph + Twitter Card（2026-12-23）
-     图片优先级：页面 params.og_image → 漫画 cover.src → 文章 bundle 第一张本地图（img1.*）→ 全站默认 /og-cover.png。
+     图片优先级：页面 params.og_image → 漫画 cover.src → 文章 bundle 第一张本地图（img1.*）→ 全站默认 /assets/og-cover.png。
      og:image 一律输出绝对 URL（微信/X/微博爬虫不解析相对路径）。
      og:locale 使用 Facebook 标准下划线格式（zh_CN / en_US）。 */}}
 {{ $desc := .Description }}
@@ -11,7 +11,7 @@
 {{ $ogW := 0 }}{{ $ogH := 0 }}
 {{ with .Params.cover }}{{ with .src }}{{ $ogImage = . }}{{ end }}{{ with .w }}{{ $ogW = . }}{{ end }}{{ with .h }}{{ $ogH = . }}{{ end }}{{ end }}
 {{ if not $ogImage }}{{ with .Resources.GetMatch "img1.*" }}{{ $ogImage = .RelPermalink }}{{ end }}{{ end }}
-{{ if not $ogImage }}{{ $ogImage = "og-cover.png" }}{{ $ogW = 1200 }}{{ $ogH = 630 }}{{ end }}
+{{ if not $ogImage }}{{ $ogImage = "/assets/og-cover.png" }}{{ $ogW = 1200 }}{{ $ogH = 630 }}{{ end }}
 
 {{ $ogType := "website" }}{{ if and .IsPage (or (eq .Section "posts") (eq .Section "comic")) }}{{ $ogType = "article" }}{{ end }}
 {{ $ogLocale := "zh_CN" }}{{ $altLocale := "en_US" }}{{ if eq .Lang "en" }}{{ $ogLocale = "en_US" }}{{ $altLocale = "zh_CN" }}{{ end }}
