@@ -5,7 +5,7 @@ indexnow.py — 向 IndexNow (api.indexnow.org) 推送站点 URL，加速 Bing/C
 
 前提：
   1. 密钥文件 static/<key>.txt 已随 hugo 部署到站点根：
-     https://huyi1985.github.io/c856cddcd94c4aca975e8332f83915c5.txt 内容为密钥本身。
+     https://qiwen.dev/c856cddcd94c4aca975e8332f83915c5.txt 内容为密钥本身。
   2. 只推送"已上线"的 URL —— 必须在 git push 且 Pages 部署完成之后运行，
      否则 IndexNow 验证失败。脚本默认会先校验线上密钥文件，不通即中止。
 
@@ -31,7 +31,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 DB_PATH = BASE / "data" / "articles.db"
 
-HOST = "huyi1985.github.io"
+HOST = "qiwen.dev"
 KEY = "c856cddcd94c4aca975e8332f83915c5"
 KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
 SITEMAPS = [

@@ -130,7 +130,7 @@ def base_url() -> str:
             return m.group(1)
     except OSError:
         pass
-    return "https://huyi1985.github.io/"
+    return "https://qiwen.dev/"
 
 
 def connect() -> sqlite3.Connection:

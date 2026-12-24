@@ -16,11 +16,11 @@
 - **统计**：GoatCounter 已开；文章页、漫画详情/列表/首页漫画卡片都显示浏览量（`data-gc-path`）。
 - **漫画频道**：`/comic/`、`/en/comic/` 已上线；3:4 统一画框（一屏一格）；相关文章关联；JSON-LD；浏览数；sitemap 收录。
 - **其他**：中文页页脚已挂「关注公众号」二维码（计算机奇闻逸事，300px）+ 微信赞赏码「请我喝杯咖啡」（220px）；英文页不显示二维码（微信对海外读者无用）；`ad-slot.html` 广告位占位已留（`enabled=false`）。
-- **缺口**：独立域名（仍 huyi1985.github.io）、爱发电入口、AdSense、Cloudflare、备案。
+- **缺口**：爱发电入口、AdSense、Cloudflare 代理、备案（独立域名 `qiwen.dev` 已注册，配置已切换，迁移收尾中）
 
 ## P0 现在（地基 / 门槛）
 
-- [ ] **买独立域名** → CNAME 指向 GitHub Pages → Enforce HTTPS → 改 `config.toml` baseURL → 放 `static/CNAME` → 重提 sitemap（github.io 子域 AdSense 不过审）
+- [ ] **独立域名 qiwen.dev 迁移收尾**：Cloudflare DNS + `static/CNAME` + `baseURL` 已配置；待确认 GitHub Pages Enforce HTTPS、旧 github.io 301、重提 sitemap / IndexNow
 - [ ] 域名就绪后：Cloudflare NS 托管 → 开代理 → 缓存/压缩规则（国内访问兜底）；旧 github.io 地址 301 到新域
 - [ ] GSC 复查 sitemap 抓取状态（"Couldn't fetch" 是否仍存在）；Bing WMT 对关键页发 URL 检查/索引请求
 - [x] GoatCounter 后台已开 "Allow adding visitor counts"（端点已返回 count，浏览量正常显示）
@@ -102,7 +102,7 @@
 ### 一、推广前的 3 个前置动作（不做等于白发）
 
 1. ~~补 Open Graph / Twitter Card meta~~（✅ 已完成，推送上线后分享链接即带预览卡）。
-2. **所有外链带 UTM 参数**：如 `https://huyi1985.github.io/xxx/?utm_source=v2ex&utm_medium=post`，GoatCounter 可区分各渠道带来的点击；别用短链掩盖域名。
+2. **所有外链带 UTM 参数**：如 `https://qiwen.dev/xxx/?utm_source=v2ex&utm_medium=post`，GoatCounter 可区分各渠道带来的点击；别用短链掩盖域名。
 3. **先买独立域名**：`github.io` 在社区里信任度低、AdSense 不过审，推广积累的权重最终要迁到自己的域上，越早换越好。
 
 ### 二、渠道分层与具体打法

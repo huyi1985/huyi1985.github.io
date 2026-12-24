@@ -31,7 +31,7 @@ md.d/  →  Hugo 构建（contentDir=md.d）→ public/ → Cloudflare Pages
 
 ```
 _niuniu_yiyi/
-├── config.toml          # Hugo 配置：contentDir=md.d，/assets/ 静态挂载，广告位开关，baseURL 占位
+├── config.toml          # Hugo 配置：contentDir=md.d，/assets/ 静态挂载，广告位开关，baseURL=https://qiwen.dev/
 ├── raw_md.d/            # 阶段①②产物：纯 md 提取物 + assets/（图床图已本地化）
 ├── md.d/                # 阶段③产物：Hugo 内容目录（140 篇 md + assets/）
 ├── md.d.legacy-20260831/  # 旧结构的整目录备份
@@ -112,7 +112,7 @@ python3.11 scripts/sync_comics.py             # 同步（幂等，重复运行�
 
 - [ ] URL slug 决定：当前 Hugo 默认把中文文件名转小写 ASCII slug（`2025-02-04-20241116-一个神奇的网站...` → `2025-02-04-20241116-一个神奇的网站-0.30000000000000004.com`），需确认是否用英文 slug 更稳
 - [ ] tags 自动建议（阶段③当前只保留 title/date）
-- [ ] 注册域名，替换 `config.toml` 的 `baseURL`
+- [x] 已注册域名 `qiwen.dev`，`config.toml` 的 `baseURL` 已替换，`static/CNAME` 已添加
 - [ ] 接入 Cloudflare Pages + GitHub 自动部署
 - [ ] 提交百度搜索资源平台 / Bing Webmaster / Google Search Console
 - [ ] 校准每篇的真实发布日期
