@@ -37,6 +37,6 @@ panels:
     w: 1024
     h: 1266
     alt: 《代码中的“foo” 可能来源于“福”字》第 5 格：两条线汇成今天的 foo/bar：左源玉雕石狮子「福」、右源战损吉普车，汇成 UML（Foo/Bar）与屏幕里和 p1 一致的两行代码
-related_url: /foo-yuan-yu-han-yu/
+related_url: /does-foo-come-from-chinese/
 related_title: 计算机术语“foo”来源于汉语？
 ---
