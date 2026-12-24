@@ -1,0 +1,4 @@
+<figure class="post-figure">
+  <img src="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with .PlainText }} alt="{{ . }}"{{ end }}>
+  {{ with .PlainText }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

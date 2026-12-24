@@ -89,3 +89,7 @@ home = ["html", "rss", "sitemaptxt"]
     weight = 3
     [languages.ja.params]
       description = "コンピュータの歴史に関する資料と逸話のアーカイブ：Unix、Windows、プログラミング言語、古いソフトウェア、人物、豆知識"
+
+# 独立成行的图片不包 <p>，让 render-image hook 输出的 <figure> 成为合法块级元素
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
