@@ -5,7 +5,7 @@ baseURL = "https://qiwen.dev/"    # 自定义域名（GitHub Pages 托管）
 title = "计算机历史 · 奇闻与资料库"
 
 # 双语：默认语言 = 中文，且放进 /zh/ 子目录（/zh/<slug>/ 与 /en/<slug>/ 对称）；见文件末尾 [languages]
-# 根路径 / 由 Hugo 自动生成跳转页 → /zh/；旧的无前缀 URL 由 scripts/gen_legacy_redirects.py 生成跳转页兜底
+# 根路径 / 由 Hugo 自动生成跳转页 → /zh/；旧的无前缀 URL 由 Cloudflare 302 规则接管（静态托管不能配 302）
 defaultContentLanguage = "zh"
 defaultContentLanguageInSubdir = true
 

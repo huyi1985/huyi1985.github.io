@@ -7,9 +7,9 @@
 
 - **内容**：204 篇已发布文章（中英双语 204/204）+ 17 篇漫画（中英 17/17）+ 35 篇草稿；另有 7 篇下线归档。
 - **SEO**：
-  - sitemap 全套（12-24 中文迁入 `/zh/` 后）：`/sitemap.xml`（zh/en 子 sitemap index）、`/zh/sitemap.xml`、`/en/sitemap.xml`、`/zh/sitemap.txt`（zh）、`/en/sitemap.txt`（en）、HTML `/zh/sitemap/`，漫画 URL 已全部纳入；旧 `/sitemap.txt` 保留一份副本。
+  - sitemap 全套（12-24 中文迁入 `/zh/` 后）：`/sitemap.xml`（zh/en 子 sitemap index）、`/zh/sitemap.xml`、`/en/sitemap.xml`、`/zh/sitemap.txt`（zh）、`/en/sitemap.txt`（en）、HTML `/zh/sitemap/`，漫画 URL 已全部纳入。
   - `robots.txt` 声明 5 个 sitemap（根 xml、zh/en xml、zh/en sitemap.txt）。
-  - 旧无前缀中文 URL：构建后由 `scripts/gen_legacy_redirects.py` 生成 meta refresh + canonical 兜底页（200，非 HTTP 302）；真 302 需 Cloudflare 开代理 + Redirect Rule。
+  - 旧无前缀中文 URL：不做静态兜底页（根目录保持干净）；需在 Cloudflare 开橙云 + Redirect Rule 做 302 → `/zh/`。
   - 结构化数据：文章 BlogPosting、首页 WebSite、漫画 ComicStory（`layouts/partials/schema.html`）。
   - 双语：hreflang 互链 + 语言自动跳转（带爬虫豁免，别删）+ 手动切换按钮。
   - Google：GSC 已验证，9/11 起有 impressions；sitemap 偶尔报 "Couldn't fetch"，需复查。
