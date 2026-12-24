@@ -64,7 +64,7 @@ DB_PATH = BASE / "data" / "articles.db"
 # 黑名单：filename.md → description（不发布的文章）
 BLACKLIST_PATH = BASE / "config.d" / "blacklist.yaml"
 # 冻结名单：条目 = md.d/posts 子目录名（= raw_md.d 的 md.stem）；
-# 命中即跳过图片相对化、末尾 --- 过滤、裸相对图拷贝，正文原样保留（只规整 frontmatter + 注 draft）
+# 命中即跳过图片相对化、裸相对图拷贝，正文原样保留（只规整 frontmatter + 注 draft）
 FREEZE_PATH = BASE / "config.d" / "freeze.yaml"
 # 关键词词典：正文纯子串匹配命中即作为该篇 tag（打 tag + SEO keywords meta 用）
 KEYWORDS_PATH = BASE / "config.d" / "keywords.yaml"
@@ -280,27 +280,6 @@ def distribute_images(bundle: Path, content: str) -> tuple[str, dict]:
     return content, pool_map
 
 
-# 独占一行的 ---（正文里的分隔线；frontmatter 已剥离，不会误伤 frontmatter 闭合符）
-TRAILING_SEP = re.compile(r"(?ms)^---[ \t]*\r?\n(?:(?!^---[ \t]*\r?$).)*\Z")
-
-
-def trim_trailing_sep(body: str) -> tuple[str, int]:
-    """切掉正文最后一个独占一行的 --- 及其后的所有内容。
-
-    用户要求：删末尾 --- 及之后所有（含译文/附录，即便实质内容也删）。
-    从 body 末尾反向找最后一个 ^--- 行，从该行起截断。
-    返回 (新 body, 删掉的字符数)。找不到 --- 返回原样 (body, 0)。
-    """
-    # 找所有独占一行的 --- 的位置，取最后一个
-    matches = list(re.finditer(r"(?m)^---[ \t]*\r?$", body))
-    if not matches:
-        return body, 0
-    last = matches[-1]
-    # 截断点 = 最后一个 --- 行的起始；其后（含该行）全删
-    trimmed = body[:last.start()].rstrip("\n") + "\n"
-    return trimmed, len(body) - len(trimmed)
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description="raw_md.d → md.d (Hugo bundle 内容目录)")
     ap.add_argument("--dry-run", action="store_true", help="只预览，不写入")
@@ -402,9 +381,7 @@ def main() -> int:
     draft_count = 0
     freeze_count = 0
     img_copied = 0
-    trim_total = 0
     kw_count = 0
-    trim_count = 0
     pool = {p.name: p for p in POOL_DIR.iterdir()} if POOL_DIR.is_dir() else {}
     log(f"图片池：{len(pool)} 个文件（{POOL_DIR}）" if pool else "图片池：空/不存在（引用保持原样）")
 
@@ -426,18 +403,11 @@ def main() -> int:
         bundle = posts_dir / stem
         is_freeze = stem in freeze
         is_draft = stem in blacklist or is_ref_title(fm.get("title"))
-        # 末尾 --- 过滤（freeze 跳过；先切末尾再分拣图片，避免附录里的图被分拣）
-        if not is_freeze:
-            body, trimmed = trim_trailing_sep(body)
-            if trimmed:
-                trim_total += trimmed
-                trim_count += 1
         if args.dry_run:
             n_img = len(POOL_REF.findall(body))
             tag = []
             if is_draft: tag.append("draft")
             if is_freeze: tag.append("FREEZE")
-            if not is_freeze and trimmed: tag.append(f"trim-{trimmed}")
             if not is_freeze and keywords:
                 kw_hit = len(match_keywords(body, keywords))
                 if kw_hit:
@@ -485,9 +455,9 @@ def main() -> int:
 
     log(f"完成：{moved} 篇 md → {MD_DIR}/posts/（{draft_count} 篇 draft，"
         f"{freeze_count} 篇 freeze，分拣图片 {img_copied} 个，"
-        f"末尾---过滤 {trim_count} 篇共 {trim_total} 字，关键词打 tag {kw_count} 个）" if not args.dry_run
+        f"关键词打 tag {kw_count} 个）" if not args.dry_run
         else f"dry-run：{moved} 篇将写入 {MD_DIR}/posts/（{freeze_count} freeze，"
-        f"{trim_count} 篇将被 trim 共 {trim_total} 字，关键词打 tag {kw_count} 个）")
+        f"关键词打 tag {kw_count} 个）")
     return 0
 
 
