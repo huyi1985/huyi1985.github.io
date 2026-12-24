@@ -62,6 +62,15 @@ mediaType = "text/plain"
 baseName = "sitemap"
 isPlainText = true
 
+# 漫画频道独立 sitemap：仅在 md.d/comic/_index*.md 的 outputs 中启用，
+# 生成 /zh/comic/sitemap.xml、/en/comic/sitemap.xml、/ja/comic/sitemap.xml
+[outputFormats.comicsitemap]
+mediaType = "application/xml"
+baseName = "sitemap"
+isPlainText = false
+ugly = true
+rel = "sitemap"
+
 [outputs]
 home = ["html", "rss", "sitemaptxt"]
 

@@ -4,6 +4,13 @@ Sitemap: {{ "/sitemap.xml" | absURL }}
 Sitemap: {{ "/zh/sitemap.xml" | absURL }}
 Sitemap: {{ "/en/sitemap.xml" | absURL }}
 Sitemap: {{ "/ja/sitemap.xml" | absURL }}
+{{- range (.Site.Home.AllTranslations) }}
+  {{- with .GetPage "/comic" }}
+    {{- if gt (len .RegularPages) 0 }}
+Sitemap: {{ printf "/%s/comic/sitemap.xml" .Lang | absURL }}
+    {{- end }}
+  {{- end }}
+{{- end }}
 Sitemap: {{ "/zh/sitemap.txt" | absURL }}
 Sitemap: {{ "/en/sitemap.txt" | absURL }}
 Sitemap: {{ "/ja/sitemap.txt" | absURL }}

@@ -1,0 +1,28 @@
+{{- /* 根 sitemap 索引：各语言主 sitemap + 漫画频道独立 sitemap */ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range . }}
+  {{- $site := . }}
+  {{- $prefix := .LanguagePrefix }}
+  {{- $mainURL := printf "%s%s/sitemap.xml" (strings.TrimSuffix "/" site.BaseURL) $prefix }}
+  <sitemap>
+    <loc>{{ $mainURL }}</loc>
+    {{- if not $site.Home.Lastmod.IsZero }}
+    <lastmod>{{ $site.Home.Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}</lastmod>
+    {{- end }}
+  </sitemap>
+  {{- with $site.GetPage "/comic" }}
+    {{- $comic := . }}
+    {{- if gt (len $comic.RegularPages) 0 }}
+    {{- with .OutputFormats.Get "comicsitemap" }}
+  <sitemap>
+    <loc>{{ .Permalink }}</loc>
+    {{- if and $comic.Lastmod (not $comic.Lastmod.IsZero) }}
+    <lastmod>{{ $comic.Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}</lastmod>
+    {{- end }}
+  </sitemap>
+    {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+</sitemapindex>

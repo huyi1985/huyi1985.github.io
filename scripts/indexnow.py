@@ -21,11 +21,11 @@ URL 来源（默认）：data/articles.db 的 zh_url + 已生成的 en_url/ja_ur
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -38,7 +38,9 @@ SITEMAPS = [
     f"https://{HOST}/zh/sitemap.txt",   # 中文（默认语言，/zh/ 子目录）
     f"https://{HOST}/en/sitemap.txt",   # 英文
     f"https://{HOST}/ja/sitemap.txt",   # 日文
-]  # 纯文本每行一个 URL（sitemap.xml 现为 sitemapindex）
+    f"https://{HOST}/zh/comic/sitemap.xml",  # 漫画频道（仅 /zh/、/en/ 有漫画内容）
+    f"https://{HOST}/en/comic/sitemap.xml",
+]  # 纯文本每行一个 URL + 漫画 XML（sitemap.xml 现为 sitemapindex）
 ENDPOINT = "https://api.indexnow.org/indexnow"
 BATCH = 10000  # IndexNow 单次提交上限
 UA = {"User-Agent": "IndexNowSubmit/1.0"}
@@ -69,7 +71,10 @@ def sitemap_urls():
         req = urllib.request.Request(sm, headers=UA)
         with urllib.request.urlopen(req, timeout=30) as r:
             text = r.read().decode("utf-8", "replace")
-        urls += [line.strip() for line in text.splitlines() if line.strip().startswith("http")]
+        if sm.endswith(".xml"):
+            urls += re.findall(r"<loc>\s*(https?://[^<\s]+)\s*</loc>", text)
+        else:
+            urls += [line.strip() for line in text.splitlines() if line.strip().startswith("http")]
     return urls
 
 

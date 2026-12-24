@@ -1,5 +1,4 @@
 import sys
-import os
 import re
 
 # Usage: space.py </path/to/md-file>

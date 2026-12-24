@@ -16,7 +16,6 @@ gen_desc.py — 批量生成 meta description（Bing §13：避免全站重复�
 """
 
 import argparse
-import json
 import re
 import sqlite3
 import subprocess
