@@ -15,8 +15,9 @@ gen_legacy_redirects.py — /zh/ 迁移后，为旧的无前缀中文 URL 生成
   - 在 public/<相对路径>/index.html 写跳转页；目标已存在则跳过（不覆盖 Hugo 产物）；
   - 同目录下的非 HTML 资源（文章配图等）复制到根镜像目录，让旧的 /<slug>/imgN.ext
     图片地址仍可访问（目标已存在则跳过）；
-  - public/zh/index.xml → public/index.xml、public/zh/sitemap.txt → public/sitemap.txt
-    各复制一份，保住旧 RSS 订阅与旧 sitemap.txt 抓取（目标已存在则跳过）。
+  - public/zh/index.xml → public/index.xml、public/zh/sitemap.txt → public/sitemap.txt、
+    public/favicon.png → public/static/favicon.png 各复制一份，保住旧 RSS 订阅、
+    旧 sitemap.txt 抓取与旧 favicon 地址（目标已存在则跳过）。
 
 用法：
   python3.11 scripts/gen_legacy_redirects.py
@@ -101,10 +102,14 @@ def main() -> int:
             shutil.copy2(f, target)
             assets += 1
 
-    # 旧根级文件兜底：RSS 与 sitemap.txt（目标已存在则不动，如根 sitemap.xml 是 sitemapindex）
-    for name in ("index.xml", "sitemap.txt"):
-        src, dst = zh / name, pub / name
+    # 旧根级文件兜底：RSS、sitemap.txt、favicon（目标已存在则不动，如根 sitemap.xml 是 sitemapindex）
+    for src_name, dst_name in (("index.xml", "index.xml"), ("sitemap.txt", "sitemap.txt"),
+                               ("favicon.png", "static/favicon.png")):
+        src, dst = zh / src_name, pub / dst_name
+        if not src.is_file():
+            src = pub / src_name
         if src.is_file() and not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
             print(f"  copy {src.relative_to(pub)} → {dst.relative_to(pub)}")
 
