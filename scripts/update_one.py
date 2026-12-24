@@ -171,6 +171,9 @@ AUX_RE = re.compile(
 def find_article_dir(arg: str) -> Path:
     """在 tmp 下定位文章目录。支持目录名 / 相对路径 / glob。"""
     arg = arg.strip().strip("/")
+    # 兼容以 tmp/ 开头的路径（skill 文档声明支持相对 tmp/ 的路径）
+    if arg == "tmp" or arg.startswith("tmp/"):
+        arg = arg[4:].lstrip("/")
     dirs = []
     for d in TMP.rglob("*"):
         if not d.is_dir():
