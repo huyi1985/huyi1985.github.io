@@ -1,32 +1,17 @@
-# What does this code output? Can an infinite loop just be skipped?
+# What does this code print? Can an infinite loop be skipped?
 
+As shown in Figure 1, `main()` contains nothing but an infinite loop that does absolutely nothing, and `unreachable()` is never called.
 
-```cpp
-#include <cstdio>
+![main() contains nothing but an infinite loop that does nothing, and unreachable() is never called](img1.png)
 
-int main() {
-    while (true);
-}
+And yet, under the right conditions (here, compiling with Clang 18 and `-O2` optimization), the program somehow prints “Hello World”.
 
-void unreachable() {
-    std::puts("Hello World");
-}
-```
+That’s because the C++ standard (C++20 in this example) has a special rule for infinite loops: if a loop crunches away forever and nobody uses the result—in other words, it has no observable effect—the compiler can just throw it out.
 
-As Figure 1 shows, `main()` contains nothing but an infinite loop that does absolutely nothing, and `unreachable()` is never called.
+![The assembly makes the effect of this rule easier to see](img2.webp)
 
-And yet, under the right conditions (Clang 18 with `-O2` in this example), the program actually prints “Hello World.”
+The assembly in Figure 2 makes it easier to see what happens. There isn’t a single instruction under the `main` label. Take one more step and you land right in `unreachable`, next door.
 
-That’s because the C++ standard (C++20 in this example) has a special rule for infinite loops: if a loop keeps crunching away forever and nobody uses the results—in other words, it has no effect—the compiler can just throw it out.
+Doesn’t this bit of compiler weirdness feel a little like an AI hallucination?
 
-The assembly in Figure 2 makes the consequences of that rule easier to see. There isn’t a single instruction under the `main` label. Take one more step and you land right next door in `unreachable`.
-
-```asm
-main:
-unreachable():
-        lea     rdi, [rip + .L.str]
-        jmp     puts@PLT
-```
-
-
-Doesn’t this bizarre compiler behavior feel a bit like an AI hallucination?
+🔚
