@@ -10,7 +10,9 @@
 {{ $ogImage := .Params.og_image }}
 {{ $ogW := 0 }}{{ $ogH := 0 }}
 {{ with .Params.cover }}{{ with .src }}{{ $ogImage = . }}{{ end }}{{ with .w }}{{ $ogW = . }}{{ end }}{{ with .h }}{{ $ogH = . }}{{ end }}{{ end }}
-{{ if not $ogImage }}{{ with .Resources.GetMatch "img1.*" }}{{ $ogImage = .RelPermalink }}{{ end }}{{ end }}
+{{/* WebP 转 JPEG：X/Twitter 与微信等卡片爬虫对 WebP 支持不稳定，且 1200x630 更符合大卡规范。
+     仅对 WebP 首图处理；其余格式（PNG/JPG）或 14 个损坏的 img1 文件保持原逻辑，避免构建失败。 */}}
+{{ if not $ogImage }}{{ with .Resources.GetMatch "img1.*" }}{{ $img := . }}{{ if eq $img.MediaType.SubType "webp" }}{{ with $img.Fill "1200x630 jpg" }}{{ $ogImage = .RelPermalink }}{{ $ogW = .Width }}{{ $ogH = .Height }}{{ end }}{{ else }}{{ $ogImage = .RelPermalink }}{{ end }}{{ end }}{{ end }}
 {{ if not $ogImage }}{{ $ogImage = "/assets/og-cover.png" }}{{ $ogW = 1200 }}{{ $ogH = 630 }}{{ end }}
 
 {{ $ogType := "website" }}{{ if and .IsPage (or (eq .Section "posts") (eq .Section "comic")) }}{{ $ogType = "article" }}{{ end }}
