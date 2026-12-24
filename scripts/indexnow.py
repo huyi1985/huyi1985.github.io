@@ -35,8 +35,8 @@ HOST = "qiwen.dev"
 KEY = "c856cddcd94c4aca975e8332f83915c5"
 KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
 SITEMAPS = [
-    f"https://{HOST}/sitemap.txt",     # 中文（默认语言）
-    f"https://{HOST}/en/sitemap.txt",  # 英文
+    f"https://{HOST}/zh/sitemap.txt",   # 中文（默认语言，/zh/ 子目录）
+    f"https://{HOST}/en/sitemap.txt",   # 英文
 ]  # 纯文本每行一个 URL（sitemap.xml 现为 sitemapindex）
 ENDPOINT = "https://api.indexnow.org/indexnow"
 BATCH = 10000  # IndexNow 单次提交上限

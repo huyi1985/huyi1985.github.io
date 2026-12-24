@@ -26,6 +26,7 @@ jobs:
           extended: true
       - run: python3 scripts/inject_front.py
       - run: hugo
+      - run: python3 scripts/gen_legacy_redirects.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

@@ -212,11 +212,11 @@ def parse_fm(text: str) -> dict:
 
 
 def zh_url_for(fm: dict, bundle: str) -> str:
-    """中文页 URL（仅路径，如 /slug/；域名在模板/indexnow 处拼接）。"""
+    """中文页 URL（仅路径，如 /zh/slug/；默认语言在 /zh/ 子目录，与 /en/ 对称）。"""
     slug = str(fm.get("slug") or "").strip()
     if slug:
-        return "/" + slug.strip("/") + "/"
-    return "/" + quote(bundle, safe="") + "/"
+        return "/zh/" + slug.strip("/") + "/"
+    return "/zh/" + quote(bundle, safe="") + "/"
 
 
 def iter_published():

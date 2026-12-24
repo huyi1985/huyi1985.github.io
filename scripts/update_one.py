@@ -342,7 +342,7 @@ def update_db(stem: str, title: str, date_str: str, raw_fm: dict) -> bool:
                     f"[ERROR] 标题冲突：{title!r} 已属于 {conflict['bundle']}，拒绝登记"
                 )
             slug = str(raw_fm.get("slug") or "").strip() or None
-            zh_url = f"/{slug}/" if slug else "/" + quote(stem, safe="") + "/"
+            zh_url = f"/zh/{slug}/" if slug else "/zh/" + quote(stem, safe="") + "/"
             con.execute(
                 "INSERT INTO articles (title,bundle,date,zh_url,zh_html,tags,slug,locked,"
                 "draft,offline,en_needs_translate,updated_at) VALUES (?,?,?,?,?,?,?,0,0,0,1,?)",

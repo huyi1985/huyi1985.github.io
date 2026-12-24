@@ -4,8 +4,10 @@
 baseURL = "https://qiwen.dev/"    # 自定义域名（GitHub Pages 托管）
 title = "计算机历史 · 奇闻与资料库"
 
-# 双语：默认语言 = 中文（URL 不带前缀，既有链接全部不变）；见文件末尾 [languages]
+# 双语：默认语言 = 中文，且放进 /zh/ 子目录（/zh/<slug>/ 与 /en/<slug>/ 对称）；见文件末尾 [languages]
+# 根路径 / 由 Hugo 自动生成跳转页 → /zh/；旧的无前缀 URL 由 scripts/gen_legacy_redirects.py 生成跳转页兜底
 defaultContentLanguage = "zh"
+defaultContentLanguageInSubdir = true
 
 enableRobotsTXT = true
 pygmentsCodeFences = true
@@ -54,7 +56,7 @@ contentDir = "md.d"
 limit = 30
 
 # 纯文本 sitemap（Google 也接受每行一个 URL 的 .txt 格式）
-# build 后产出 public/sitemap.txt，在 robots.txt 里声明，可直接提交给 Google Search Console
+# build 后产出 public/zh/sitemap.txt 与 public/en/sitemap.txt，在 robots.txt 里声明，可直接提交给 Google Search Console
 [outputFormats.sitemaptxt]
 mediaType = "text/plain"
 baseName = "sitemap"
@@ -63,8 +65,8 @@ isPlainText = true
 [outputs]
 home = ["html", "rss", "sitemaptxt"]
 
-# ── 双语 i18n（2026-12-21）──────────────────────────────────────────
-# 默认语言 zh：URL 不带前缀（保持全部既有链接不变）。
+# ── 双语 i18n（2026-12-21；2026-12-24 中文移入 /zh/）──────────────────
+# 默认语言 zh，配合 defaultContentLanguageInSubdir=true：中文页在 /zh/<slug>/。
 # 英文页 = 同一 bundle 内 index.en.md（与 index.md 并列，图片资源共享），
 # Hugo 自动发布到 /en/<slug>/，并与中文页互认 Translations（hreflang/语言跳转用）。
 # 未翻译的文章不会在 /en/ 下生成任何页面（Hugo 无跨语言内容回退）。
