@@ -1,7 +1,7 @@
 ---
 title: 隐私政策
 slug: privacy
-layout: page
+layout: static-page
 date: 2026-12-23
 description: "本站隐私政策：GoatCounter 统计、语言偏好 Cookie、第三方托管与外链说明，以及未来广告接入的相关安排。"
 ---

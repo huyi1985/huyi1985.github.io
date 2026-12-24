@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 slug: privacy
-layout: page
+layout: static-page
 date: 2026-12-23
 description: "Privacy Policy for Computer History · Stories & References: GoatCounter analytics, language preference cookies, third-party hosting, and our approach to future advertising."
 ---

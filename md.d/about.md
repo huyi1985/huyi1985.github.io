@@ -1,7 +1,7 @@
 ---
 title: 关于本站 · 联系我们
 slug: about
-layout: page
+layout: static-page
 date: 2026-12-23
 description: "计算机历史·奇闻与资料库：专注计算机历史故事、人物与冷知识的中英双语科普站。了解本站定位、内容来源与勘误、版权、合作联系方式。"
 ---
