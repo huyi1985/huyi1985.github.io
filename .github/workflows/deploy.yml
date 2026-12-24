@@ -26,6 +26,10 @@ jobs:
           extended: true
       - run: python3 scripts/inject_front.py
       - run: hugo
+      - name: Copy standalone HTML tools into /tools/
+        run: |
+          mkdir -p public/tools
+          cp -r tools/. public/tools/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

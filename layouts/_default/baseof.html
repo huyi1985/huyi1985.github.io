@@ -168,6 +168,7 @@
         {{ with .Site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">{{ i18n "tags" }}</a>{{ else }}<a href="{{ "/tags/" | relLangURL }}">{{ i18n "tags" }}</a>{{ end }}
         {{ with .Site.GetPage "/sitemap" }}<a href="{{ .RelPermalink }}">{{ i18n "sitemap_nav" }}</a>{{ else }}<a href="{{ "/sitemap/" | relLangURL }}">{{ i18n "sitemap_nav" }}</a>{{ end }}
         {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ i18n "nav_about" }}</a>{{ end }}
+        <a href="/tools/">Tools</a>
         {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ else }}<a href="{{ "/index.xml" | relLangURL }}">RSS</a>{{ end }}
         {{/* 全站语言手动切换：列出其它语言首页（zh/en/ja），点击写 lang_pin 防自动跳转覆盖选择 */}}
         {{ range .Site.Home.Translations }}
