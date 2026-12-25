@@ -164,8 +164,18 @@ def to_webp(src: Path, dest: Path) -> bool:
 
     返回是否成功；全失败则返回 False，调用方保持原格式。
     注：WebP 不支持 alpha，透明 PNG 若转 WebP 会丢透明 → 转换器会失败或出黑底，
-    故透明 png 保持 .png 不转（detect 阶段由调用方判断）。
+    故透明 png 保持 .png 不转；动态 GIF 转 WebP 会丢动画帧，同样保持 .gif。
     """
+    # 动态 GIF 不转 WebP（会丢动画，只保留第一帧）
+    if src.suffix.lower() == ".gif":
+        try:
+            from PIL import Image
+            with Image.open(src) as im:
+                if getattr(im, "n_frames", 1) > 1:
+                    return False
+        except Exception:
+            pass
+
     # 透明 PNG 不转 WebP（WebP 会丢 alpha → 黑底）
     if src.suffix.lower() == ".png":
         try:
