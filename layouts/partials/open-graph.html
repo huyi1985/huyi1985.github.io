@@ -1,5 +1,5 @@
-{{/* Open Graph + Twitter Card（2026-12-23）
-     图片优先级：页面 params.og_image → 漫画 cover.src → 文章 bundle 第一张本地图（img1.*）→ 全站默认 /assets/og-cover.png。
+{{/* Open Graph + Twitter Card（2026-12-23；2026-12-25 漫画改 1200x630 JPEG 卡片图）
+     图片优先级：页面 params.og_image → 漫画 cover-card.jpg → 文章 bundle 第一张本地图（img1.*，WebP 转 1200x630 JPEG）→ 全站默认 /assets/og-cover.png。
      og:image 一律输出绝对 URL（微信/X/微博爬虫不解析相对路径）。
      og:locale 使用 Facebook 标准下划线格式（zh_CN / en_US / ja_JP）。 */}}
 {{ $desc := .Description }}
@@ -9,18 +9,32 @@
 
 {{ $ogImage := .Params.og_image }}
 {{ $ogW := 0 }}{{ $ogH := 0 }}
-{{ with .Params.cover }}{{ with .src }}{{ $ogImage = . }}{{ end }}{{ with .w }}{{ $ogW = . }}{{ end }}{{ with .h }}{{ $ogH = . }}{{ end }}{{ end }}
+{{ $ogTitle := .Title }}{{ if not $ogTitle }}{{ $ogTitle = .Site.Title }}{{ end }}
+{{ $ogType := "website" }}{{ if and .IsPage (or (eq .Section "posts") (eq .Section "comic")) }}{{ $ogType = "article" }}{{ end }}
+{{/* 漫画封面是 1024x1024 WebP，X/Twitter 卡片抓取对 WebP 支持不稳定；
+     用对应的 1200x630 JPEG 卡片图（cover-card.jpg）作为 og:image / twitter:image，
+     页面里的封面与分镜仍用 WebP 不变。 */}}
+{{ $cover := .Params.cover }}
+{{ with $cover }}{{ with .src }}{{ $src := . }}
+  {{ if hasSuffix (lower $src) ".webp" }}
+    {{ $ogImage = replaceRE "cover\\.webp$" "cover-card.jpg" $src }}
+    {{ $ogW = 1200 }}{{ $ogH = 630 }}
+  {{ else }}
+    {{ $ogImage = $src }}
+    {{ with $cover.w }}{{ $ogW = . }}{{ end }}
+    {{ with $cover.h }}{{ $ogH = . }}{{ end }}
+  {{ end }}
+{{ end }}{{ end }}
 {{/* WebP 转 JPEG：X/Twitter 与微信等卡片爬虫对 WebP 支持不稳定，且 1200x630 更符合大卡规范。
      仅对 WebP 首图处理；其余格式（PNG/JPG）或 14 个损坏的 img1 文件保持原逻辑，避免构建失败。 */}}
-{{ if not $ogImage }}{{ with .Resources.GetMatch "img1.*" }}{{ $img := . }}{{ if eq $img.MediaType.SubType "webp" }}{{ with $img.Fill "1200x630 jpg" }}{{ $ogImage = .RelPermalink }}{{ $ogW = .Width }}{{ $ogH = .Height }}{{ end }}{{ else }}{{ $ogImage = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+{{/* 首页/列表页没有 bundle 资源；只看 .IsPage，避免 Hugo 首页误取某篇文章的 img1.* */}}
+{{ if and (not $ogImage) .IsPage }}{{ with .Resources.GetMatch "img1.*" }}{{ $img := . }}{{ if eq $img.MediaType.SubType "webp" }}{{ with $img.Fill "1200x630 jpg" }}{{ $ogImage = .RelPermalink }}{{ $ogW = .Width }}{{ $ogH = .Height }}{{ end }}{{ else }}{{ $ogImage = .RelPermalink }}{{ end }}{{ end }}{{ end }}
 {{ if not $ogImage }}{{ $ogImage = "/assets/og-cover.png" }}{{ $ogW = 1200 }}{{ $ogH = 630 }}{{ end }}
 
-{{ $ogType := "website" }}{{ if and .IsPage (or (eq .Section "posts") (eq .Section "comic")) }}{{ $ogType = "article" }}{{ end }}
 {{ $ogLocale := "zh_CN" }}{{ $altLocales := slice "en_US" "ja_JP" }}
 {{ if eq .Lang "en" }}{{ $ogLocale = "en_US" }}{{ $altLocales = slice "zh_CN" "ja_JP" }}{{ end }}
 {{ if eq .Lang "ja" }}{{ $ogLocale = "ja_JP" }}{{ $altLocales = slice "zh_CN" "en_US" }}{{ end }}
 
-{{ $ogTitle := .Title }}{{ if not $ogTitle }}{{ $ogTitle = .Site.Title }}{{ end }}
 <meta property="og:title" content="{{ $ogTitle }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ $ogType }}">
@@ -32,7 +46,7 @@
 <meta property="og:image" content="{{ $ogImage | absURL }}">
 {{ if gt $ogW 0 }}<meta property="og:image:width" content="{{ $ogW }}">{{ end }}
 {{ if gt $ogH 0 }}<meta property="og:image:height" content="{{ $ogH }}">{{ end }}
-{{ if or (eq (lower (path.Ext $ogImage)) ".jpg") (eq (lower (path.Ext $ogImage)) ".jpeg") }}<meta property="og:image:type" content="image/jpeg">{{ else if eq (lower (path.Ext $ogImage)) ".png" }}<meta property="og:image:type" content="image/png">{{ else if eq (lower (path.Ext $ogImage)) ".gif" }}<meta property="og:image:type" content="image/gif">{{ end }}
+{{ if or (eq (lower (path.Ext $ogImage)) ".jpg") (eq (lower (path.Ext $ogImage)) ".jpeg") }}<meta property="og:image:type" content="image/jpeg">{{ else if eq (lower (path.Ext $ogImage)) ".png" }}<meta property="og:image:type" content="image/png">{{ else if eq (lower (path.Ext $ogImage)) ".gif" }}<meta property="og:image:type" content="image/gif">{{ else if eq (lower (path.Ext $ogImage)) ".webp" }}<meta property="og:image:type" content="image/webp">{{ end }}
 {{ if and .Params.cover .Params.cover.alt }}<meta property="og:image:alt" content="{{ .Params.cover.alt }}">{{ else }}<meta property="og:image:alt" content="{{ .Title }}">{{ end }}
 {{ if eq $ogType "article" }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">

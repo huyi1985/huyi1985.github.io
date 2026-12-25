@@ -6,6 +6,7 @@ sync_comics.py — 把 _comic.d/output/_done 里的漫画同步进本站（只�
 产出（都可提交进 git，CI 不需要访问 _comic.d）：
   static/comics/<slug>/<lang>/cover.webp        封面（详情页顶部，1024 宽）
   static/comics/<slug>/<lang>/cover-thumb.webp  封面缩略图（列表页/首页，480 宽）
+  static/comics/<slug>/<lang>/cover-card.jpg    1200x630 社交卡片图（X/Twitter/微信）
   static/comics/<slug>/<lang>/p<N>.webp         第 N 格正文
   md.d/comic/<slug>/index.md                    中文页（front matter + 图片清单）
   md.d/comic/<slug>/index.en.md                 英文页（仅当该篇英文成图齐全）
@@ -289,6 +290,25 @@ def encode_webp(src: Path, width=None) -> tuple[bytes, int, int]:
     return buf.getvalue(), im.width, im.height
 
 
+def encode_card(im: Image.Image) -> bytes:
+    """把方形封面居中放到 1200x630 白底上（带轻微阴影），输出 JPEG 供社交卡片使用。"""
+    from PIL import ImageDraw, ImageFilter, ImageOps
+
+    canvas = Image.new("RGB", (1200, 630), "#ffffff")
+    fit = ImageOps.contain(im, (610, 610), Image.Resampling.LANCZOS)
+    x, y = (1200 - fit.width) // 2, (630 - fit.height) // 2
+    shadow = Image.new("RGBA", (1200, 630), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rectangle(
+        [x + 6, y + 8, x + fit.width + 6, y + fit.height + 8], fill=(0, 0, 0, 40)
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(12))
+    canvas = Image.alpha_composite(canvas.convert("RGBA"), shadow).convert("RGB")
+    canvas.paste(fit, (x, y))
+    buf = io.BytesIO()
+    canvas.save(buf, "JPEG", quality=88, optimize=True)
+    return buf.getvalue()
+
+
 class Syncer:
     def __init__(self, dry_run=False):
         self.dry_run = dry_run
@@ -329,6 +349,8 @@ def build_lang(syncer: Syncer, slug: str, lang: str, imgs: dict, title: str, dat
     syncer.write_bytes(out_dir / "cover.webp", cover_bytes, f"static/comics/{slug}/{lang}/cover.webp")
     thumb_bytes, tw, th = encode_webp(cover_png, THUMB_WIDTH)
     syncer.write_bytes(out_dir / "cover-thumb.webp", thumb_bytes, f"static/comics/{slug}/{lang}/cover-thumb.webp")
+    syncer.write_bytes(out_dir / "cover-card.jpg", encode_card(_open_rgb(cover_png)),
+                       f"static/comics/{slug}/{lang}/cover-card.jpg")
     web = f"/comics/{slug}/{lang}"
     cover = {"src": f"{web}/cover.webp", "thumb": f"{web}/cover-thumb.webp",
              "w": cw, "h": ch, "thumb_w": tw, "thumb_h": th}
@@ -346,7 +368,7 @@ def build_lang(syncer: Syncer, slug: str, lang: str, imgs: dict, title: str, dat
 
     # 站点目录里多余的旧图只提示（本期清理策略：忽略）
     if out_dir.is_dir():
-        expected = {"cover.webp", "cover-thumb.webp"} | {f"p{n}.webp" for n in imgs if n >= 1}
+        expected = {"cover.webp", "cover-thumb.webp", "cover-card.jpg"} | {f"p{n}.webp" for n in imgs if n >= 1}
         stale = sorted(f.name for f in out_dir.iterdir() if f.is_file() and f.name not in expected)
         if stale:
             syncer.log(f"  NOTE {slug}/{lang} 有源目录已不存在的旧图（未删除）: {', '.join(stale)}")
