@@ -32,6 +32,6 @@ panels:
     w: 1024
     h: 1176
     alt: 《比尔·盖茨的母亲对该不该用TAB键不感兴趣》第 4 格
-related_url: /bill-gates-mother-not-interested-in-using-tab-key/
+related_url: /zh/bill-gates-mother-not-interested-in-using-tab-key/
 related_title: 比尔·盖茨的母亲对该不该用TAB键不感兴趣
 ---

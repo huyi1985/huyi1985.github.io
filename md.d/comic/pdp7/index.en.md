@@ -52,6 +52,6 @@ panels:
     w: 1024
     h: 1383
     alt: The Game Machine PDP-7 Became the Cradle of Unix — panel 8
-related_url: /en/unix-catalyst-game-space-travel-code-snippet-appreciation-1-/
+related_url: /zh/unix-catalyst-game-space-travel-code-snippet-appreciation-1/
 related_title: 'The Game That Sparked Unix: Why Space Travel Wrote 1.0 as “1;0200000;0'
 ---

@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1266
     alt: 《把文件存进网线里： 永远在飞的硬盘 pingfs》第 6 格：超时，数据丢了
-related_url: /filesystem-stores-files-in-network-cables-without-disk-space/
+related_url: /zh/filesystem-stores-files-in-network-cables-without-disk-space/
 related_title: 文件存储在网线 不占硬盘空间的文件系统
 ---

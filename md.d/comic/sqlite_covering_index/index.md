@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1176
     alt: 《SQLite之父当年也不知道什么是覆盖索引》第 6 格：大西洋上完工
-related_url: /sqlite-father-unknown-covering-index/
+related_url: /zh/sqlite-father-unknown-covering-index/
 related_title: SQLite之父当年也不知道什么是覆盖索引
 ---

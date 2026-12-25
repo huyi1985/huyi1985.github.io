@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1350
     alt: 'pingfs: A Hard Disk That Never Lands — panel 6'
-related_url: /en/filesystem-stores-files-in-network-cables-without-disk-space/
+related_url: /zh/filesystem-stores-files-in-network-cables-without-disk-space/
 related_title: A File System That Stores Files in Network Cables Without Using Disk Space
 ---

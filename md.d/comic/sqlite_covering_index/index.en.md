@@ -1,7 +1,7 @@
 ---
-title: 'Even the Father of SQLite Didn''t Know What a Covering Index Was'
+title: Even SQLite’s Creator Missed Covering Indexes
 date: 2026-09-05
-description: '“Even the Father of SQLite Didn''t Know What a Covering Index Was” is a 6-panel comic about computing history (2026-09-05).'
+description: “Even SQLite’s Creator Missed Covering Indexes” is a comic about computing history.
 comic: true
 cover:
   src: /comics/sqlite_covering_index/en/cover.webp
@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1468
     alt: 'Even the Father of SQLite Didn''t Know What a Covering Index Was — panel 6'
-related_url: /en/sqlite-father-unknown-covering-index/
+related_url: /zh/sqlite-father-unknown-covering-index/
 related_title: '2024-11-16: Even SQLite’s Creator Once Didn’t Know What a Covering Index Was'
 ---

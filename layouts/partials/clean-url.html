@@ -1,0 +1,4 @@
+{{/* Hugo 会把 URL 中的 + 转成 HTML 实体 &#43;，GitHub Pages 直接返回 400。
+     统一把 + 百分号编码成 %2B（HTTP 语义等价，且 GSC/浏览器均可正常访问），
+     再经 safeURL 保留原样，不二次转义。 */}}
+{{ return (replaceRE "\\+" "%2B" . | safeURL) }}

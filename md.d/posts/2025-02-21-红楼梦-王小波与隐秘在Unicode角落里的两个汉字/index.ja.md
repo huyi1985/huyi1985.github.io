@@ -82,11 +82,11 @@ https://www.quora.com/What-symbol-is-the-square-box-shown-for-non-representable-
 
 https://unicode.org/faq/unsup_char.html
 
-U+23B20 : https://codepoints.net/U+23B20?lang=en
+U+23B20 : https://codepoints.net/U%2B23B20?lang=en
 
 ![珍しい漢字 U+23B20 のグリフ](img8.png)
 
-https://codepoints.net/U+23B36
+https://codepoints.net/U%2B23B36
 ![CJK 統合漢字拡張 B の漢字 U+23B36 のグリフ](img9.png)
 
 U+23B2C 毛及

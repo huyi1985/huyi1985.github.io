@@ -32,6 +32,6 @@ panels:
     w: 1024
     h: 1220
     alt: 《RFC 1149：鸽子真的把 IP 包送到了》第 4 格：A pigeon-carried datagram preserved in a physical frame
-related_url: /pigeon-transmits-ip-packets/
+related_url: /zh/pigeon-transmits-ip-packets/
 related_title: 愚人节的玩笑成真了，鸽子真能传送IP数据包
 ---

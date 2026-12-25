@@ -1,10 +1,10 @@
-{{ define "title" }}{{ .Title }}{{ end }}
+{{ define "title" }}{{ .Title | truncate 56 }}{{ end }}
 {{ define "main" }}
   <article class="entry">
     <h1>{{ .Title }}</h1>
     <div class="date">{{ .Date.Format "2006-01-02" }}<span class="views" data-gc-path="{{ .RelPermalink }}"></span></div>
-    {{ if .Translations }}<p class="lang-switch">{{ range .Translations }}{{ $l := .Lang }}{{ $label := i18n "read_in_english" }}{{ if eq $l "zh" }}{{ $label = i18n "read_in_chinese" }}{{ else if eq $l "ja" }}{{ $label = i18n "read_in_japanese" }}{{ end }}<a href="{{ .Permalink }}" rel="alternate" hreflang="{{ $l }}" onclick="document.cookie='lang_pin={{ $l }};path=/;max-age=31536000'">{{ $label }}</a> {{ end }}</p>{{ end }}
-    {{ with .Params.tags }}<div class="tags">{{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}</div>{{ end }}
+    {{ if .Translations }}<p class="lang-switch">{{ range .Translations }}{{ $l := .Lang }}{{ $label := i18n "read_in_english" }}{{ if eq $l "zh" }}{{ $label = i18n "read_in_chinese" }}{{ else if eq $l "ja" }}{{ $label = i18n "read_in_japanese" }}{{ end }}<a href="{{ partial "clean-url.html" .Permalink }}" rel="alternate" hreflang="{{ $l }}" onclick="document.cookie='lang_pin={{ $l }};path=/;max-age=31536000'">{{ $label }}</a> {{ end }}</p>{{ end }}
+    {{ with .Params.tags }}<div class="tags">{{ range . }}<a href="{{ partial "clean-url.html" (printf "%s%s/" ("/tags/" | relLangURL) (. | urlize)) }}">#{{ . }}</a>{{ end }}</div>{{ end }}
     <div class="post-body">
       {{/* 正文首行常有与页面标题重复的 <h1>，删掉它，保持单个 h1；其余 <h1> 降为 <h2> */}}
       {{ replaceRE "^\\s*<h1[^>]*>.*?</h1>\\s*" "" .Content | replaceRE "<h1([^>]*)>" "<h2$1>" | replaceRE "</h1>" "</h2>" | safeHTML }}

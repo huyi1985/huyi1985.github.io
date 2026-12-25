@@ -32,6 +32,6 @@ panels:
     w: 1024
     h: 1468
     alt: 'The Pigeon That Carried an IP Packet — panel 4: A pigeon-carried datagram preserved in a physical frame'
-related_url: /en/pigeon-transmits-ip-packets/
+related_url: /zh/pigeon-transmits-ip-packets/
 related_title: 'An April Fools’ Joke Comes True: Pigeons Really Can Carry IP Packets'
 ---

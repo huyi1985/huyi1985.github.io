@@ -1,8 +1,11 @@
 {{/* 三语页面共享同一 bundle 图片；译文侧车页的 .Page.Resources 相对路径指向主语言目录，
-     因此统一用资源 .RelPermalink 输出，确保 /en/、/ja/ 页面图片不 404。 */}}
+     因此统一用资源 .RelPermalink 输出，确保 /en/、/ja/ 页面图片不 404。
+     alt 缺失时回退为文章标题，避免 GSC「缺少图像的 Alt 属性」。 */}}
 {{ $src := .Destination }}
 {{ with (.Page.Resources.GetMatch .Destination) }}{{ $src = .RelPermalink }}{{ end }}
+{{ $alt := .PlainText }}
+{{ if not $alt }}{{ $alt = .Page.Title }}{{ end }}
 <figure class="post-figure">
-  <img src="{{ $src | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with .PlainText }} alt="{{ . }}"{{ end }}>
+  <img src="{{ $src | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }} alt="{{ $alt }}">
   {{ with .PlainText }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>

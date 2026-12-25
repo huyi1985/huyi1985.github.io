@@ -1,14 +1,14 @@
 {{ define "main" }}
   <h1 style="font-size:24px">{{ i18n "all_posts" }} <span style="font-size:14px;color:var(--muted)">{{ i18n "sorted_by_date_desc" }}</span></h1>
   {{ if .Params.tags }}
-    <p class="tags">{{ i18n "current_tag" }}{{ range .Params.tags }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</p>
+    <p class="tags">{{ i18n "current_tag" }}{{ range .Params.tags }}<a href="{{ partial "clean-url.html" (printf "%s%s/" ("/tags/" | relLangURL) (. | urlize)) }}">{{ . }}</a>{{ end }}</p>
   {{ end }}
   {{ range (where .Pages "Section" "!=" "en").ByDate.Reverse }}
     <article class="posts-list">
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <h2><a href="{{ partial "clean-url.html" .RelPermalink }}">{{ .Title }}</a></h2>
       <div class="date">{{ .Date.Format "2006-01-02" }}</div>
       {{ with .Params.tags }}
-        <div class="tags">{{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}</div>
+        <div class="tags">{{ range . }}<a href="{{ partial "clean-url.html" (printf "%s%s/" ("/tags/" | relLangURL) (. | urlize)) }}">#{{ . }}</a>{{ end }}</div>
       {{ end }}
     </article>
   {{ end }}

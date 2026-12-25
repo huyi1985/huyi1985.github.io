@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
   {{ if .Param "tags" }}<meta name="keywords" content="{{ delimit .Params.tags ", " }}">{{ end }}
-  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="canonical" href="{{ partial "clean-url.html" .Permalink }}">
   <link rel="icon" type="image/png" href="{{ "/favicon.png" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "/favicon.png" | relURL }}">
-  {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ .Permalink }}">{{ end }}
+  {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ partial "clean-url.html" .Permalink }}">{{ end }}
   {{/* 多语言对照 hreflang（i18n Translations 自动互认，bundle 内 index.en.md / index.ja.md） */}}
   {{ if .IsTranslated }}
-  <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
-  {{ range .Translations }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="{{ .Lang }}" href="{{ partial "clean-url.html" .Permalink }}">
+  {{ range .Translations }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ partial "clean-url.html" .Permalink }}">
   {{ end }}{{ end }}
   <meta name="google-site-verification" content="59IkCkhcLqNVMd1e8PMFAKT7aWqtPoWmCkZkYzOGTaE" />
   <meta name="msvalidate.01" content="055BB0195AE2C3ABE746C8F12B0D9682" />
@@ -99,6 +99,7 @@
     .comic-card-body{padding:8px 10px 10px}
     .comic-card h2{font-size:15px;line-height:1.4;margin:0 0 4px}
     .comic-card .comic-meta{color:var(--muted);font-size:12px}
+    .site-home-title{font-size:24px;margin:0 0 22px;font-weight:600}
     .home-comics{margin:0 0 34px;padding:0 0 22px;border-bottom:1px solid var(--line)}
     .home-comics-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
     .home-comics-head h2{margin:0;font-size:20px}
@@ -144,7 +145,7 @@
        cookie lang_pin 记住的手动选择优先（防回跳循环）；当前语言页本身不受影响。 */}}
   {{ if .Translations }}
   {{ $tr := dict }}
-  {{ range .Translations }}{{ $tr = merge $tr (dict .Lang .Permalink) }}{{ end }}
+  {{ range .Translations }}{{ $tr = merge $tr (dict .Lang (partial "clean-url.html" .Permalink)) }}{{ end }}
   <script>
     (function(){
       /* 爬虫豁免：bot 渲染 JS 时若被 location.replace 带走，
@@ -172,7 +173,7 @@
         {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ else }}<a href="{{ "/index.xml" | relLangURL }}">RSS</a>{{ end }}
         {{/* 全站语言手动切换：列出其它语言首页（zh/en/ja），点击写 lang_pin 防自动跳转覆盖选择 */}}
         {{ range .Site.Home.Translations }}
-          {{ $pin := .Lang }}{{ $href := .Permalink }}
+          {{ $pin := .Lang }}{{ $href := partial "clean-url.html" .Permalink }}
           {{ if eq $pin "zh" }}<a href="{{ $href }}" onclick="document.cookie='lang_pin=zh;path=/;max-age=31536000'">🇨🇳 {{ i18n "switch_to_chinese" }}</a>
           {{ else if eq $pin "en" }}<a href="{{ $href }}" onclick="document.cookie='lang_pin=en;path=/;max-age=31536000'">🇬🇧 {{ i18n "switch_to_english" }}</a>
           {{ else if eq $pin "ja" }}<a href="{{ $href }}" onclick="document.cookie='lang_pin=ja;path=/;max-age=31536000'">🇯🇵 {{ i18n "switch_to_japanese" }}</a>{{ end }}

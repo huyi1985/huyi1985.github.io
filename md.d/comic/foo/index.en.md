@@ -37,6 +37,6 @@ panels:
     w: 1024
     h: 1468
     alt: 'foo and bar: A Jade Carving and a WWII Acronym — panel 5'
-related_url: /en/does-foo-come-from-chinese/
+related_url: /zh/does-foo-come-from-chinese/
 related_title: Does the Computing Term “Foo” Come from Chinese?
 ---

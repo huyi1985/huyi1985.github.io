@@ -1,0 +1,17 @@
+{{/* 旧地址跳转页：保留 description / h1 / 绝对 canonical；
+     不做 meta refresh，避免 GSC「存在 Meta Refresh 标记」，由 canonical 完成 URL 合并。 */}}
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "zh-CN" }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title | truncate 56 }}</title>
+  <meta name="description" content="{{ .Site.Params.description }}">
+  <link rel="canonical" href="{{ partial "clean-url.html" .Permalink }}">
+</head>
+<body>
+  <main class="wrap">
+    <h1>{{ .Title }}</h1>
+    <p>Redirecting to <a href="{{ partial "clean-url.html" .Permalink }}">{{ .Permalink | htmlUnescape }}</a></p>
+  </main>
+</body>
+</html>

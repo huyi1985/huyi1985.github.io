@@ -52,6 +52,6 @@ panels:
     w: 1024
     h: 1220
     alt: 《失败的机顶盒项目如何催生传奇语言 Java》第 8 格
-related_url: /java-origin-story-failed-set-top-box-project/
+related_url: /zh/java-origin-story-failed-set-top-box-project/
 related_title: Java 起源的故事：失败的机顶盒项目如何催生传奇语言
 ---

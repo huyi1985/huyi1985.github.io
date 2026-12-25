@@ -3,9 +3,9 @@
   <p class="tags"><a href="{{ "/tags/" | relLangURL }}">{{ i18n "all_tags" }}</a></p>
   {{ range (where .Pages "Section" "!=" "en").ByDate.Reverse }}
     <article class="posts-list">
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <h2><a href="{{ partial "clean-url.html" .RelPermalink }}">{{ .Title }}</a></h2>
       <div class="date">{{ .Date.Format "2006-01-02" }}</div>
-      {{ with .Params.tags }}<div class="tags">{{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}</div>{{ end }}
+      {{ with .Params.tags }}<div class="tags">{{ range . }}<a href="{{ partial "clean-url.html" (printf "%s%s/" ("/tags/" | relLangURL) (. | urlize)) }}">#{{ . }}</a>{{ end }}</div>{{ end }}
     </article>
   {{ end }}
 {{ end }}

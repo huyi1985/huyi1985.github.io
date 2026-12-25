@@ -4,7 +4,7 @@
   {{ range .Pages.ByDate.Reverse }}
     <article class="posts-list">
       <div class="date">{{ .Date.Format "2006-01-02" }}</div>
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <h2><a href="{{ partial "clean-url.html" .RelPermalink }}">{{ .Title }}</a></h2>
     </article>
   {{ end }}
 {{ end }}

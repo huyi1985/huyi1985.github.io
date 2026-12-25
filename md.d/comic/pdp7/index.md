@@ -52,6 +52,6 @@ panels:
     w: 1024
     h: 1176
     alt: 《游戏机 PDP-7 成为 Unix 的摇篮》第 8 格：历史留下答案
-related_url: /unix-catalyst-game-space-travel-code-snippet-appreciation-1-/
+related_url: /zh/unix-catalyst-game-space-travel-code-snippet-appreciation-1/
 related_title: Unix的催化剂·游戏《太空旅行》代码片段赏析：1.0要写作“1;0200000;0”
 ---

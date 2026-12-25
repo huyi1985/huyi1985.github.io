@@ -16,7 +16,7 @@
     {{- if gt (len $comic.RegularPages) 0 }}
     {{- with .OutputFormats.Get "comicsitemap" }}
   <sitemap>
-    <loc>{{ .Permalink }}</loc>
+    <loc>{{ partial "clean-url.html" .Permalink }}</loc>
     {{- if and $comic.Lastmod (not $comic.Lastmod.IsZero) }}
     <lastmod>{{ $comic.Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}</lastmod>
     {{- end }}

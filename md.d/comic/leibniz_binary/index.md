@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1335
     alt: 《莱布尼茨曾告诉过康熙帝 什么是二进制？》第 6 格：落点：“教康熙”是误读，隔着白晋；康熙是否学过二进制无史料，被岁月吞没
-related_url: /leibniz-taught-kangxi-binary/
+related_url: /zh/leibniz-taught-kangxi-binary/
 related_title: 莱布尼茨教过康熙二进制？
 ---

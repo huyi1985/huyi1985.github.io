@@ -1,7 +1,7 @@
 ---
-title: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday'
+title: 'The Two-Day December: Meiji Japan Skips Payday'
 date: 2026-11-21
-description: '“The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday” is a 10-panel comic about computing history (2026-11-21).'
+description: '“The Two-Day December: Meiji Japan Skips Payday” is a comic about computing history.'
 comic: true
 cover:
   src: /comics/meiji_calendar/en/cover.webp

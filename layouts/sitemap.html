@@ -4,7 +4,7 @@
   <h1 style="font-size:24px">{{ i18n "sitemap_title" }} <span style="font-size:14px;color:var(--muted)">{{ i18n "post_count" (dict "Count" $n) }}</span></h1>
 
   <p style="font-size:14px;color:var(--muted);margin:4px 0 22px">
-    <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "back_home" }}</a> · {{ i18n "grouped_by_year" }}
+    <a href="{{ partial "clean-url.html" .Site.Home.RelPermalink }}">{{ i18n "back_home" }}</a> · {{ i18n "grouped_by_year" }}
   </p>
 
   <style>
@@ -25,7 +25,7 @@
       {{ range .Pages }}
         <li>
           <span class="d">{{ .Date.Format "01-02" }}</span>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <a href="{{ partial "clean-url.html" .RelPermalink }}">{{ .Title }}</a>
         </li>
       {{ end }}
     </ul>
@@ -39,7 +39,7 @@
       {{ range $comics.ByDate.Reverse }}
         <li>
           <span class="d">{{ .Date.Format "01-02" }}</span>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <a href="{{ partial "clean-url.html" .RelPermalink }}">{{ .Title }}</a>
         </li>
       {{ end }}
     </ul>
@@ -48,7 +48,7 @@
   <div class="sm-tags">
     <h2>{{ i18n "tags" }}</h2>
     <p class="tag-cloud">
-      {{ range .Site.Taxonomies.tags }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<sup>{{ len .Pages }}</sup></a> {{ end }}
+      {{ range .Site.Taxonomies.tags }}<a href="{{ partial "clean-url.html" .Page.RelPermalink }}">{{ .Page.Title }}<sup>{{ len .Pages }}</sup></a> {{ end }}
     </p>
   </div>
 {{ end }}

@@ -1,7 +1,7 @@
 ---
-title: How a Failed Set-Top Box Project Gave Birth to the Legend of Java
+title: How a Failed Set-Top Box Gave Birth to Java
 date: 2026-09-07
-description: “How a Failed Set-Top Box Project Gave Birth to the Legend of Java” is a 8-panel comic about computing history (2026-09-07).
+description: “How a Failed Set-Top Box Gave Birth to Java” is a comic about computing history.
 comic: true
 cover:
   src: /comics/java_born/en/cover.webp
@@ -52,6 +52,6 @@ panels:
     w: 1024
     h: 1412
     alt: How a Failed Set-Top Box Project Gave Birth to the Legend of Java — panel 8
-related_url: /en/java-origin-story-failed-set-top-box-project/
+related_url: /zh/java-origin-story-failed-set-top-box-project/
 related_title: 'The Origins of Java: How a Failed Set-Top Box Project Gave Birth to a Legendary Programming Language'
 ---

@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1423
     alt: Miss This Issue, and Microsoft Might Never Exist — panel 6
-related_url: /en/maybe-missed-this-issue-of-the-magazine-there-would-be-no-mi/
+related_url: /zh/maybe-missed-this-issue-of-the-magazine-there-would-be-no-mi/
 related_title: Without This Magazine Issue, Microsoft Might Not Exist Today
 ---

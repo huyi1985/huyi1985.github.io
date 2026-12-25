@@ -1,8 +1,8 @@
-{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "title" }}{{ .Title | truncate 56 }}{{ end }}
 {{ define "main" }}
   <article class="entry static-page">
     <h1>{{ .Title }}</h1>
-    {{ if .Translations }}<p class="lang-switch">{{ range .Translations }}{{ $l := .Lang }}{{ $label := i18n "read_in_english" }}{{ if eq $l "zh" }}{{ $label = i18n "read_in_chinese" }}{{ else if eq $l "ja" }}{{ $label = i18n "read_in_japanese" }}{{ end }}<a href="{{ .Permalink }}" rel="alternate" hreflang="{{ $l }}" onclick="document.cookie='lang_pin={{ $l }};path=/;max-age=31536000'">{{ $label }}</a> {{ end }}</p>{{ end }}
+    {{ if .Translations }}<p class="lang-switch">{{ range .Translations }}{{ $l := .Lang }}{{ $label := i18n "read_in_english" }}{{ if eq $l "zh" }}{{ $label = i18n "read_in_chinese" }}{{ else if eq $l "ja" }}{{ $label = i18n "read_in_japanese" }}{{ end }}<a href="{{ partial "clean-url.html" .Permalink }}" rel="alternate" hreflang="{{ $l }}" onclick="document.cookie='lang_pin={{ $l }};path=/;max-age=31536000'">{{ $label }}</a> {{ end }}</p>{{ end }}
     <div class="post-body">{{ .Content }}</div>
   </article>
 {{ end }}

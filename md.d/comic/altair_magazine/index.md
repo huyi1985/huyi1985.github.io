@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1335
     alt: 《错过这期杂志 可能就没有微软了》第 6 格：1975 年 7 月，20 岁的比尔和 22 岁的保罗在阿尔伯克基成立微软公司
-related_url: /maybe-missed-this-issue-of-the-magazine-there-would-be-no-mi/
+related_url: /zh/maybe-missed-this-issue-of-the-magazine-there-would-be-no-mi/
 related_title: 也许错过了这期杂志就没有今天的微软公司了
 ---

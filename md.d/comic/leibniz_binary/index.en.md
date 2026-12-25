@@ -1,7 +1,7 @@
 ---
-title: He Tried to Teach Kangxi Binary — Until a Reply Said the I Ching Did It First
+title: Kangxi, Binary, and the I Ching Dispute
 date: 2026-12-07
-description: “He Tried to Teach Kangxi Binary — Until a Reply Said the I Ching Did It First” is a 6-panel comic about computing history (2026-12-07).
+description: “Kangxi, Binary, and the I Ching Dispute” is a comic about computing history.
 comic: true
 cover:
   src: /comics/leibniz_binary/en/cover.webp
@@ -42,6 +42,6 @@ panels:
     w: 1024
     h: 1534
     alt: He Tried to Teach Kangxi Binary — Until a Reply Said the I Ching Did It First — panel 6
-related_url: /en/leibniz-taught-kangxi-binary/
+related_url: /zh/leibniz-taught-kangxi-binary/
 related_title: Did Leibniz Teach the Kangxi Emperor Binary?
 ---
