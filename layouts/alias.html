@@ -1,5 +1,42 @@
-{{/* 旧地址跳转页：保留 description / h1 / 绝对 canonical；
-     不做 meta refresh，避免 GSC「存在 Meta Refresh 标记」，由 canonical 完成 URL 合并。 */}}
+{{/* 站点根 / 的语言自动选择页：仅访问 qiwen.dev/ 时按浏览器偏好语言跳转，
+     爬虫豁免；其它旧地址 alias 保留 description / h1 / canonical，不做 meta refresh。 */}}
+{{ if .IsHome }}
+{{ $en := index .Translations 0 }}
+{{ $ja := index .Translations 1 }}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <link rel="canonical" href="{{ partial "clean-url.html" .Permalink }}">
+</head>
+<body>
+  <main class="wrap">
+    <h1>{{ site.Title }}</h1>
+    <p>{{ i18n "read_in_chinese" }}: <a href="{{ partial "clean-url.html" .Permalink }}">{{ partial "clean-url.html" .Permalink }}</a></p>
+    <p>{{ i18n "read_in_english" }}: <a href="{{ partial "clean-url.html" ($en.Permalink) }}">{{ partial "clean-url.html" ($en.Permalink) }}</a></p>
+    <p>{{ i18n "read_in_japanese" }}: <a href="{{ partial "clean-url.html" ($ja.Permalink) }}">{{ partial "clean-url.html" ($ja.Permalink) }}</a></p>
+  </main>
+  <script>
+    (function(){
+      /* 爬虫豁免：bot 渲染 JS 时若被跳走，Bing/Google 会把来源 URL 判成"替代版本"而拒绝单独收录 */
+      if (/(bot|crawl|spider|slurp|mediapartners|preview|lighthouse)/i.test(navigator.userAgent || '')) return;
+      var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
+      var tr = {
+        zh: {{ partial "clean-url.html" .Permalink | jsonify | safeJS }},
+        en: {{ partial "clean-url.html" ($en.Permalink) | jsonify | safeJS }},
+        ja: {{ partial "clean-url.html" ($ja.Permalink) | jsonify | safeJS }}
+      };
+      var pref = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().split('-')[0];
+      var target = (c && tr[c[1]]) ? tr[c[1]] : (tr[pref] || tr.zh);
+      location.replace(target);
+    })();
+  </script>
+</body>
+</html>
+{{ else }}
 <!DOCTYPE html>
 <html lang="{{ site.LanguageCode | default "zh-CN" }}">
 <head>
@@ -15,3 +52,4 @@
   </main>
 </body>
 </html>
+{{ end }}

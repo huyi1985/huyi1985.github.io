@@ -141,24 +141,6 @@
   {{ partial "open-graph.html" . }}
 </head>
 <body>
-  {{/* 语言自动跳转（i18n Translations）：浏览器语言偏好命中其它语言译文时跳过去；
-       cookie lang_pin 记住的手动选择优先（防回跳循环）；当前语言页本身不受影响。 */}}
-  {{ if .Translations }}
-  {{ $tr := dict }}
-  {{ range .Translations }}{{ $tr = merge $tr (dict .Lang (partial "clean-url.html" .Permalink)) }}{{ end }}
-  <script>
-    (function(){
-      /* 爬虫豁免：bot 渲染 JS 时若被 location.replace 带走，
-         Bing/Google 会把来源 URL 判成"替代版本"而拒绝单独收录（多语言并存必须各自可达）。 */
-      if (/(bot|crawl|spider|slurp|mediapartners|preview|lighthouse)/i.test(navigator.userAgent || '')) return;
-      var c = document.cookie.match(/(?:^|; )lang_pin=([^;]*)/);
-      if (c && c[1] === '{{ .Lang }}') return;
-      var tr = {{ $tr | jsonify | safeJS }};
-      var pref = (navigator.language || '').toLowerCase().split('-')[0];
-      if (pref !== '{{ .Lang }}' && tr[pref]) location.replace(tr[pref]);
-    })();
-  </script>
-  {{ end }}
   <header class="site">
     <div class="wrap site-top">
       <div class="brand"><a href="{{ .Site.Home.RelPermalink }}">🖥️ {{ .Site.Title }}</a></div>
