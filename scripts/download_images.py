@@ -16,7 +16,7 @@ download_images.py — 流水线第 2 阶段：图床图片本地化 + WebP 压�
   3. 远程图（http/https）统一下载到 assets/，文件名 = <yyyymmdd>-<当日文章序号>-img<图片序号>.<ext>
      （<yyyymmdd> 取文件名前半段日期去横线；<当日文章序号> 该日第几篇（按文件名排序）；
      <图片序号> 该文内第几张图 01,02,03…；无日期前缀则退化为 -img<序号>）
-  4. 转换 WebP：优先 cwebp/sips 命令，缺失用 Pillow 兜底；转换失败保持原格式
+  4. 转换 WebP：优先 cwebp/sips 命令，缺失用 Pillow 兜底；GIF 一律不转（保留动画），透明 PNG / 转换失败保持原格式
   5. 重复 URL 只下载一次（md 内多处引用 → 同一个 assets 文件）
   6. 幂等：assets 文件已存在则跳过；--force 强制重下
   7. md 内的引用被改写为 /assets/<上表文件名>.webp（本地路径引用保留不下载）
@@ -164,17 +164,11 @@ def to_webp(src: Path, dest: Path) -> bool:
 
     返回是否成功；全失败则返回 False，调用方保持原格式。
     注：WebP 不支持 alpha，透明 PNG 若转 WebP 会丢透明 → 转换器会失败或出黑底，
-    故透明 png 保持 .png 不转；动态 GIF 转 WebP 会丢动画帧，同样保持 .gif。
+    故透明 png 保持 .png 不转；GIF 一律不转 WebP（会丢动画/调色板），保持 .gif。
     """
-    # 动态 GIF 不转 WebP（会丢动画，只保留第一帧）
+    # GIF 一律不转 WebP（动态图会丢帧，静态图也会损调色板）
     if src.suffix.lower() == ".gif":
-        try:
-            from PIL import Image
-            with Image.open(src) as im:
-                if getattr(im, "n_frames", 1) > 1:
-                    return False
-        except Exception:
-            pass
+        return False
 
     # 透明 PNG 不转 WebP（WebP 会丢 alpha → 黑底）
     if src.suffix.lower() == ".png":
@@ -375,8 +369,8 @@ def main() -> int:
             stats["downloaded"] += 1
             url_to_assets[url] = raw_name  # 先用原格式名，md 引用待转换后统一修正
 
-            # 转 WebP（png/jpg/gif/webp 都尝试；透明 png/svg/失败 → 保持原格式）
-            if ext_used in (".png", ".jpg", ".jpeg", ".gif", ".webp"):
+            # 转 WebP（png/jpg/webp 尝试；GIF 一律保持原格式以保留动画，透明 png/svg/失败 → 保持原格式）
+            if ext_used in (".png", ".jpg", ".jpeg", ".webp"):
                 webp_path = ASSETS_DIR / f"{stem}.webp"
                 if to_webp(raw_path, webp_path):
                     raw_path.unlink(missing_ok=True)  # 只保留 webp
