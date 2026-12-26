@@ -38,8 +38,9 @@ SITEMAPS = [
     f"https://{HOST}/zh/sitemap.txt",   # 中文（默认语言，/zh/ 子目录）
     f"https://{HOST}/en/sitemap.txt",   # 英文
     f"https://{HOST}/ja/sitemap.txt",   # 日文
-    f"https://{HOST}/zh/comic/sitemap.xml",  # 漫画频道（仅 /zh/、/en/ 有漫画内容）
+    f"https://{HOST}/zh/comic/sitemap.xml",  # 漫画频道（/zh/、/en/、/ja/）
     f"https://{HOST}/en/comic/sitemap.xml",
+    f"https://{HOST}/ja/comic/sitemap.xml",
 ]  # 纯文本每行一个 URL + 漫画 XML（sitemap.xml 现为 sitemapindex）
 ENDPOINT = "https://api.indexnow.org/indexnow"
 BATCH = 10000  # IndexNow 单次提交上限

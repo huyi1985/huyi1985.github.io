@@ -4,18 +4,19 @@
 sync_comics.py — 把 _comic.d/output/_done 里的漫画同步进本站（只读源目录）。
 
 产出（都可提交进 git，CI 不需要访问 _comic.d）：
-  static/comics/<slug>/<lang>/cover.webp        封面（详情页顶部，1024 宽）
-  static/comics/<slug>/<lang>/cover-thumb.webp  封面缩略图（列表页/首页，480 宽）
-  static/comics/<slug>/<lang>/cover-card.jpg    1200x630 社交卡片图（X/Twitter/微信）
-  static/comics/<slug>/<lang>/p<N>.webp         第 N 格正文
+  static/comics/<lang>/<slug>/cover.webp        封面（详情页顶部，1024 宽；<lang> 为 zh/en/ja）
+  static/comics/<lang>/<slug>/cover-thumb.webp  封面缩略图（列表页/首页，480 宽）
+  static/comics/<lang>/<slug>/cover-card.jpg    1200x630 社交卡片图（X/Twitter/微信）
+  static/comics/<lang>/<slug>/p<N>.webp         第 N 格正文
   md.d/comic/<slug>/index.md                    中文页（front matter + 图片清单）
   md.d/comic/<slug>/index.en.md                 英文页（仅当该篇英文成图齐全）
+  md.d/comic/<slug>/index.ja.md                 日文页（仅当该篇日文成图齐全）
 
 规则（详见 claudedocs/comic-channel-requirements.md）：
   - slug = 源目录名去掉 YYYYMMDD_ 前缀（如 altair_magazine），不用 meta.slug。
   - meta.title 为空 → 回退分镜 title.zh；仍为空则报错跳过该篇。
   - meta.timestamp 为空 → 回退目录日期（YYYYMMDD → YYYY-MM-DD）。
-  - 英文标题取分镜 title.en；英文成图缺格/缺封面 → 该篇不进英文频道。
+  - 英文/日文标题取分镜 title.en / title.jp；对应语言成图缺格/缺封面 → 该篇不进对应语言频道。
   - 只处理 <lang>/fin_p<数字>.png，忽略其它文件；源删除漫画时只提示不删站点文件（本期策略）。
   - 关联文字文章：data/comic_related.yaml 手工覆盖 > 自动匹配（idf 加权，拿不准不关联）。
   - 幂等：图片与 md 内容未变则不写；--dry-run 只预览。
@@ -37,10 +38,21 @@ import yaml
 from PIL import Image
 
 BASE = Path(__file__).resolve().parent.parent
-SRC_DEFAULT = Path("/Users/huyi/Projects/_comic.d/output/_done")
+
+
+def _default_comic_repo() -> Path:
+    """兼容 _comic.d 从 ~/Projects 迁到 OneDrive Projects 后的路径。"""
+    for cand in (Path("/Users/huyi/Projects/_comic.d"), BASE.parent / "_comic.d"):
+        if (cand / "output").is_dir():
+            return cand
+    return Path("/Users/huyi/Projects/_comic.d")
+
+
+COMIC_REPO = _default_comic_repo()
+SRC_DEFAULT = COMIC_REPO / "output" / "_done"
 STORYBOARD_DIRS = [
-    Path("/Users/huyi/Projects/_comic.d/storyboards"),
-    Path("/Users/huyi/Projects/_comic.d/storyboards/_done"),
+    COMIC_REPO / "storyboards",
+    COMIC_REPO / "storyboards" / "_done",
 ]
 DB_PATH = BASE / "data" / "articles.db"
 RELATED_OVERRIDE = BASE / "data" / "comic_related.yaml"
@@ -50,7 +62,6 @@ POSTS_DIR = BASE / "md.d" / "posts"
 
 WEBP_QUALITY = 80
 THUMB_WIDTH = 480
-LANGS = ("zh", "en")
 
 # 自动关联阈值：总分 >= MATCH_MIN，且第一名 >= MATCH_MARGIN * 第二名
 MATCH_MIN = 12.0
@@ -173,7 +184,8 @@ class ArticleIndex:
         db = sqlite3.connect(DB_PATH)
         db.row_factory = sqlite3.Row
         rows = db.execute(
-            "select bundle, slug, zh_url, title, tags, zh_desc, en_slug, en_url, en_title, en_desc "
+            "select bundle, slug, zh_url, title, tags, zh_desc, en_slug, en_url, en_title, en_desc, "
+            "ja_url, ja_title "
             "from articles where draft=0 and offline=0").fetchall()
         for r in rows:
             if not (POSTS_DIR / r["bundle"] / "index.md").is_file():
@@ -182,9 +194,11 @@ class ArticleIndex:
             toks = _ascii_tokens(r["title"] + " " + (r["en_title"] or ""))
             bg = _bigrams(r["title"])
             has_en = bool(r["en_slug"] and r["en_url"]) and (POSTS_DIR / r["bundle"] / "index.en.md").is_file()
+            has_ja = bool(r["ja_url"]) and (POSTS_DIR / r["bundle"] / "index.ja.md").is_file()
             doc = {
                 "zh_url": r["zh_url"], "zh_title": r["title"], "slug": r["slug"] or r["en_slug"],
                 "en_url": r["en_url"] if has_en else "", "en_title": (r["en_title"] or "") if has_en else "",
+                "ja_url": r["ja_url"] if has_ja else "", "ja_title": (r["ja_title"] or "") if has_ja else "",
                 "tags": tags, "toks": toks, "bg": bg,
             }
             self.docs.append(doc)
@@ -242,9 +256,9 @@ def load_overrides():
 
 
 def resolve_related(slug, zh_title, en_title, index: ArticleIndex, overrides, log):
-    """返回 (zh_url, zh_title, en_url, en_title) 或 None。"""
+    """返回 (zh_url, zh_title, en_url, en_title, ja_url, ja_title) 或 None。"""
     def from_doc(d):
-        return (d["zh_url"], d["zh_title"], d["en_url"], d["en_title"])
+        return (d["zh_url"], d["zh_title"], d["en_url"], d["en_title"], d["ja_url"], d["ja_title"])
 
     if slug in overrides:
         v = overrides[slug]
@@ -258,7 +272,7 @@ def resolve_related(slug, zh_title, en_title, index: ArticleIndex, overrides, lo
             return from_doc(d)
         if v.startswith("/"):
             log(f"  related[{slug}]: 手工 URL → {v}")
-            return (v, v, "", "")
+            return (v, v, "", "", "", "")
         log(f"  WARN related[{slug}]: 手工映射 '{v}' 在文章库里找不到，忽略")
         return None
     d = index.auto_match(slug, zh_title, en_title)
@@ -342,26 +356,28 @@ class Syncer:
 
 def build_lang(syncer: Syncer, slug: str, lang: str, imgs: dict, title: str, date: str,
                scenes: dict, related):
-    """生成某语言的 webp 图片 + 返回 front matter 需要的数据。"""
-    out_dir = STATIC_DIR / slug / lang
+    """生成某语言（zh/en/ja）的 webp 图片 + 返回 front matter 需要的数据。"""
+    out_dir = STATIC_DIR / lang / slug
     cover_png = imgs[0]
     cover_bytes, cw, ch = encode_webp(cover_png)
-    syncer.write_bytes(out_dir / "cover.webp", cover_bytes, f"static/comics/{slug}/{lang}/cover.webp")
+    syncer.write_bytes(out_dir / "cover.webp", cover_bytes, f"static/comics/{lang}/{slug}/cover.webp")
     thumb_bytes, tw, th = encode_webp(cover_png, THUMB_WIDTH)
-    syncer.write_bytes(out_dir / "cover-thumb.webp", thumb_bytes, f"static/comics/{slug}/{lang}/cover-thumb.webp")
+    syncer.write_bytes(out_dir / "cover-thumb.webp", thumb_bytes, f"static/comics/{lang}/{slug}/cover-thumb.webp")
     syncer.write_bytes(out_dir / "cover-card.jpg", encode_card(_open_rgb(cover_png)),
-                       f"static/comics/{slug}/{lang}/cover-card.jpg")
-    web = f"/comics/{slug}/{lang}"
+                       f"static/comics/{lang}/{slug}/cover-card.jpg")
+    web = f"/comics/{lang}/{slug}"
     cover = {"src": f"{web}/cover.webp", "thumb": f"{web}/cover-thumb.webp",
              "w": cw, "h": ch, "thumb_w": tw, "thumb_h": th}
 
     panels = []
     for n in sorted(k for k in imgs if k >= 1):
         b, w, h = encode_webp(imgs[n])
-        syncer.write_bytes(out_dir / f"p{n}.webp", b, f"static/comics/{slug}/{lang}/p{n}.webp")
+        syncer.write_bytes(out_dir / f"p{n}.webp", b, f"static/comics/{lang}/{slug}/p{n}.webp")
         scene = (scenes.get(n) or "").strip()
         if lang == "zh":
             alt = f"《{title}》第 {n} 格" + (f"：{scene[:80]}" if scene else "")
+        elif lang == "ja":
+            alt = f"{title} 第 {n} コマ" + (f"：{scene[:80]}" if scene and not has_cjk(scene) else "")
         else:
             alt = f"{title} — panel {n}" + (f": {scene[:80]}" if scene and not has_cjk(scene) else "")
         panels.append({"n": n, "src": f"{web}/p{n}.webp", "w": w, "h": h, "alt": alt})
@@ -371,11 +387,14 @@ def build_lang(syncer: Syncer, slug: str, lang: str, imgs: dict, title: str, dat
         expected = {"cover.webp", "cover-thumb.webp", "cover-card.jpg"} | {f"p{n}.webp" for n in imgs if n >= 1}
         stale = sorted(f.name for f in out_dir.iterdir() if f.is_file() and f.name not in expected)
         if stale:
-            syncer.log(f"  NOTE {slug}/{lang} 有源目录已不存在的旧图（未删除）: {', '.join(stale)}")
+            syncer.log(f"  NOTE {lang}/{slug} 有源目录已不存在的旧图（未删除）: {', '.join(stale)}")
 
     if lang == "zh":
         desc = f"《{title}》是一则 {len(panels)} 格计算机历史漫画（{date}）。"
         alt_cover = f"《{title}》封面"
+    elif lang == "ja":
+        desc = f"「{title}」——コンピュータ史のエピソードを{len(panels)}コマで描いた漫画（{date}）。"
+        alt_cover = f"{title} 表紙"
     else:
         desc = f"“{title}” is a {len(panels)}-panel comic about computing history ({date})."
         alt_cover = f"{title} — cover"
@@ -406,8 +425,13 @@ def build_lang(syncer: Syncer, slug: str, lang: str, imgs: dict, title: str, dat
             f"    alt: {yq(p['alt'])}",
         ]
     if related:
-        zh_url, zh_title, en_url, en_title = related
-        url, rtitle = (zh_url, zh_title) if lang == "zh" else (en_url, en_title)
+        zh_url, zh_title, en_url, en_title, ja_url, ja_title = related
+        if lang == "zh":
+            url, rtitle = zh_url, zh_title
+        elif lang == "ja":
+            url, rtitle = ja_url, ja_title
+        else:
+            url, rtitle = en_url, en_title
         if url:
             fm.append(f"related_url: {yq(url)}")
             fm.append(f"related_title: {yq(rtitle)}")
@@ -430,6 +454,7 @@ def main():
     overrides = load_overrides()
     seen_slugs = set()
     en_count = 0
+    ja_count = 0
     ok_count = 0
 
     for d in sorted(p for p in src.iterdir() if p.is_dir()):
@@ -485,21 +510,36 @@ def main():
             syncer.log(f"WARN {dirname}: 英文成图/标题不完整（en={sorted(en_imgs)} zh={nums} title={'有' if en_title else '无'}），不进英文频道")
         if not en_imgs:
             syncer.log(f"WARN {dirname}: 无英文成图，不进英文频道")
+        jp_title = sb_title(sb, "jp")
+        jp_imgs = fin_images(d / "jp")
+        has_jp = bool(jp_imgs) and 0 in jp_imgs and set(jp_imgs) == set(zh_imgs) and bool(jp_title)
+        if jp_imgs and not has_jp:
+            syncer.log(f"WARN {dirname}: 日文成图/标题不完整（jp={sorted(jp_imgs)} zh={nums} title={'有' if jp_title else '无'}），不进日文频道")
+        if not jp_imgs:
+            syncer.log(f"WARN {dirname}: 无日文成图，不进日文频道")
 
         related = resolve_related(slug, zh_title, en_title, index, overrides, syncer.log)
         seen_slugs.add(slug)
         ok_count += 1
 
-        syncer.log(f"SYNC {slug}  ({date}, zh {len(nums) - 1} 格{', en ' + str(len(en_imgs) - 1) + ' 格' if has_en else ''})")
+        syncer.log(f"SYNC {slug}  ({date}, zh {len(nums) - 1} 格{', en ' + str(len(en_imgs) - 1) + ' 格' if has_en else ''}{', jp ' + str(len(jp_imgs) - 1) + ' 格' if has_jp else ''})")
         fm_zh, _ = build_lang(syncer, slug, "zh", zh_imgs, zh_title, date, scenes, related)
         syncer.write_text(CONTENT_DIR / slug / "index.md", fm_zh, f"md.d/comic/{slug}/index.md")
         if has_en:
             en_count += 1
             fm_en, _ = build_lang(syncer, slug, "en", en_imgs, en_title, date, scenes, related)
             syncer.write_text(CONTENT_DIR / slug / "index.en.md", fm_en, f"md.d/comic/{slug}/index.en.md")
+        if has_jp:
+            ja_count += 1
+            # 源图在 _comic.d 的 jp/ 目录，本站目录与内容后缀统一用 languages 键名 ja
+            fm_ja, _ = build_lang(syncer, slug, "ja", jp_imgs, jp_title, date, scenes, related)
+            syncer.write_text(CONTENT_DIR / slug / "index.ja.md", fm_ja, f"md.d/comic/{slug}/index.ja.md")
 
     # 源目录已删除的漫画：本期策略只提示，不删站点文件
-    for base, label in ((CONTENT_DIR, "md.d/comic"), (STATIC_DIR, "static/comics")):
+    stale_dirs = [(CONTENT_DIR, "md.d/comic")]
+    for lg in ("zh", "en", "ja"):
+        stale_dirs.append((STATIC_DIR / lg, f"static/comics/{lg}"))
+    for base, label in stale_dirs:
         if not base.is_dir():
             continue
         for child in sorted(p for p in base.iterdir() if p.is_dir()):
@@ -512,7 +552,7 @@ def main():
     total = 0
     if STATIC_DIR.is_dir():
         total = sum(f.stat().st_size for f in STATIC_DIR.rglob("*.webp"))
-    syncer.log(f"\n完成：{ok_count} 篇中文, {en_count} 篇英文；变更 {syncer.changed} 个文件（{syncer.new_bytes} bytes），未变 {syncer.unchanged} 个")
+    syncer.log(f"\n完成：{ok_count} 篇中文, {en_count} 篇英文, {ja_count} 篇日文；变更 {syncer.changed} 个文件（{syncer.new_bytes} bytes），未变 {syncer.unchanged} 个")
     syncer.log(f"static/comics 当前 WebP 总体积: {total / 1024 / 1024:.2f} MB")
     if args.dry_run:
         syncer.log("（dry-run：未写入任何文件）")

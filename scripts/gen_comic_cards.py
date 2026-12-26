@@ -49,7 +49,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    covers = sorted(COMICS_DIR.glob("*/??/cover.webp"))
+    covers = sorted(COMICS_DIR.glob("*/*/cover.webp"))
     changed = unchanged = 0
     for cover in covers:
         dest = cover.with_name("cover-card.jpg")

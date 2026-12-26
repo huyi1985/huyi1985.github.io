@@ -70,9 +70,9 @@ hugo serve -D        # 本地预览（http://localhost:1313）
 hugo                 # 构建到 public/
 ```
 
-## 漫画频道（/comic/、/en/comic/）
+## 漫画频道（/zh/comic/、/en/comic/、/ja/comic/）
 
-数据源：`/Users/huyi/Projects/_comic.d/output/_done/`（只读；CI 不访问，站点所需图片与页面全部由同步脚本生成进本站仓库）。
+数据源：`_comic.d/output/_done/`（默认探测 `~/Projects/_comic.d` 或本站同级目录 `_comic.d`，只读；CI 不访问，站点所需图片与页面全部由同步脚本生成进本站仓库）。
 
 ```bash
 python3.11 scripts/sync_comics.py --dry-run   # 预览变更（不写文件）
@@ -80,13 +80,14 @@ python3.11 scripts/sync_comics.py             # 同步（幂等，重复运行�
 ```
 
 - 产出：
-  - `static/comics/<slug>/<zh|en>/cover.webp`（1024 宽）、`cover-thumb.webp`（480 宽，列表/首页用）、`p<N>.webp`（正文格）
-  - `md.d/comic/<slug>/index.md`、`index.en.md`（front matter 含标题、日期、描述、封面/分格清单与尺寸、alt、关联文章）
+  - `static/comics/<zh|en|ja>/<slug>/cover.webp`（1024 宽）、`cover-thumb.webp`（480 宽，列表/首页用）、`cover-card.jpg`（1200x630 社交卡片）、`p<N>.webp`（正文格）
+  - `md.d/comic/<slug>/index.md`、`index.en.md`、`index.ja.md`（front matter 含标题、日期、描述、封面/分格清单与尺寸、alt、关联文章）
   - 列表页与详情页模板：`layouts/comic/list.html`、`layouts/comic/single.html`；首页置顶区块在 `layouts/index.html`
-- 规则：slug = 源目录名去掉 `YYYYMMDD_` 前缀（`altair_magazine` 等）；`meta.title` 空回退分镜 `title.zh`；`timestamp` 空回退目录日期；英文标题取分镜 `title.en`，英文成图不完整则不进英文频道；只取 `<lang>/fin_p<数字>.png`（忽略 webp/avif/jp/ 等）；源目录删除漫画本期只提示不清理。
-- 关联文字文章：自动匹配（标题/标签 idf 加权，拿不准不关联）+ 手工覆盖 `data/comic_related.yaml`（`漫画slug: 文章slug|URL|null`），改完重新同步。英文页仅在该文章有英文版时显示链接。
-- 新增一篇漫画的流程：在 `_comic.d` 跑完流水线 → `python3.11 scripts/sync_comics.py` → `hugo serve` 本地预览 → 提交 `md.d/comic/`、`static/comics/` → push 自动部署。
-- 体积：当前 17 篇 × 中英 = 306 个 WebP，约 25 MB。
+- 规则：slug = 源目录名去掉 `YYYYMMDD_` 前缀（`altair_magazine` 等）；`meta.title` 空回退分镜 `title.zh`；`timestamp` 空回退目录日期；英文/日文标题取分镜 `title.en` / `title.jp`，对应语言成图不完整则不进对应语言频道；只取 `<lang>/fin_p<数字>.png`（忽略 webp/avif 等非成图文件）；源目录删除漫画本期只提示不清理。
+- 关联文字文章：自动匹配（标题/标签 idf 加权，拿不准不关联）+ 手工覆盖 `data/comic_related.yaml`（`漫画slug: 文章slug|URL|null`），改完重新同步。英文/日文页仅在该文章有对应语言版本时显示链接。
+- 新增/补译一种语言（如日文）漫画的流程：先确认 `_comic.d/output/_done/<篇>/.lock` 锁定全部 `p0.png`、`pN.png` 画面层 → 在 `_comic.d` 用 `comic_translate.py --story <slug> --lang jp` 补分镜 `jp` 译文（只调 OpenAI chat）→ 把 `jp` 临时加入 `config.d/comic.yaml` 的 `languages`（否则 embed 会被语言开关跳过）后只跑 `comic.py embed --story <slug> --lang jp` 本地叠字生成 `jp/fin_p*.png`（不重跑 `render`/`compose`；源 `jp/` 目录同步到本站后目录名为 `ja`）→ `python3.11 scripts/sync_comics.py` → `hugo serve` 本地预览 → 提交 `md.d/comic/`、`static/comics/` → push 自动部署。
+- sitemap：每语言漫画列表开启 `comicsitemap` 输出（`/zh/comic/sitemap.xml`、`/en/comic/sitemap.xml`、`/ja/comic/sitemap.xml`），根 `/sitemap.xml`（`layouts/sitemapindex.xml`）、各语言主 `sitemap.xml`、`sitemap.txt`、HTML 地图、`robots.txt` 与 `scripts/indexnow.py` 均自动包含日文漫画页。
+- 体积：中日英三语 17 篇 × 3 = 约 459 个 WebP，约 37 MB。
 
 ## 图片本地化说明（阶段②行为）
 

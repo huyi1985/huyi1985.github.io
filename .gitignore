@@ -8,6 +8,7 @@ tmp/
 # Build output (regenerable with `hugo`)
 public/
 .hugo_build.lock
+resources/
 
 # Intermediate pipeline output (md.d/ is the authoritative content; raw is regenerable)
 raw_md.d/

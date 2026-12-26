@@ -1,11 +1,11 @@
 ---
-title: 'The Two-Day December: Meiji Japan Skips Payday'
+title: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday'
 date: 2026-11-21
-description: '“The Two-Day December: Meiji Japan Skips Payday” is a comic about computing history.'
+description: '“The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday” is a 10-panel comic about computing history (2026-11-21).'
 comic: true
 cover:
-  src: /comics/meiji_calendar/en/cover.webp
-  thumb: /comics/meiji_calendar/en/cover-thumb.webp
+  src: /comics/en/meiji_calendar/cover.webp
+  thumb: /comics/en/meiji_calendar/cover-thumb.webp
   w: 1024
   h: 1024
   thumb_w: 480
@@ -13,52 +13,52 @@ cover:
   alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — cover'
 panels:
   - n: 1
-    src: /comics/meiji_calendar/en/p1.webp
+    src: /comics/en/meiji_calendar/p1.webp
     w: 1024
     h: 1423
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 1'
   - n: 2
-    src: /comics/meiji_calendar/en/p2.webp
+    src: /comics/en/meiji_calendar/p2.webp
     w: 1024
     h: 1496
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 2'
   - n: 3
-    src: /comics/meiji_calendar/en/p3.webp
+    src: /comics/en/meiji_calendar/p3.webp
     w: 1024
     h: 1569
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 3'
   - n: 4
-    src: /comics/meiji_calendar/en/p4.webp
+    src: /comics/en/meiji_calendar/p4.webp
     w: 1024
     h: 1496
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 4'
   - n: 5
-    src: /comics/meiji_calendar/en/p5.webp
+    src: /comics/en/meiji_calendar/p5.webp
     w: 1024
     h: 1496
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 5'
   - n: 6
-    src: /comics/meiji_calendar/en/p6.webp
+    src: /comics/en/meiji_calendar/p6.webp
     w: 1024
     h: 1569
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 6'
   - n: 7
-    src: /comics/meiji_calendar/en/p7.webp
+    src: /comics/en/meiji_calendar/p7.webp
     w: 1024
     h: 1569
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 7'
   - n: 8
-    src: /comics/meiji_calendar/en/p8.webp
+    src: /comics/en/meiji_calendar/p8.webp
     w: 1024
     h: 1569
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 8'
   - n: 9
-    src: /comics/meiji_calendar/en/p9.webp
+    src: /comics/en/meiji_calendar/p9.webp
     w: 1024
     h: 1423
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 9'
   - n: 10
-    src: /comics/meiji_calendar/en/p10.webp
+    src: /comics/en/meiji_calendar/p10.webp
     w: 1024
     h: 1569
     alt: 'The Two-Day December: How Meiji Japan Switched Calendars to Skip Payday — panel 10'
