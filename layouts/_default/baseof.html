@@ -50,8 +50,15 @@
     .post-body figure.post-figure{margin:1.6em auto;text-align:center}
     .post-body figure.post-figure img{margin:0 auto}
     .post-body figure.post-figure figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.5}
-    .post-body pre{overflow-x:auto;background:var(--code);padding:14px;border-radius:6px;font-size:14px}
+    .post-body pre{overflow-x:auto;background:#272822;color:#f8f8f2;padding:14px 16px;
+      border-radius:8px;font-size:14px;line-height:1.6;margin:1.2em 0}
     .post-body code{background:var(--code);padding:1px 5px;border-radius:4px}
+    /* pre 内的 code 不套行内代码的背景/圆角/padding：
+       Chroma 高亮行是 display:flex 块级元素，会把行内 code 拆出前后空白匿名框并涂色（首末行的色块） */
+    .post-body pre code,.post-body .highlight code{background:transparent;color:inherit;padding:0;
+      border-radius:0;font-size:inherit;line-height:inherit}
+    .post-body .highlight{margin:1.2em 0}
+    .post-body .highlight pre{margin:0}
     .post-body blockquote{border-left:3px solid var(--line);margin-left:0;padding-left:16px;color:var(--muted)}
     /* 广告位占位：默认隐藏，启用后显示 */
     .ad-slot{display:none;margin:28px -20px;padding:8px;background:#f3f1ec;border:1px dashed var(--line);
