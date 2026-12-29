@@ -26,6 +26,7 @@ jobs:
           extended: true
       - run: python3 scripts/inject_front.py
       - run: hugo
+      - run: python3 scripts/gen_legacy_redirects.py
       - name: Copy standalone HTML tools into /tools/
         run: |
           mkdir -p public/tools

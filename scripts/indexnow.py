@@ -5,7 +5,7 @@ indexnow.py — 向 IndexNow (api.indexnow.org) 推送站点 URL，加速 Bing/C
 
 前提：
   1. 密钥文件 static/<key>.txt 已随 hugo 部署到站点根：
-     https://qiwen.dev/c856cddcd94c4aca975e8332f83915c5.txt 内容为密钥本身。
+     https://qiwen.dev/409242f4d2b24f98a1fab5a9ffb7d8ca.txt 内容为密钥本身。
   2. 只推送"已上线"的 URL —— 必须在 git push 且 Pages 部署完成之后运行，
      否则 IndexNow 验证失败。脚本默认会先校验线上密钥文件，不通即中止。
 
@@ -32,7 +32,7 @@ BASE = Path(__file__).resolve().parent.parent
 DB_PATH = BASE / "data" / "articles.db"
 
 HOST = "qiwen.dev"
-KEY = "c856cddcd94c4aca975e8332f83915c5"
+KEY = "409242f4d2b24f98a1fab5a9ffb7d8ca"
 KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
 SITEMAPS = [
     f"https://{HOST}/zh/sitemap.txt",   # 中文（默认语言，/zh/ 子目录）
@@ -112,7 +112,12 @@ def collect(args):
     urls = db_urls()
     if not args.no_sitemap:
         try:
-            urls += sitemap_urls()
+            sm = set(sitemap_urls())
+            # 以线上 sitemap 为准过滤掉 DB 里 slug 已改但库未同步的旧 URL（避免推 404）
+            stale = [u for u in urls if u not in sm]
+            if stale:
+                print(f"[INFO] 跳过 {len(stale)} 条不在线上 sitemap 中的 DB 旧 URL（示例：{stale[0]}）")
+            urls = [u for u in urls if u in sm] + sorted(sm)
         except Exception as e:
             print(f"[WARN] 拉取线上 sitemap 失败，仅用 db URL：{e}")
     return list(dict.fromkeys(u for u in urls if u.startswith(f"https://{HOST}/")))
