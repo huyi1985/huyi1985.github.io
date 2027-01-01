@@ -1,4 +1,4 @@
-{{ define "title" }}{{ .Title | truncate 56 }}{{ end }}
+{{ define "title" }}{{ .Title | truncate 56 }} · {{ i18n "comics" }}{{ end }}
 {{ define "main" }}
   {{ $section := .CurrentSection }}
   <article class="entry comic-entry">

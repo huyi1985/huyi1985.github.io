@@ -52,6 +52,6 @@ panels:
     w: 1024
     h: 1335
     alt: ゲーム機 PDP-7 は Unix の揺りかごとなった 第 8 コマ
-related_url: /ja/unix-catalyst-game-space-travel-code-snippet-appreciation-1-/
+related_url: /ja/unix-catalyst-game-space-travel-code-snippet-appreciation-1/
 related_title: Unix誕生のきっかけとなったゲーム『Space Travel』のコードを読み解く：1.0は「1;0200000;0」と書く
 ---

@@ -1,4 +1,7 @@
-{{ define "title" }}{{ i18n "comics" }} · {{ site.Title }}{{ end }}
+{{ define "title" }}{{ $paginator := .Paginate .RegularPages.ByDate.Reverse 12 }}{{ if gt $paginator.PageNumber 1 }}{{ i18n "comics" }} · {{ i18n "page_n" (dict "N" $paginator.PageNumber) }} · {{ site.Title }}{{ else }}{{ i18n "comics" }} · {{ site.Title }}{{ end }}{{ end }}
+{{/* 分页页 canonical 指向当前页（/zh/comic/page/2/ 等） */}}
+{{ define "canonical" }}{{ $paginator := .Paginate .RegularPages.ByDate.Reverse 12 }}{{ partial "clean-url.html" ($paginator.URL | absURL) }}{{ end }}
+{{ define "description" }}{{ $paginator := .Paginate .RegularPages.ByDate.Reverse 12 }}{{ if gt $paginator.PageNumber 1 }}{{ i18n "page_n" (dict "N" $paginator.PageNumber) }} · {{ end }}{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}
 {{ define "main" }}
   <h1 style="font-size:24px">{{ i18n "comics" }} <span style="font-size:14px;color:var(--muted)">{{ i18n "sorted_by_date_desc" }}</span></h1>
   {{/* 漫画页每页 12 个（文章首页沿用默认 10 个） */}}

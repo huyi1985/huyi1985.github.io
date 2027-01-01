@@ -1,9 +1,6 @@
 ---
 title: About & Contact
 slug: about
-url: /about/en/
-aliases:
-  - /about/
 layout: static-page
 date: 2026-12-23
 description: "About Computer History · Stories & References — an independent multilingual site on computing history, trivia, and vintage tech, and how to reach us for corrections or copyright inquiries."

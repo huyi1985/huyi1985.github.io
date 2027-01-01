@@ -105,6 +105,21 @@ def main() -> int:
             shutil.copy2(f, target)
             assets += 1
 
+    # 显式旧路径跳转：about 页统一到 /{lang}/about/ 后，旧的 /about/{lang}/ 仍需可达
+    for old_path, new_path in (("about/zh", "zh/about"), ("about/en", "en/about"), ("about/ja", "ja/about")):
+        dst_idx = pub / old_path / "index.html"
+        if dst_idx.exists():
+            continue
+        enc = "/" + new_path + "/"
+        abs_url = html.escape(base + enc, quote=True)
+        js_url = html.escape(enc, quote=False).replace("\\", "\\\\").replace("'", "\\'")
+        dst_idx.parent.mkdir(parents=True, exist_ok=True)
+        dst_idx.write_text(
+            TEMPLATE.format(title="Redirecting…", abs_url=abs_url, rel_url=html.escape(enc, quote=True), js_url="'" + js_url + "'"),
+            encoding="utf-8",
+        )
+        print(f"  redirect /{old_path}/ → {enc}")
+
     # 旧根级文件兜底：RSS、sitemap.txt、favicon（目标已存在则不动，如根 sitemap.xml 是 sitemapindex）
     for src_name, dst_name in (("index.xml", "index.xml"), ("sitemap.txt", "sitemap.txt"),
                                ("favicon.png", "static/favicon.png")):

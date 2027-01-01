@@ -1,3 +1,8 @@
+{{/* 分页页 canonical 指向当前页（/zh/page/2/ 等），第 1 页即首页自身 */}}
+{{ define "canonical" }}{{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") }}{{ partial "clean-url.html" ($paginator.URL | absURL) }}{{ end }}
+{{/* 第 2 页起标题/描述带页码，避免与首页 title/description 重复 */}}
+{{ define "title" }}{{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") }}{{ if gt $paginator.PageNumber 1 }}{{ i18n "page_n" (dict "N" $paginator.PageNumber) }} · {{ end }}{{ site.Title }}{{ end }}
+{{ define "description" }}{{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") }}{{ if gt $paginator.PageNumber 1 }}{{ i18n "page_n" (dict "N" $paginator.PageNumber) }} · {{ end }}{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}
 {{ define "main" }}
   {{/* 首页置顶漫画区块：当前语言最新的 4 篇 */}}
   {{ $comics := (where .Site.RegularPages "Section" "comic").ByDate.Reverse }}

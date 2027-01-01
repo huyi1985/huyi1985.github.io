@@ -1,3 +1,5 @@
+{{ define "title" }}{{ i18n "tags_page_title" }} · {{ site.Title }}{{ end }}
+{{ define "description" }}{{ i18n "tags_page_desc" (dict "Count" (len .Pages)) }}{{ end }}
 {{ define "main" }}
   <h1 style="font-size:24px">{{ i18n "tag_label" }}{{ .Title }}</h1>
   <p class="tags"><a href="{{ "/tags/" | relLangURL }}">{{ i18n "all_tags" }}</a></p>

@@ -1,3 +1,5 @@
+{{ define "title" }}{{ i18n "all_posts" }} · {{ site.Title }}{{ end }}
+{{ define "description" }}{{ i18n "all_posts_desc" (dict "Count" (len .Pages)) }}{{ end }}
 {{ define "main" }}
   <h1 style="font-size:24px">{{ i18n "all_posts" }} <span style="font-size:14px;color:var(--muted)">{{ i18n "sorted_by_date_desc" }}</span></h1>
   {{ if .Params.tags }}
