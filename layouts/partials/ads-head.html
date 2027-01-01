@@ -1,0 +1,32 @@
+{{/*
+  广告与同意管理（Google AdSense）——config.toml [params.ads] 驱动。
+  仅当 ads.enabled = true 且 ads.client 已填写时输出：
+  - google-adsense-account 验证 meta（AdSense 审核站点所有权用）
+  - Consent Mode v2 默认值（consent_mode = true 时；用户同意前不写广告/分析 Cookie）
+  - 第三方认证 CMP 脚本（cmp_script，可选；不填则用 AdSense 自带的 Funding Choices）
+  - AdSense 加载脚本
+  详见 claudedocs/adsense-cmp-plan.md
+*/}}
+{{ $ads := site.Params.ads }}
+{{ if and $ads.enabled $ads.client }}
+  <meta name="google-adsense-account" content="{{ $ads.client }}">
+  {{ if $ads.consent_mode }}
+  <script>
+    /* Google Consent Mode v2：默认全部 denied，由 CMP 在用户同意后调用
+       gtag('consent', 'update', { ... }) 更新；wait_for_update 等 CMP 最多 500ms */
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+  {{ end }}
+  {{ with $ads.cmp_script }}
+  <script async src="{{ . }}"></script>
+  {{ end }}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $ads.client }}" crossorigin="anonymous"></script>
+{{ end }}

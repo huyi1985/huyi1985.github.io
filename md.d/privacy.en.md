@@ -2,11 +2,11 @@
 title: Privacy Policy
 slug: privacy
 layout: static-page
-date: 2026-12-23
-description: "Privacy Policy for Computer History · Stories & References: GoatCounter analytics, language preference cookies, third-party hosting, and our approach to future advertising."
+date: 2027-01-01
+description: "Privacy Policy for Computer History · Stories & References: GoatCounter analytics, language preference cookies, third-party hosting, Google AdSense advertising and cookies, and EEA/UK consent management."
 ---
 
-Effective date: December 23, 2026
+Effective date: January 1, 2027
 
 **Computer History · Stories & References** ("the Site") respects your privacy. The Site has no user registration and does not ask visitors to submit names, passwords, or contact details. This policy explains what data is processed when you read the Site.
 
@@ -30,11 +30,17 @@ The Site itself sets only **one functional cookie**:
 
 - `lang_pin`: Set when you manually click the language switcher in the header (🇨🇳 中文 / 🇬🇧 EN / 🇯🇵 日本語) so your choice is remembered on subsequent visits. Its value is simply `zh`, `en`, or `ja`, with a one-year expiry. It contains no personally identifiable information, is not shared with advertisers, and is used purely for client-side language preference.
 
-## 4. Third-party advertising (not currently enabled)
+## 4. Third-party advertising and cookies (Google AdSense)
 
-As of the effective date above, the Site **does not serve Google AdSense or other behavioral third-party ads** (the reserved ad slot below articles is disabled). QR codes and tipping codes shown in the footer of Chinese pages are for voluntary support via WeChat and do not perform advertising tracking.
+The Site reserves an ad slot below articles, which is currently **disabled**. As of the effective date above, the Site does not serve Google AdSense or other behavioral third-party ads. QR codes and tipping codes shown in the footer of Chinese pages are for voluntary support via WeChat and do not perform advertising tracking.
 
-If we enable Google AdSense or another ad network in the future, third-party vendors (including Google) may use cookies or similar technologies to serve personalized or non-personalized ads based on your prior visits to this or other websites. We will update this policy with the relevant partners and opt-out instructions before or when doing so. Learn more about how Google uses information from sites using its services at [How Google uses information](https://policies.google.com/technologies/partner-sites).
+If the Site enables Google AdSense, the following will apply, and we will update this page accordingly:
+
+- **Cookies and similar technologies**: Third-party vendors, including Google, may use cookies (including the DoubleClick cookie) or similar technologies to serve personalized or non-personalized ads based on your prior visits to this and/or other websites, and to measure ad impressions and clicks.
+- **How data is used**: Google and its partners use advertising cookies to serve ads based on your visits to this website and/or other websites on the Internet. See [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites) and [Google's Advertising Policies](https://policies.google.com/technologies/ads).
+- **Opting out of personalized ads**: You can turn off personalized advertising in [Google Ads Settings](https://adssettings.google.com/), or opt out of third-party vendor cookies via [aboutads.info](https://www.aboutads.info/choices/) or [Your Online Choices](https://www.youronlinechoices.eu/) (Europe).
+- **EEA/UK/Swiss visitors**: Before serving ads, the Site will ask for your consent through a Google-certified consent management platform (CMP). If you decline or withdraw consent, Google will serve only non-personalized ads, or use limited data for frequency capping, aggregated reporting, and fraud prevention. You can change your choice at any time through the consent management dialog.
+- **Choosing not to use cookies**: You can block third-party cookies in your browser or use an ad blocker. This will not affect reading the Site, though ads may not display.
 
 ## 5. External links and third-party platforms
 
@@ -47,7 +53,8 @@ If you contact us by opening an issue on GitHub, your GitHub username and the co
 We do not build individual user profiles and do not sell or rent visitor data. You may at any time:
 
 - Clear or block cookies for this Site in your browser settings (this only resets the remembered language choice);
-- Use private browsing or blocking extensions to block third-party analytics or embedded external resources;
+- Use private browsing or blocking extensions to block third-party analytics, ads, or embedded external resources;
+- Opt out of personalized ads via [Google Ads Settings](https://adssettings.google.com/), or (in the EEA/UK/Switzerland) withdraw ad cookie consent through the consent management dialog;
 - Ask us to remove personal details you included in a public comment you submitted.
 
 ## 7. Changes to this policy and contact

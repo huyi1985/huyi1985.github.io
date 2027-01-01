@@ -32,11 +32,18 @@ contentDir = "md.d"
 [params]
   description = "中文计算机历史资料库与奇闻故事库：Unix、Windows、编程语言、老软件、人物与冷知识"
   orderBy = "date"
-  # 广告位开关：接入广告联盟后改为 true
+  # 广告位开关：接入 Google AdSense 后改为 true，并填好 client 与 slot_below_content
+  # 详见 claudedocs/adsense-cmp-plan.md
   [params.ads]
     enabled = false
-    slot_below_content = ""   # 广告联盟提供的广告位 ID
+    client = ""               # AdSense 发布商 ID，形如 "ca-pub-1234567890123456"（AdSense → 账号 → 账号信息）
+    slot_below_content = ""   # 正文下方广告单元 ID（AdSense → 广告 → 按广告单元，纯数字）
     slot_sidebar = ""
+    # EEA/UK/瑞士同意管理（CMP）：
+    # 默认用 AdSense 自带的 Funding Choices（后台「隐私权和消息」配置 GDPR 消息，无需在此填写）
+    # 若改用其他 Google 认证 CMP：填其脚本 URL 到 cmp_script，并将 consent_mode 设为 true
+    cmp_script = ""
+    consent_mode = false
 
   # 网站统计：三选一或多选，留空即不启用；拿到哪个的 ID 填进去即自动注入对应脚本
   # - google:   GA4 Measurement ID，形如 "G-XXXXXXXXXX"

@@ -1,16 +1,22 @@
 {{/*
-  广告位占位：接入广告联盟后启用。
+  广告位：接入 Google AdSense 后启用。
   默认关闭：site.Params.ads.enabled=false 时不渲染任何内容。
-  启用后将在此处注入广告联盟代码（百度联盟/谷歌AdSense等）。
+  启用条件：config.toml [params.ads] 填好 enabled=true、client（ca-pub-…）、
+  slot_below_content（广告单元 ID）；缺项时仅显示占位提示，不输出 AdSense 代码。
 */}}
 {{ $ads := site.Params.ads }}
 {{ if and $ads.enabled (eq .slot "below_content") }}
   <div class="ad-slot on" id="ad-below-content">
-    {{ with $ads.slot_below_content }}
-      <!-- 在此插入 <ins class="adsbygoogle">...</ins> 或联盟代码 -->
-      <span>广告位（正文下方）</span>
+    {{ if and $ads.client $ads.slot_below_content }}
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="{{ $ads.client }}"
+           data-ad-slot="{{ $ads.slot_below_content }}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     {{ else }}
-      <span>广告位占位：正文下方</span>
+      <span>广告位占位：正文下方（需在 config.toml [params.ads] 填写 client 与 slot_below_content）</span>
     {{ end }}
   </div>
 {{ end }}

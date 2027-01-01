@@ -2,11 +2,11 @@
 title: 隐私政策
 slug: privacy
 layout: static-page
-date: 2026-12-23
-description: "本站隐私政策：GoatCounter 统计、语言偏好 Cookie、第三方托管与外链说明，以及未来广告接入的相关安排。"
+date: 2027-01-01
+description: "本站隐私政策：GoatCounter 统计、语言偏好 Cookie、第三方托管与外链说明，以及 Google AdSense 广告、Cookie 与 EEA/UK 同意管理安排。"
 ---
 
-生效日期：2026-12-23
+生效日期：2027-01-01
 
 「计算机历史 · 奇闻与资料库」（以下简称「本站」）尊重访客隐私。本站不运营用户注册系统，不要求访客提交姓名、密码或联系方式。以下说明本站当前使用的技术与数据处理方式。
 
@@ -30,11 +30,17 @@ description: "本站隐私政策：GoatCounter 统计、语言偏好 Cookie、�
 
 - `lang_pin`：当你手动点击页头的语言切换链接（🇨🇳 中文 / 🇬🇧 EN / 🇯🇵 日本語）时写入，用于记住你的语言偏好，避免下一次访问被自动跳转覆盖。它仅包含 `zh`、`en`、`ja` 三个值之一，有效期一年，仅用于浏览器端语言判断，不包含任何个人身份信息，也不会被发送给广告商。
 
-## 4. 第三方广告（当前未启用）
+## 4. 第三方广告与 Cookie（Google AdSense）
 
-截至生效日期，本站**未投放 Google AdSense 或其他第三方行为广告**（正文下方预留的广告位处于关闭状态）。中文页页脚的公众号二维码与微信赞赏码仅用于读者自愿关注或打赏，不涉及自动广告追踪。
+本站正文下方预留了广告位，当前处于**关闭状态**；截至生效日期，本站未投放 Google AdSense 或其他第三方行为广告。中文页页脚的公众号二维码与微信赞赏码仅用于读者自愿关注或打赏，不涉及自动广告追踪。
 
-如果未来接入 Google AdSense 或其他广告联盟，第三方供应商（如 Google）可能会使用 Cookie 或类似技术，根据您此前访问本站或其他网站的情况投放个性化或非个性化广告。届时本站会在本政策中明确更新并说明广告合作方与退出方式；Google 如何使用相关数据可参阅 [Google 广告政策说明](https://policies.google.com/technologies/partner-sites)。
+一旦本站启用 Google AdSense，将适用以下安排，并同步更新本页说明：
+
+- **Cookie 与类似技术**：Google 等第三方供应商会使用 Cookie（包括 DoubleClick Cookie）或类似技术，根据您访问本站和/或其他网站的历史投放个性化或非个性化广告，并统计广告展示与点击。
+- **数据用途**：Google 及其合作伙伴使用广告 Cookie，可根据您对本网站和/或互联网上其他网站的访问情况投放广告。相关说明见 [Google 如何使用来自使用其服务的网站的信息](https://policies.google.com/technologies/partner-sites) 与 [Google 广告政策](https://policies.google.com/technologies/ads)。
+- **退出个性化广告**：您可以访问 [Google 广告设置](https://adssettings.google.com/) 停用个性化广告；也可以通过 [aboutads.info](https://www.aboutads.info/choices/) 或 [Your Online Choices](https://www.youronlinechoices.eu/)（欧洲）选择退出第三方供应商的 Cookie。
+- **EEA/UK/瑞士访客**：在投放广告前，本站会通过 Google 认证的同意管理平台（CMP）征询您的同意。拒绝或撤回同意后，Google 只会投放非个性化广告，或仅使用受限数据用于频次控制、汇总报告与反欺诈。您可以随时通过同意管理窗口重新选择。
+- **不使用 Cookie 的选择**：您可以在浏览器中阻止第三方 Cookie 或使用广告拦截插件；这不会影响阅读本站正文，但可能导致广告无法显示。
 
 ## 5. 外部链接与第三方平台
 
@@ -47,7 +53,8 @@ description: "本站隐私政策：GoatCounter 统计、语言偏好 Cookie、�
 本站不建立个人用户档案，也不出售或出租访客数据。你可以随时：
 
 - 在浏览器设置中清除或阻止本站 Cookie（最多影响语言记忆功能）；
-- 使用隐私模式或拦截插件阻止第三方统计与外部图片加载；
+- 使用隐私模式或拦截插件阻止第三方统计、广告与外部图片加载；
+- 通过 [Google 广告设置](https://adssettings.google.com/) 退出个性化广告，或在 EEA/UK/瑞士地区通过同意管理窗口撤回广告 Cookie 同意；
 - 联系我们要求移除你曾提交的公开评论中的个人信息。
 
 ## 7. 政策更新与联系

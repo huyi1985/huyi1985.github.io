@@ -1,0 +1,5 @@
+# ads.txt — Authorized Digital Sellers
+# 启用 Google AdSense 并通过审核后，到 AdSense → 网站 → ads.txt 获取你账号专属的一行记录，
+# 把下面示例行的 pub-0000000000000000 换成你的发布商 ID（ca-pub-… 去掉 "ca-" 前缀），并取消注释。
+# 示例（Google 的认证机构 ID 固定为 f08c47fec0942fa0）：
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
